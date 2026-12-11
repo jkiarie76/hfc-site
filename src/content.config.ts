@@ -100,6 +100,107 @@ const support = defineCollection({
   }),
 });
 
+
+const contact = defineCollection({
+  loader: glob({
+    base: "./src/content/contact",
+    pattern: "contact-us.yaml",
+  }),
+  schema: z.object({
+    seo: z.object({
+      title: z.string(),
+      description: z.string(),
+    }),
+
+    hero: z.object({
+      eyebrow: z.string(),
+      headingLine1: z.string(),
+      headingHighlight: z.string(),
+      description: z.string(),
+      buttonText: z.string(),
+      buttonLink: z.string(),
+      sideLabel: z.string(),
+    }),
+
+    contactHeading: z.object({
+      eyebrow: z.string(),
+      heading: z.string(),
+      headingHighlight: z.string(),
+      description: z.string(),
+    }),
+
+    contactCards: z.array(z.object({
+      icon: z.string(),
+      label: z.string(),
+      title: z.string(),
+      linkText: z.string(),
+      link: z.string(),
+      note: z.string(),
+      openInNewTab: z.boolean(),
+      secondaryText: z.string().optional(),
+    })),
+
+    message: z.object({
+      eyebrow: z.string(),
+      headingLine1: z.string(),
+      headingHighlight: z.string(),
+      description: z.string(),
+      brandTitle: z.string(),
+      brandDescription: z.string(),
+    }),
+
+    form: z.object({
+      heading: z.string(),
+      instructions: z.string(),
+      nameLabel: z.string(),
+      namePlaceholder: z.string(),
+      emailLabel: z.string(),
+      emailPlaceholder: z.string(),
+      phoneLabel: z.string(),
+      phonePlaceholder: z.string(),
+      enquiryLabel: z.string(),
+      enquiryPlaceholder: z.string(),
+      enquiryOptions: z.array(z.object({
+        label: z.string(),
+        value: z.string(),
+      })),
+      subjectLabel: z.string(),
+      subjectPlaceholder: z.string(),
+      messageLabel: z.string(),
+      messagePlaceholder: z.string(),
+      buttonText: z.string(),
+      disclaimer: z.string(),
+    }),
+
+    location: z.object({
+      eyebrow: z.string(),
+      headingLine1: z.string(),
+      headingHighlight: z.string(),
+      description: z.string(),
+      groundName: z.string(),
+      address: z.string(),
+      directionsText: z.string(),
+      directionsLink: z.string(),
+      visualLabel: z.string(),
+      visualTitle: z.string(),
+      visualCaption: z.string(),
+    }),
+
+    finalCta: z.object({
+      eyebrow: z.string(),
+      headingLine1: z.string(),
+      headingHighlight: z.string(),
+      description: z.string(),
+      primaryButtonText: z.string(),
+      primaryButtonLink: z.string(),
+      secondaryButtonText: z.string(),
+      secondaryButtonLink: z.string(),
+    }),
+  }),
+});
+
+
 export const collections = {
   support,
+  contact,
 };

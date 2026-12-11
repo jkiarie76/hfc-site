@@ -2,11 +2,20 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import "../styles/contact.css";
+import { getEntry } from "astro:content";
+
+const contactEntry = await getEntry("contact", "contact-us");
+
+if (!contactEntry) {
+  throw new Error("Contact Us content could not be found.");
+}
+
+const content = contactEntry.data;
 ---
 
 <BaseLayout
-  title="Contact Us | Homecity FC"
-  description="Get in touch with Homecity FC. Contact us about football, partnerships, academy programmes and general enquiries."
+  title={content.seo.title}
+  description={content.seo.description}
 >
 
   <!-- HERO SECTION -->
@@ -14,27 +23,24 @@ import "../styles/contact.css";
     <div class="hero-pattern"></div>
 
     <div class="hero-content">
-      <span class="eyebrow">CONTACT HOMECITY FC</span>
+      <span class="eyebrow">{content.hero.eyebrow}</span>
 
       <h1>
-        GET IN TOUCH.<br />
-        <span>WE'RE HERE.</span>
+        {content.hero.headingLine1}<br />
+        <span>{content.hero.headingHighlight}</span>
       </h1>
 
       <div class="yellow-line"></div>
 
-      <p>
-        Have a question, an idea or want to be part of the
-        Homecity FC journey? We'd love to hear from you.
-      </p>
+      <p>{content.hero.description}</p>
 
-      <a href="#contact-details" class="hero-button">
-        GET IN TOUCH <span>→</span>
+      <a href={content.hero.buttonLink} class="hero-button">
+        {content.hero.buttonText} <span>→</span>
       </a>
     </div>
 
     <div class="hero-side-label">
-      HOMECITY FC · CONTACT
+      {content.hero.sideLabel}
     </div>
   </section>
 
@@ -43,58 +49,41 @@ import "../styles/contact.css";
   <section class="contact-details" id="contact-details">
 
     <div class="section-heading">
-      <span class="eyebrow">WE'RE JUST A MESSAGE AWAY</span>
-      <h2>LET'S START A <span>CONVERSATION.</span></h2>
-      <p>
-        Whether you're a supporter, parent, potential partner or
-        simply interested in the club, our team is ready to connect.
-      </p>
+      <span class="eyebrow">{content.contactHeading.eyebrow}</span>
+
+      <h2>
+        {content.contactHeading.heading}
+        <span>{content.contactHeading.headingHighlight}</span>
+      </h2>
+
+      <p>{content.contactHeading.description}</p>
     </div>
 
     <div class="contact-cards">
 
-      <article class="contact-card">
-        <div class="contact-icon">☎</div>
-        <span class="card-label">GIVE US A CALL</span>
-        <h3>Phone</h3>
-        <a href="tel:+254704480629">+254 704 480629</a>
-        <span class="card-note">Speak directly with our team</span>
-      </article>
+      {content.contactCards.map((card) => (
+        <article class="contact-card">
+          <div class="contact-icon">{card.icon}</div>
 
-      <article class="contact-card">
-        <div class="contact-icon">◉</div>
-        <span class="card-label">CHAT WITH US</span>
-        <h3>WhatsApp</h3>
-        <a
-          href="https://wa.me/254704480629"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Message us
-        </a>
-        <span class="card-note">Connect with us on WhatsApp</span>
-      </article>
+          <span class="card-label">{card.label}</span>
 
-      <article class="contact-card">
-        <div class="contact-icon">✉</div>
-        <span class="card-label">SEND AN EMAIL</span>
-        <h3>Email</h3>
-        <a href="https://mail.google.com/mail" target="_blank" rel="noopener noreferrer">
-          info@homecityfc.co.ke
-        </a>
-        <span class="card-note">For enquiries and collaborations</span>
-      </article>
+          <h3>{card.title}</h3>
 
-      <article class="contact-card">
-        <div class="contact-icon">⌖</div>
-        <span class="card-label">COME VISIT US</span>
-        <h3>Our Location</h3>
-        <a href="https://www.google.com/maps/place/Homecity+FC" target="_blank" rel="noopener noreferrer">
-          View on Google Maps
-          <p>Kipara Grounds, Kisii Estate</p>
-        </a>
-        <span class="card-note">Thika, Kenya</span>
-      </article>
+          <a
+            href={card.link}
+            target={card.openInNewTab ? "_blank" : undefined}
+            rel={card.openInNewTab ? "noopener noreferrer" : undefined}
+          >
+            {card.linkText}
+          </a>
+
+          {card.secondaryText && (
+            <p>{card.secondaryText}</p>
+          )}
+
+          <span class="card-note">{card.note}</span>
+        </article>
+      ))}
 
     </div>
   </section>
@@ -104,26 +93,23 @@ import "../styles/contact.css";
   <section class="message-section" id="send-message">
 
     <div class="message-intro">
-      <span class="eyebrow">SEND US A MESSAGE</span>
+      <span class="eyebrow">{content.message.eyebrow}</span>
 
       <h2>
-        WE'D LOVE TO<br />
-        <span>HEAR FROM YOU.</span>
+        {content.message.headingLine1}<br />
+        <span>{content.message.headingHighlight}</span>
       </h2>
 
       <div class="yellow-line"></div>
 
-      <p>
-        Fill in the form and tell us how we can help.
-        Whether it's about joining the academy, supporting
-        the club or working together, we're listening.
-      </p>
+      <p>{content.message.description}</p>
 
       <div class="message-highlight">
         <span class="highlight-mark">HFC</span>
+
         <div>
-          <strong>ONE CLUB. ONE DREAM.</strong>
-          <p>Building connections on and off the pitch.</p>
+          <strong>{content.message.brandTitle}</strong>
+          <p>{content.message.brandDescription}</p>
         </div>
       </div>
     </div>
@@ -131,35 +117,47 @@ import "../styles/contact.css";
 
     <div class="contact-form-wrapper">
 
-      <form id="contact-form" class="contact-form" action="https://api.web3forms.com/submit" method="POST" >
+      <form
+        id="contact-form"
+        class="contact-form"
+        action="https://api.web3forms.com/submit"
+        method="POST"
+      >
 
-        <input type="hidden" name="access_key" value="38996676-c486-43a0-ac91-84b2d9213131">
+        <!-- Keep the Web3Forms access key controlled by code -->
+        <input
+          type="hidden"
+          name="access_key"
+          value="38996676-c486-43a0-ac91-84b2d9213131"
+        />
 
         <div class="form-heading">
-          <h3>Send an Enquiry</h3>
-          <p>All fields marked with * are required.</p>
+          <h3>{content.form.heading}</h3>
+          <p>{content.form.instructions}</p>
         </div>
 
         <div class="form-row">
 
           <div class="form-group">
-            <label for="name">FULL NAME *</label>
+            <label for="name">{content.form.nameLabel}</label>
+
             <input
               type="text"
               id="name"
               name="name"
-              placeholder="Enter your full name"
+              placeholder={content.form.namePlaceholder}
               required
             />
           </div>
 
           <div class="form-group">
-            <label for="email">EMAIL ADDRESS *</label>
+            <label for="email">{content.form.emailLabel}</label>
+
             <input
               type="email"
               id="email"
               name="email"
-              placeholder="Enter your email address"
+              placeholder={content.form.emailPlaceholder}
               required
             />
           </div>
@@ -170,26 +168,27 @@ import "../styles/contact.css";
         <div class="form-row">
 
           <div class="form-group">
-            <label for="phone">PHONE NUMBER</label>
+            <label for="phone">{content.form.phoneLabel}</label>
+
             <input
               type="tel"
               id="phone"
               name="phone"
-              placeholder="+254..."
+              placeholder={content.form.phonePlaceholder}
             />
           </div>
 
           <div class="form-group">
-            <label for="enquiry">ENQUIRY TYPE *</label>
+            <label for="enquiry">{content.form.enquiryLabel}</label>
+
             <select id="enquiry" name="enquiry" required>
-              <option value="">Select an enquiry</option>
-              <option value="General Enquiry">General Enquiry</option>
-              <option value="Academy Registration">Academy Registration</option>
-              <option value="Partnership and Sponsorship">Partnership & Sponsorship</option>
-              <option value="Football Trials">Football Trials</option>
-              <option value="Matchday and Fixtures">Matchday & Fixtures</option>
-              <option value="Media and Press">Media & Press</option>
-              <option value="Other">Other</option>
+              <option value="">{content.form.enquiryPlaceholder}</option>
+
+              {content.form.enquiryOptions.map((option) => (
+                <option value={option.value}>
+                  {option.label}
+                </option>
+              ))}
             </select>
           </div>
 
@@ -197,35 +196,37 @@ import "../styles/contact.css";
 
 
         <div class="form-group">
-          <label for="subject">SUBJECT *</label>
+          <label for="subject">{content.form.subjectLabel}</label>
+
           <input
             type="text"
             id="subject"
             name="subject"
-            placeholder="What is your enquiry about?"
+            placeholder={content.form.subjectPlaceholder}
             required
           />
         </div>
 
 
         <div class="form-group">
-          <label for="message">YOUR MESSAGE *</label>
+          <label for="message">{content.form.messageLabel}</label>
+
           <textarea
             id="message"
             name="message"
             rows="6"
-            placeholder="Write your message here..."
+            placeholder={content.form.messagePlaceholder}
             required
           ></textarea>
         </div>
 
 
         <button type="submit" class="submit-button">
-          SEND YOUR MESSAGE <span>→</span>
+          {content.form.buttonText} <span>→</span>
         </button>
 
         <p id="form-status" class="form-disclaimer">
-          Your enquiry will be sent directly to the Homecity FC team.
+          {content.form.disclaimer}
         </p>
 
       </form>
@@ -239,44 +240,42 @@ import "../styles/contact.css";
 
     <div class="location-content">
 
-      <span class="eyebrow">FIND YOUR WAY TO HOMECITY</span>
+      <span class="eyebrow">{content.location.eyebrow}</span>
 
       <h2>
-        COME VISIT<br />
-        <span>THE CLUB.</span>
+        {content.location.headingLine1}<br />
+        <span>{content.location.headingHighlight}</span>
       </h2>
 
       <div class="yellow-line"></div>
 
-      <p>
-        Football brings people together. We'd love to welcome
-        you to our home and share the Homecity FC experience.
-      </p>
+      <p>{content.location.description}</p>
 
       <div class="location-address">
         <span class="address-icon">⌖</span>
+
         <div>
-          <strong>KIPARA GROUNDS</strong>
-          <p>Kisii Estate, Thika, Kenya</p>
+          <strong>{content.location.groundName}</strong>
+          <p>{content.location.address}</p>
         </div>
       </div>
 
       <a
-        href="https://www.google.com/maps/search/?api=1&query=Kipara+Grounds+Kisii+Estate+Thika+Kenya"
+        href={content.location.directionsLink}
         target="_blank"
         rel="noopener noreferrer"
         class="location-button"
       >
-        GET DIRECTIONS <span>→</span>
+        {content.location.directionsText} <span>→</span>
       </a>
 
     </div>
 
     <div class="location-visual">
       <div class="location-visual-inner">
-        <span class="location-label">OUR HOME</span>
-        <strong>HFC</strong>
-        <span class="location-caption">KIPARA GROUNDS · THIKA</span>
+        <span class="location-label">{content.location.visualLabel}</span>
+        <strong>{content.location.visualTitle}</strong>
+        <span class="location-caption">{content.location.visualCaption}</span>
       </div>
     </div>
 
@@ -286,26 +285,33 @@ import "../styles/contact.css";
   <!-- FINAL CTA -->
   <section class="contact-cta">
 
-    <span class="eyebrow">ONE CLUB. ONE DREAM.</span>
+    <span class="eyebrow">{content.finalCta.eyebrow}</span>
 
     <h2>
-      LET'S MAKE<br />
-      <span>THINGS HAPPEN.</span>
+      {content.finalCta.headingLine1}<br />
+      <span>{content.finalCta.headingHighlight}</span>
     </h2>
 
-    <p>
-      The Homecity FC journey is built on people, passion
-      and opportunity. We look forward to hearing from you.
-    </p>
+    <p>{content.finalCta.description}</p>
 
     <div class="cta-actions">
-      <a href="https://wa.me/254704480629" class="cta-primary" target="_blank" rel="noopener noreferrer">
-        CHAT WITH US <span>→</span>
+
+      <a
+        href={content.finalCta.primaryButtonLink}
+        class="cta-primary"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        {content.finalCta.primaryButtonText} <span>→</span>
       </a>
 
-      <a href="https://mail.google.com/mail" class="cta-secondary" target="_blank" rel="noopener noreferrer">
-        SEND AN EMAIL
+      <a
+        href={content.finalCta.secondaryButtonLink}
+        class="cta-secondary"
+      >
+        {content.finalCta.secondaryButtonText}
       </a>
+
     </div>
 
   </section>
@@ -313,4 +319,3 @@ import "../styles/contact.css";
   <script src="/js/contact.js" is:inline></script>
 
 </BaseLayout>
-
