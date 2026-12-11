@@ -1,0 +1,66 @@
+
+<button class="back-to-top" id="back-to-top" aria-label="Back to top" title="Back to top">
+  ↑
+</button>
+
+<script>
+  const backToTop = document.querySelector("#back-to-top");
+
+  const updateVisibility = () => {
+    backToTop?.classList.toggle("visible", window.scrollY > 350);
+  };
+
+  window.addEventListener("scroll", updateVisibility, { passive: true });
+
+  backToTop?.addEventListener("click", () => {
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth",
+    });
+  });
+
+  updateVisibility();
+</script>
+
+<style>
+  .back-to-top {
+    position: fixed;
+    right: 25px;
+    bottom: 25px;
+    z-index: 1100;
+    width: 46px;
+    height: 46px;
+    display: grid;
+    place-items: center;
+    color: #0d0d0d;
+    background: #fec107;
+    border: 0;
+    border-radius: 50%;
+    font-size: 25px;
+    font-weight: bold;
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(12px);
+    transition: 0.25s ease;
+  }
+
+  .back-to-top.visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+
+  .back-to-top:hover {
+    background: #fff;
+  }
+
+  @media (max-width: 600px) {
+    .back-to-top {
+      right: 15px;
+      bottom: 15px;
+      width: 42px;
+      height: 42px;
+    }
+  }
+</style>

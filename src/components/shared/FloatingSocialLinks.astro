@@ -1,0 +1,71 @@
+
+---
+const socialLinks = [
+  { name: "Facebook", symbol: "f", href: "https://www.facebook.com/" },
+  { name: "Instagram", symbol: "◎", href: "https://www.instagram.com/" },
+  { name: "WhatsApp", symbol: "◉", href: "https://wa.me/" },
+  { name: "TikTok", symbol: "♪", href: "https://www.tiktok.com/" },
+];
+---
+
+<div class="floating-socials" aria-label="Follow Homecity FC">
+  {socialLinks.map((social) => (
+    <a
+      href={social.href}
+      class={`social-link ${social.name.toLowerCase()}`}
+      aria-label={`Homecity FC on ${social.name}`}
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      <span aria-hidden="true">{social.symbol}</span>
+    </a>
+  ))}
+</div>
+
+<style>
+  .floating-socials {
+    position: fixed;
+    top: 50%;
+    right: 18px;
+    z-index: 1050;
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    transform: translateY(-50%);
+  }
+
+  .social-link {
+    width: 43px;
+    height: 43px;
+    display: grid;
+    place-items: center;
+    color: #0d0d0d;
+    background: #fec107;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    font-size: 21px;
+    font-weight: 800;
+    text-decoration: none;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    transition: 0.2s ease;
+  }
+
+  .social-link:hover {
+    color: #fec107;
+    background: #1e1e1e;
+    transform: translateX(-5px);
+  }
+
+  @media (max-width: 600px) {
+    .floating-socials {
+      right: 10px;
+      gap: 9px;
+    }
+
+    .social-link {
+      width: 36px;
+      height: 36px;
+      font-size: 18px;
+    }
+  }
+</style>

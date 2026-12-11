@@ -1,0 +1,518 @@
+
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const squad = [
+  { number: "01", name: "PLAYER NAME", position: "GOALKEEPER" },
+  { number: "02", name: "PLAYER NAME", position: "DEFENDER" },
+  { number: "03", name: "PLAYER NAME", position: "DEFENDER" },
+  { number: "04", name: "PLAYER NAME", position: "DEFENDER" },
+  { number: "05", name: "PLAYER NAME", position: "DEFENDER" },
+  { number: "06", name: "PLAYER NAME", position: "MIDFIELDER" },
+  { number: "07", name: "PLAYER NAME", position: "MIDFIELDER" },
+  { number: "08", name: "PLAYER NAME", position: "MIDFIELDER" },
+  { number: "09", name: "PLAYER NAME", position: "MIDFIELDER" },
+  { number: "10", name: "PLAYER NAME", position: "FORWARD" },
+  { number: "11", name: "PLAYER NAME", position: "FORWARD" },
+  { number: "12", name: "PLAYER NAME", position: "FORWARD" },
+];
+
+const staff = [
+  { role: "HEAD COACH", name: "NAME COMING SOON" },
+  { role: "ASSISTANT COACH", name: "NAME COMING SOON" },
+  { role: "TEAM MANAGER", name: "NAME COMING SOON" },
+];
+---
+
+<BaseLayout
+  title="Senior Team | Homecity FC"
+  description="Meet the Homecity FC senior team — the players and technical staff representing the club."
+>
+  <section class="team-hero">
+    <div class="hero-content">
+      <span class="eyebrow">HOMECITY FC / FIRST TEAM</span>
+      <h1>THE FIRST TEAM.<br /><span>ONE DREAM.</span></h1>
+      <p>
+        The players who wear the badge, represent our community and compete
+        with ambition. This is the senior team of Homecity FC.
+      </p>
+      <a href="#squad" class="hero-button">MEET THE SQUAD <span>↓</span></a>
+    </div>
+    <div class="hero-number">01</div>
+  </section>
+
+  <section class="team-intro">
+    <div>
+      <span class="eyebrow">THE HOME CITY STANDARD</span>
+      <h2>ONE BADGE.<br /><span>ONE PURPOSE.</span></h2>
+    </div>
+    <p>
+      Every player has a role in the journey. Together, we work, compete
+      and represent Homecity FC with unity, discipline and determination.
+      Our story is built on the pitch, one match at a time.
+    </p>
+  </section>
+
+  <section class="squad-section" id="squad">
+    <div class="section-heading">
+      <div>
+        <span class="eyebrow">THE MEN WHO REPRESENT US</span>
+        <h2>MEET THE <span>SQUAD.</span></h2>
+      </div>
+      <p>THE SENIOR TEAM / HOMECITY FC</p>
+    </div>
+
+    <div class="squad-grid">
+      {squad.map((player) => (
+        <article class="player-card">
+          <div class="player-image">
+            <span class="player-number">{player.number}</span>
+            <span class="player-initial">H</span>
+            <span class="photo-label">PLAYER PHOTO</span>
+          </div>
+          <div class="player-info">
+            <div>
+              <span class="player-position">{player.position}</span>
+              <h3>{player.name}</h3>
+            </div>
+            <span class="player-shirt">{player.number}</span>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <p class="squad-note">
+      Official player profiles and squad photographs will be added soon.
+    </p>
+  </section>
+
+  <section class="staff-section">
+    <div class="section-heading">
+      <div>
+        <span class="eyebrow">BEHIND THE TEAM</span>
+        <h2>THE <span>TECHNICAL TEAM.</span></h2>
+      </div>
+      <p>
+        The people responsible for guiding, preparing and supporting
+        the team throughout the season.
+      </p>
+    </div>
+
+    <div class="staff-grid">
+      {staff.map((member, index) => (
+        <article class="staff-card">
+          <span class="staff-number">0{index + 1}</span>
+          <span class="staff-role">{member.role}</span>
+          <h3>{member.name}</h3>
+          <span class="staff-line"></span>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="team-values">
+    <div class="values-content">
+      <span class="eyebrow">MORE THAN THE GAME</span>
+      <h2>WE PLAY FOR<br /><span>HOMECITY.</span></h2>
+      <p>
+        We represent more than eleven players on a pitch. We represent
+        our supporters, our community and every young player who dreams
+        of wearing the Homecity badge.
+      </p>
+      <a href="/about/academies" class="outline-button">
+        DISCOVER OUR ACADEMIES <span>↗</span>
+      </a>
+    </div>
+    <div class="values-mark">H</div>
+  </section>
+
+  <section class="team-cta">
+    <span class="eyebrow">FOLLOW THE JOURNEY</span>
+    <h2>EVERY MATCH.<br /><span>EVERY MOMENT.</span></h2>
+    <p>Stay updated with Homecity FC fixtures, results and league progress.</p>
+    <a href="/match-center" class="hero-button">VISIT MATCH CENTER <span>↗</span></a>
+  </section>
+</BaseLayout>
+
+<style>
+  .team-hero {
+    min-height: 510px;
+    padding: 120px 8% 80px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    position: relative;
+    overflow: hidden;
+    color: white;
+    background:
+      radial-gradient(ellipse at 80% 45%, rgba(254, 193, 7, 0.13), transparent 42%),
+      var(--pitch-black);
+  }
+
+  .hero-content {
+    max-width: 760px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .eyebrow {
+    color: var(--primary-yellow);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2.5px;
+  }
+
+  .team-hero h1,
+  .team-values h2,
+  .team-cta h2 {
+    font-size: clamp(48px, 8vw, 92px);
+    line-height: 0.95;
+    letter-spacing: -4px;
+    font-weight: 900;
+    margin: 24px 0;
+  }
+
+  .team-hero h1 span,
+  .team-values h2 span,
+  .team-cta h2 span {
+    color: var(--primary-yellow);
+  }
+
+  .team-hero p,
+  .team-values p,
+  .team-cta p {
+    max-width: 530px;
+    color: var(--text-muted);
+    line-height: 1.8;
+    font-size: 15px;
+  }
+
+  .hero-button,
+  .outline-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 25px;
+    margin-top: 25px;
+    padding: 16px 23px;
+    background: var(--primary-yellow);
+    color: #111;
+    text-decoration: none;
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 1px;
+  }
+
+  .hero-number {
+    font-size: 150px;
+    font-weight: 900;
+    line-height: 1;
+    color: rgba(254, 193, 7, 0.10);
+  }
+
+  .team-intro {
+    padding: 85px 8%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+    background: #161616;
+    color: white;
+  }
+
+  .team-intro h2,
+  .section-heading h2 {
+    font-size: clamp(36px, 5vw, 58px);
+    line-height: 1;
+    letter-spacing: -2px;
+    font-weight: 900;
+    margin: 18px 0 0;
+  }
+
+  .team-intro h2 span,
+  .section-heading h2 span {
+    color: var(--primary-yellow);
+  }
+
+  .team-intro p {
+    color: var(--text-muted);
+    font-size: 15px;
+    line-height: 1.9;
+    max-width: 540px;
+  }
+
+  .squad-section,
+  .staff-section {
+    padding: 90px 8%;
+    background: #101010;
+    color: white;
+  }
+
+  .section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 30px;
+    margin-bottom: 45px;
+  }
+
+  .section-heading > p {
+    color: var(--text-muted);
+    font-size: 11px;
+    line-height: 1.7;
+    max-width: 300px;
+  }
+
+  .squad-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px 18px;
+  }
+
+  .player-card {
+    min-width: 0;
+  }
+
+  .player-image {
+    height: 260px;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    background:
+      linear-gradient(145deg, rgba(254, 193, 7, 0.11), transparent 60%),
+      #202020;
+    border: 1px solid #303030;
+  }
+
+  .player-image::before {
+    content: "";
+    position: absolute;
+    width: 170px;
+    height: 170px;
+    border: 1px solid rgba(254, 193, 7, 0.13);
+    border-radius: 50%;
+  }
+
+  .player-initial {
+    font-size: 120px;
+    font-weight: 900;
+    font-style: italic;
+    color: rgba(254, 193, 7, 0.13);
+  }
+
+  .player-number {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    color: var(--primary-yellow);
+    font-size: 17px;
+    font-weight: 900;
+  }
+
+  .photo-label {
+    position: absolute;
+    bottom: 15px;
+    left: 15px;
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: #888;
+    font-weight: 800;
+  }
+
+  .player-info {
+    padding: 17px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    border-bottom: 1px solid #303030;
+  }
+
+  .player-position {
+    font-size: 9px;
+    color: var(--primary-yellow);
+    font-weight: 800;
+    letter-spacing: 1.5px;
+  }
+
+  .player-info h3 {
+    font-size: 15px;
+    margin: 7px 0 0;
+    font-weight: 800;
+  }
+
+  .player-shirt {
+    color: #555;
+    font-size: 24px;
+    font-weight: 900;
+  }
+
+  .squad-note {
+    text-align: center;
+    color: #777;
+    font-size: 12px;
+    margin-top: 35px;
+  }
+
+  .staff-section {
+    background: #171717;
+  }
+
+  .staff-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .staff-card {
+    min-height: 190px;
+    padding: 28px;
+    border: 1px solid #333;
+    background: #1d1d1d;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .staff-number {
+    color: rgba(254, 193, 7, 0.3);
+    font-size: 32px;
+    font-weight: 900;
+  }
+
+  .staff-role {
+    margin-top: 25px;
+    color: var(--primary-yellow);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+  }
+
+  .staff-card h3 {
+    font-size: 16px;
+    margin: 10px 0;
+  }
+
+  .staff-line {
+    width: 35px;
+    height: 3px;
+    margin-top: auto;
+    background: var(--primary-yellow);
+  }
+
+  .team-values {
+    min-height: 420px;
+    padding: 80px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    overflow: hidden;
+    background: #0d0d0d;
+    color: white;
+  }
+
+  .team-values .values-content {
+    max-width: 650px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .values-mark {
+    font-size: clamp(200px, 35vw, 400px);
+    font-weight: 900;
+    font-style: italic;
+    line-height: 1;
+    color: rgba(254, 193, 7, 0.07);
+  }
+
+  .outline-button {
+    background: transparent;
+    border: 1px solid var(--primary-yellow);
+    color: var(--primary-yellow);
+  }
+
+  .team-cta {
+    padding: 90px 8%;
+    text-align: center;
+    background:
+      radial-gradient(ellipse at center, rgba(254, 193, 7, 0.10), transparent 55%),
+      #111;
+    color: white;
+  }
+
+  .team-cta p {
+    margin: 0 auto;
+  }
+
+  @media (max-width: 1000px) {
+    .squad-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 700px) {
+    .team-hero {
+      min-height: 420px;
+      padding: 105px 6% 60px;
+    }
+
+    .team-hero h1,
+    .team-values h2,
+    .team-cta h2 {
+      letter-spacing: -2px;
+    }
+
+    .hero-number {
+      font-size: 90px;
+    }
+
+    .team-intro {
+      grid-template-columns: 1fr;
+      gap: 20px;
+      padding: 65px 6%;
+    }
+
+    .squad-section,
+    .staff-section {
+      padding: 65px 6%;
+    }
+
+    .section-heading {
+      display: block;
+    }
+
+    .section-heading > p {
+      margin-top: 15px;
+    }
+
+    .squad-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px 13px;
+    }
+
+    .player-image {
+      height: 210px;
+    }
+
+    .player-info h3 {
+      font-size: 12px;
+    }
+
+    .staff-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .team-values {
+      padding: 65px 6%;
+    }
+
+    .values-mark {
+      display: none;
+    }
+
+    .team-cta {
+      padding: 70px 6%;
+    }
+  }
+</style>

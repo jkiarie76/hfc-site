@@ -1,0 +1,280 @@
+
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import "../styles/matchcenter.css";
+
+const teams = [
+  "LOC 20 WARRIORS FC",
+  "UMOJA YOUTH FC",
+  "KISII",
+  "DUNE FC",
+  "SANTOS FC THIKA",
+  "AVOIL FC",
+  "HOMECITY FC",
+  "OUTLIERS FC",
+  "GOSHEN COLLEGE STARS",
+  "GALAXY FC",
+];
+---
+
+<BaseLayout
+  title="Match Center | Homecity FC"
+  description="Follow Homecity FC fixtures, results and league standings in the FKF Thika League 2026/2027, Zone D."
+>
+  <!-- MATCH CENTER HERO -->
+  <section class="match-hero"
+  style="background: linear-gradient(90deg, rgba(0, 0, 0, 0.97) 0%, rgba(0, 0, 0, 0.8) 55%, rgba(0, 0, 0, 0.35) 100%), url('/images/fans.png') center 40% / cover no-repeat, var(--pitch-black);"
+  >
+    <div class="hero-overlay"></div>
+
+    <div class="hero-content">
+      <span class="eyebrow">
+        HOMECITY FC <span></span> MATCH CENTER
+      </span>
+
+      <h1>
+        EVERY MATCH.
+        <span>EVERY MOMENT.</span>
+      </h1>
+
+      <p>
+        Follow our journey through the FKF Thika League.
+        Get the latest fixtures, results and league standings
+        as Homecity FC competes in Zone D.
+      </p>
+
+      <a href="#standings" class="hero-button">
+        VIEW LEAGUE TABLE <span>↘</span>
+      </a>
+    </div>
+
+    <div class="hero-bottom">
+      <span>ONE CLUB. ONE DREAM.</span>
+      <span>SEASON 2026 / 2027</span>
+    </div>
+  </section>
+
+  <!-- COMPETITION INFORMATION -->
+  <section class="competition-strip">
+    <div class="competition-name">
+      <span class="competition-label">CURRENT COMPETITION</span>
+      <h2>FKF THIKA LEAGUE</h2>
+      <p>FOOTBALL KENYA FEDERATION</p>
+    </div>
+
+    <div class="competition-detail">
+      <span>SEASON</span>
+      <strong>2026 / 2027</strong>
+    </div>
+
+    <div class="competition-detail">
+      <span>ZONE</span>
+      <strong>D</strong>
+    </div>
+
+    <div class="competition-detail">
+      <span>TEAMS</span>
+      <strong>10</strong>
+    </div>
+  </section>
+
+  <!-- FIXTURES AND RESULTS -->
+  <section class="match-section">
+    <div class="section-heading">
+      <div>
+        <span class="eyebrow">FOLLOW THE ACTION</span>
+        <h2>FIXTURES <span>& RESULTS.</span></h2>
+        <p>Stay up to date with every Homecity match.</p>
+      </div>
+    </div>
+
+    <div class="match-tabs">
+      <a href="#fixtures" class="match-tab active">UPCOMING FIXTURES</a>
+      <a href="#results" class="match-tab">LATEST RESULTS</a>
+    </div>
+
+    <div class="match-placeholder" id="fixtures">
+      <div class="placeholder-icon">⚽</div>
+      <span class="placeholder-label">UPCOMING MATCHES</span>
+      <h3>FIXTURES COMING SOON.</h3>
+      <p>
+        Homecity FC's upcoming fixtures will be published here
+        once the official league schedule is available.
+      </p>
+    </div>
+
+    <div class="match-placeholder results-placeholder" id="results">
+      <div class="placeholder-icon">◷</div>
+      <span class="placeholder-label">MATCH RESULTS</span>
+      <h3>RESULTS COMING SOON.</h3>
+      <p>
+        Check back for completed matches, scores and
+        Homecity FC match reports.
+      </p>
+    </div>
+  </section>
+
+  <!-- LEAGUE STANDINGS -->
+  <section class="standings-section" id="standings">
+    <div class="standings-heading">
+      <div>
+        <span class="eyebrow">THE RACE FOR THE TOP</span>
+        <h2>LEAGUE <span>STANDINGS.</span></h2>
+        <p>FKF Thika League · 2026/2027 · Zone D</p>
+      </div>
+
+      <div class="table-status">
+        <span class="status-dot"></span>
+        TEAM LIST
+      </div>
+    </div>
+
+    <div class="table-card">
+      <div class="table-top">
+        <div>
+          <span class="table-kicker">OFFICIAL COMPETITION</span>
+          <h3>ZONE D TABLE</h3>
+        </div>
+
+        <span class="team-total">10 TEAMS</span>
+      </div>
+
+      <div class="table-scroll">
+        <table class="standings-table">
+          <thead>
+            <tr>
+              <th class="position-col">POS</th>
+              <th class="club-col">CLUB</th>
+              <th>P</th>
+              <th>W</th>
+              <th>D</th>
+              <th>L</th>
+              <th>GF</th>
+              <th>GA</th>
+              <th>GD</th>
+              <th class="points-col">PTS</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            {teams.map((team, index) => (
+              <tr
+                class:list={[
+                  "team-row",
+                  { "homecity-row": team === "HOMECITY FC" },
+                  { "extra-team": index >= 4 },
+                ]}
+                hidden={index >= 4}
+              >
+                <td class="position-col">{String(index + 1).padStart(2, "0")}</td>
+
+                <td class="club-col">
+                  <div class="club-name">
+                    {team === "HOMECITY FC" && (
+                      <span class="homecity-indicator">H</span>
+                    )}
+                    <span>{team}</span>
+                    {team === "HOMECITY FC" && (
+                      <span class="you-label">HOME</span>
+                    )}
+                  </div>
+                </td>
+
+                <td>—</td>
+                <td>—</td>
+                <td>—</td>
+                <td>—</td>
+                <td>—</td>
+                <td>—</td>
+                <td>—</td>
+                <td class="points-col">—</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <div class="table-disclaimer">
+        <span>!</span>
+        Standings statistics and team positions will be updated
+        using verified match results. The initial team order is
+        for display only, not an official ranking.
+      </div>
+
+      <div class="table-footer">
+        <span id="table-count">SHOWING 4 OF 10 TEAMS</span>
+
+        <button
+          type="button"
+          class="expand-table"
+          id="expand-table"
+          aria-expanded="false"
+        >
+          VIEW FULL TABLE <span id="expand-icon">↓</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="standings-legend">
+      <span><i class="legend-homecity"></i> HOMECITY FC</span>
+      <span>PTS = POINTS</span>
+      <span>GD = GOAL DIFFERENCE</span>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section class="match-cta">
+    <div>
+      <span class="eyebrow">THE HOME OF HOMECITY FOOTBALL</span>
+      <h2>BACK THE BADGE. <span>SUPPORT THE TEAM.</span></h2>
+      <p>
+        Be part of the journey. Stand with Homecity FC
+        throughout the season.
+      </p>
+    </div>
+
+    <a href="/support" class="cta-button">
+      SUPPORT HOMECITY <span>↗</span>
+    </a>
+  </section>
+</BaseLayout>
+
+<script>
+  const expandButton = document.querySelector<HTMLButtonElement>(
+    "#expand-table"
+  );
+
+  const extraRows = document.querySelectorAll<HTMLTableRowElement>(
+    ".extra-team"
+  );
+
+  const tableCount = document.querySelector<HTMLElement>(
+    "#table-count"
+  );
+
+  const expandIcon = document.querySelector<HTMLElement>(
+    "#expand-icon"
+  );
+
+  let expanded = false;
+
+  expandButton?.addEventListener("click", () => {
+    expanded = !expanded;
+
+    extraRows.forEach((row) => {
+      row.hidden = !expanded;
+    });
+
+    expandButton.setAttribute("aria-expanded", String(expanded));
+
+    expandButton.innerHTML = expanded
+      ? 'COLLAPSE TABLE <span id="expand-icon">↑</span>'
+      : 'VIEW FULL TABLE <span id="expand-icon">↓</span>';
+
+    if (tableCount) {
+      tableCount.textContent = expanded
+        ? "SHOWING 10 OF 10 TEAMS"
+        : "SHOWING 4 OF 10 TEAMS";
+    }
+  });
+</script>

@@ -1,0 +1,742 @@
+
+/* =====================================
+   GLOBAL PAGE STYLES
+===================================== */
+
+.partners-hero,
+.why-section,
+.our-partners,
+.impact-section,
+.partnership-types,
+.partnership-cta {
+  box-sizing: border-box;
+}
+
+.partners-hero *,
+.why-section *,
+.our-partners *,
+.impact-section *,
+.partnership-types *,
+.partnership-cta * {
+  box-sizing: border-box;
+}
+
+.eyebrow {
+  display: inline-block;
+  color: var(--primary-yellow);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2.5px;
+}
+
+.section-line,
+.hero-line {
+  width: 55px;
+  height: 3px;
+  background: var(--primary-yellow);
+  margin: 25px 0;
+}
+
+
+/* =====================================
+   HERO
+===================================== */
+
+.partners-hero {
+  position: relative;
+  min-height: 590px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  padding: 90px 8%;
+
+  color: var(--text-light);
+
+  background:
+    radial-gradient(
+      ellipse at 80% 50%,
+      rgba(254, 193, 7, 0.13),
+      transparent 40%
+    ),
+    linear-gradient(
+      110deg,
+      var(--pitch-black),
+      var(--carbon-gray)
+    );
+}
+
+.hero-background {
+  position: absolute;
+  inset: 0;
+  opacity: 0.1;
+
+  background: repeating-linear-gradient(
+    125deg,
+    transparent,
+    transparent 75px,
+    var(--primary-yellow) 76px,
+    transparent 78px
+  );
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: 720px;
+}
+
+.partners-hero h1 {
+  margin: 25px 0;
+  font-size: clamp(55px, 8vw, 100px);
+  line-height: 0.95;
+  font-weight: 900;
+  letter-spacing: -4px;
+}
+
+.partners-hero h1 span,
+.section-intro h2 span,
+.partners-heading h2 span,
+.impact-content h2 span,
+.types-heading h2 span,
+.partnership-cta h2 span {
+  color: var(--primary-yellow);
+}
+
+.hero-line {
+  margin: 30px 0;
+}
+
+.hero-intro {
+  max-width: 550px;
+  font-size: 19px;
+  line-height: 1.7;
+  font-weight: 600;
+}
+
+.hero-description {
+  max-width: 610px;
+  color: var(--text-muted);
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.hero-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 25px;
+  margin-top: 25px;
+  padding: 16px 23px;
+
+  background: var(--primary-yellow);
+  color: var(--pitch-black);
+  text-decoration: none;
+
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 1px;
+
+  transition: 0.25s ease;
+}
+
+.hero-button:hover {
+  background: white;
+  transform: translateY(-3px);
+}
+
+.hero-button span {
+  font-size: 20px;
+}
+
+.hero-side-label {
+  position: absolute;
+  right: 3%;
+  top: 50%;
+  writing-mode: vertical-rl;
+
+  color: #777;
+  font-size: 10px;
+  letter-spacing: 4px;
+}
+
+
+/* =====================================
+   WHY HOMECITY
+===================================== */
+
+.why-section {
+  padding: 100px 8%;
+  background: var(--pitch-black);
+  color: var(--text-light);
+}
+
+.section-intro {
+  max-width: 700px;
+  margin-bottom: 55px;
+}
+
+.section-intro h2,
+.partners-heading h2,
+.impact-content h2,
+.types-heading h2,
+.partnership-cta h2 {
+  margin: 18px 0;
+  font-size: clamp(38px, 5vw, 62px);
+  line-height: 1.05;
+  font-weight: 900;
+  letter-spacing: -2px;
+}
+
+.section-intro > p,
+.partners-heading > p,
+.types-heading > p {
+  max-width: 570px;
+  color: var(--text-muted);
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.benefits-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+.benefit-card {
+  position: relative;
+  min-height: 260px;
+  padding: 30px 25px;
+
+  background: var(--card-bg);
+  border: 1px solid var(--border-subtle);
+
+  transition: 0.3s ease;
+}
+
+.benefit-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--primary-yellow);
+}
+
+.benefit-number {
+  position: absolute;
+  top: 20px;
+  right: 22px;
+
+  color: #666;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.benefit-icon {
+  margin-bottom: 25px;
+  color: var(--primary-yellow);
+  font-size: 32px;
+}
+
+.benefit-card h3 {
+  margin: 0 0 15px;
+  font-size: 14px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+.benefit-card p {
+  color: var(--text-muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+
+/* =====================================
+   OUR PARTNERS
+===================================== */
+
+.our-partners {
+  padding: 100px 8%;
+  background: var(--carbon-gray);
+  color: var(--text-light);
+  text-align: center;
+}
+
+.partners-heading h2 {
+  margin: 20px 0;
+}
+
+.partners-heading > p {
+  margin: 0 auto;
+}
+
+.partner-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-top: 55px;
+}
+
+.partner-placeholder {
+  min-height: 155px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+
+  background: var(--card-bg);
+  border: 1px solid var(--border-subtle);
+
+  transition: 0.3s ease;
+}
+
+.partner-placeholder:hover {
+  border-color: var(--primary-yellow);
+  background: #242424;
+}
+
+.partner-placeholder span {
+  color: var(--text-muted);
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.partner-placeholder strong {
+  color: var(--primary-yellow);
+  font-size: 32px;
+  font-weight: 900;
+}
+
+.partners-note {
+  margin-top: 35px;
+  color: var(--primary-yellow);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 3px;
+}
+
+
+/* =====================================
+   BEYOND FOOTBALL
+===================================== */
+
+.impact-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 70px;
+  align-items: center;
+
+  padding: 100px 8%;
+
+  background: var(--pitch-black);
+  color: var(--text-light);
+}
+
+.impact-image {
+  position: relative;
+  min-height: 480px;
+  overflow: hidden;
+  background: var(--card-bg);
+}
+
+.impact-image img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+  object-fit: cover;
+  filter: brightness(0.78);
+  transition: transform 0.5s ease;
+}
+
+.impact-image:hover img {
+  transform: scale(1.04);
+}
+
+.image-caption {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 22px;
+
+  background: linear-gradient(
+    transparent,
+    rgba(0, 0, 0, 0.85)
+  );
+
+  color: white;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.impact-content h2 {
+  margin: 20px 0;
+}
+
+.impact-content > p {
+  color: var(--text-muted);
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.impact-list {
+  margin-top: 35px;
+}
+
+.impact-item {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+
+  padding: 18px 0;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.impact-item > span:first-child {
+  color: var(--primary-yellow);
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.impact-item h3 {
+  flex: 1;
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.impact-arrow {
+  color: var(--primary-yellow);
+  font-size: 18px;
+}
+
+
+/* =====================================
+   PARTNERSHIP TYPES
+===================================== */
+
+.partnership-types {
+  padding: 100px 8%;
+  background: var(--carbon-gray);
+  color: var(--text-light);
+}
+
+.types-heading {
+  max-width: 700px;
+  margin-bottom: 55px;
+}
+
+.types-heading h2 {
+  margin: 20px 0;
+}
+
+.types-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.type-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 320px;
+
+  padding: 35px;
+
+  background: var(--card-bg);
+  border: 1px solid var(--border-subtle);
+
+  transition: 0.3s ease;
+}
+
+.type-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--primary-yellow);
+}
+
+.featured-type {
+  background:
+    linear-gradient(
+      135deg,
+      rgba(254, 193, 7, 0.1),
+      transparent 65%
+    ),
+    var(--card-bg);
+
+  border-color: rgba(254, 193, 7, 0.4);
+}
+
+.type-number {
+  position: absolute;
+  top: 28px;
+  right: 30px;
+
+  color: var(--primary-yellow);
+  font-size: 32px;
+  font-weight: 900;
+}
+
+.type-tag {
+  color: var(--primary-yellow);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.7px;
+}
+
+.type-card h3 {
+  margin: 28px 0 15px;
+  font-size: 35px;
+  line-height: 1.05;
+  font-weight: 900;
+  letter-spacing: -1px;
+}
+
+.type-card p {
+  max-width: 420px;
+  color: var(--text-muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.type-card a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  margin-top: auto;
+  padding-top: 25px;
+
+  color: var(--primary-yellow);
+  text-decoration: none;
+
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 1px;
+
+  border-top: 1px solid var(--border-subtle);
+}
+
+.type-card a span {
+  font-size: 20px;
+}
+
+.type-card a:hover {
+  color: white;
+}
+
+
+/* =====================================
+   FINAL CTA
+===================================== */
+
+.partnership-cta {
+  position: relative;
+  overflow: hidden;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 30px;
+
+  padding: 100px 8%;
+
+  background:
+    radial-gradient(
+      circle at 80% 50%,
+      rgba(254, 193, 7, 0.12),
+      transparent 35%
+    ),
+    var(--pitch-black);
+
+  color: var(--text-light);
+}
+
+.cta-content {
+  position: relative;
+  z-index: 1;
+  max-width: 650px;
+}
+
+.partnership-cta h2 {
+  margin: 22px 0;
+}
+
+.partnership-cta p {
+  max-width: 530px;
+  color: var(--text-muted);
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.cta-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-top: 30px;
+}
+
+.cta-primary,
+.cta-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+
+  padding: 16px 22px;
+
+  text-decoration: none;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 1px;
+
+  transition: 0.25s ease;
+}
+
+.cta-primary {
+  background: var(--primary-yellow);
+  color: var(--pitch-black);
+}
+
+.cta-primary:hover {
+  background: white;
+  transform: translateY(-3px);
+}
+
+.cta-primary span {
+  font-size: 19px;
+}
+
+.cta-secondary {
+  border: 1px solid var(--border-subtle);
+  color: var(--text-light);
+}
+
+.cta-secondary:hover {
+  border-color: var(--primary-yellow);
+  color: var(--primary-yellow);
+}
+
+.cta-decoration {
+  display: grid;
+  place-items: center;
+
+  width: 220px;
+  height: 220px;
+  flex-shrink: 0;
+
+  border: 2px solid var(--border-subtle);
+  border-radius: 50%;
+
+  transform: rotate(-12deg);
+}
+
+.cta-decoration span {
+  color: var(--border-subtle);
+  font-size: 70px;
+  font-weight: 900;
+}
+
+
+/* =====================================
+   RESPONSIVE DESIGN
+===================================== */
+
+@media (max-width: 1000px) {
+
+  .benefits-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .impact-section {
+    gap: 35px;
+  }
+
+}
+
+@media (max-width: 700px) {
+
+  .partners-hero {
+    min-height: 530px;
+    padding: 75px 7%;
+  }
+
+  .partners-hero h1 {
+    letter-spacing: -2px;
+  }
+
+  .hero-side-label {
+    display: none;
+  }
+
+  .why-section,
+  .our-partners,
+  .partnership-types {
+    padding: 75px 6%;
+  }
+
+  .benefits-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .benefit-card {
+    padding: 23px 18px;
+  }
+
+  .partner-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .partner-placeholder {
+    min-height: 120px;
+  }
+
+  .impact-section {
+    grid-template-columns: 1fr;
+    padding: 75px 6%;
+  }
+
+  .impact-image {
+    min-height: 350px;
+  }
+
+  .types-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .partnership-cta {
+    padding: 75px 7%;
+  }
+
+  .cta-decoration {
+    display: none;
+  }
+
+}
+
+@media (max-width: 420px) {
+
+  .benefits-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .partner-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .type-card {
+    padding: 28px 22px;
+  }
+
+  .type-card h3 {
+    font-size: 30px;
+  }
+
+  .cta-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+}

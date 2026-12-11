@@ -1,0 +1,316 @@
+
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import "../styles/contact.css";
+---
+
+<BaseLayout
+  title="Contact Us | Homecity FC"
+  description="Get in touch with Homecity FC. Contact us about football, partnerships, academy programmes and general enquiries."
+>
+
+  <!-- HERO SECTION -->
+  <section class="contact-hero">
+    <div class="hero-pattern"></div>
+
+    <div class="hero-content">
+      <span class="eyebrow">CONTACT HOMECITY FC</span>
+
+      <h1>
+        GET IN TOUCH.<br />
+        <span>WE'RE HERE.</span>
+      </h1>
+
+      <div class="yellow-line"></div>
+
+      <p>
+        Have a question, an idea or want to be part of the
+        Homecity FC journey? We'd love to hear from you.
+      </p>
+
+      <a href="#contact-details" class="hero-button">
+        GET IN TOUCH <span>→</span>
+      </a>
+    </div>
+
+    <div class="hero-side-label">
+      HOMECITY FC · CONTACT
+    </div>
+  </section>
+
+
+  <!-- CONTACT DETAILS -->
+  <section class="contact-details" id="contact-details">
+
+    <div class="section-heading">
+      <span class="eyebrow">WE'RE JUST A MESSAGE AWAY</span>
+      <h2>LET'S START A <span>CONVERSATION.</span></h2>
+      <p>
+        Whether you're a supporter, parent, potential partner or
+        simply interested in the club, our team is ready to connect.
+      </p>
+    </div>
+
+    <div class="contact-cards">
+
+      <article class="contact-card">
+        <div class="contact-icon">☎</div>
+        <span class="card-label">GIVE US A CALL</span>
+        <h3>Phone</h3>
+        <a href="tel:+254704480629">+254 704 480629</a>
+        <span class="card-note">Speak directly with our team</span>
+      </article>
+
+      <article class="contact-card">
+        <div class="contact-icon">◉</div>
+        <span class="card-label">CHAT WITH US</span>
+        <h3>WhatsApp</h3>
+        <a
+          href="https://wa.me/254704480629"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Message us
+        </a>
+        <span class="card-note">Connect with us on WhatsApp</span>
+      </article>
+
+      <article class="contact-card">
+        <div class="contact-icon">✉</div>
+        <span class="card-label">SEND AN EMAIL</span>
+        <h3>Email</h3>
+        <a href="https://mail.google.com/mail" target="_blank" rel="noopener noreferrer">
+          info@homecityfc.co.ke
+        </a>
+        <span class="card-note">For enquiries and collaborations</span>
+      </article>
+
+      <article class="contact-card">
+        <div class="contact-icon">⌖</div>
+        <span class="card-label">COME VISIT US</span>
+        <h3>Our Location</h3>
+        <a href="https://www.google.com/maps/place/Homecity+FC" target="_blank" rel="noopener noreferrer">
+          View on Google Maps
+          <p>Kipara Grounds, Kisii Estate</p>
+        </a>
+        <span class="card-note">Thika, Kenya</span>
+      </article>
+
+    </div>
+  </section>
+
+
+  <!-- CONTACT FORM -->
+  <section class="message-section" id="send-message">
+
+    <div class="message-intro">
+      <span class="eyebrow">SEND US A MESSAGE</span>
+
+      <h2>
+        WE'D LOVE TO<br />
+        <span>HEAR FROM YOU.</span>
+      </h2>
+
+      <div class="yellow-line"></div>
+
+      <p>
+        Fill in the form and tell us how we can help.
+        Whether it's about joining the academy, supporting
+        the club or working together, we're listening.
+      </p>
+
+      <div class="message-highlight">
+        <span class="highlight-mark">HFC</span>
+        <div>
+          <strong>ONE CLUB. ONE DREAM.</strong>
+          <p>Building connections on and off the pitch.</p>
+        </div>
+      </div>
+    </div>
+
+
+    <div class="contact-form-wrapper">
+
+      <form id="contact-form" class="contact-form" action="https://api.web3forms.com/submit" method="POST" >
+
+        <input type="hidden" name="access_key" value="38996676-c486-43a0-ac91-84b2d9213131">
+
+        <div class="form-heading">
+          <h3>Send an Enquiry</h3>
+          <p>All fields marked with * are required.</p>
+        </div>
+
+        <div class="form-row">
+
+          <div class="form-group">
+            <label for="name">FULL NAME *</label>
+            <input
+              type="text"
+              id="name"
+              name="name"
+              placeholder="Enter your full name"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="email">EMAIL ADDRESS *</label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              placeholder="Enter your email address"
+              required
+            />
+          </div>
+
+        </div>
+
+
+        <div class="form-row">
+
+          <div class="form-group">
+            <label for="phone">PHONE NUMBER</label>
+            <input
+              type="tel"
+              id="phone"
+              name="phone"
+              placeholder="+254..."
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="enquiry">ENQUIRY TYPE *</label>
+            <select id="enquiry" name="enquiry" required>
+              <option value="">Select an enquiry</option>
+              <option value="General Enquiry">General Enquiry</option>
+              <option value="Academy Registration">Academy Registration</option>
+              <option value="Partnership and Sponsorship">Partnership & Sponsorship</option>
+              <option value="Football Trials">Football Trials</option>
+              <option value="Matchday and Fixtures">Matchday & Fixtures</option>
+              <option value="Media and Press">Media & Press</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+
+        </div>
+
+
+        <div class="form-group">
+          <label for="subject">SUBJECT *</label>
+          <input
+            type="text"
+            id="subject"
+            name="subject"
+            placeholder="What is your enquiry about?"
+            required
+          />
+        </div>
+
+
+        <div class="form-group">
+          <label for="message">YOUR MESSAGE *</label>
+          <textarea
+            id="message"
+            name="message"
+            rows="6"
+            placeholder="Write your message here..."
+            required
+          ></textarea>
+        </div>
+
+
+        <button type="submit" class="submit-button">
+          SEND YOUR MESSAGE <span>→</span>
+        </button>
+
+        <p id="form-status" class="form-disclaimer">
+          Your enquiry will be sent directly to the Homecity FC team.
+        </p>
+
+      </form>
+
+    </div>
+  </section>
+
+
+  <!-- LOCATION SECTION -->
+  <section class="location-section">
+
+    <div class="location-content">
+
+      <span class="eyebrow">FIND YOUR WAY TO HOMECITY</span>
+
+      <h2>
+        COME VISIT<br />
+        <span>THE CLUB.</span>
+      </h2>
+
+      <div class="yellow-line"></div>
+
+      <p>
+        Football brings people together. We'd love to welcome
+        you to our home and share the Homecity FC experience.
+      </p>
+
+      <div class="location-address">
+        <span class="address-icon">⌖</span>
+        <div>
+          <strong>KIPARA GROUNDS</strong>
+          <p>Kisii Estate, Thika, Kenya</p>
+        </div>
+      </div>
+
+      <a
+        href="https://www.google.com/maps/search/?api=1&query=Kipara+Grounds+Kisii+Estate+Thika+Kenya"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="location-button"
+      >
+        GET DIRECTIONS <span>→</span>
+      </a>
+
+    </div>
+
+    <div class="location-visual">
+      <div class="location-visual-inner">
+        <span class="location-label">OUR HOME</span>
+        <strong>HFC</strong>
+        <span class="location-caption">KIPARA GROUNDS · THIKA</span>
+      </div>
+    </div>
+
+  </section>
+
+
+  <!-- FINAL CTA -->
+  <section class="contact-cta">
+
+    <span class="eyebrow">ONE CLUB. ONE DREAM.</span>
+
+    <h2>
+      LET'S MAKE<br />
+      <span>THINGS HAPPEN.</span>
+    </h2>
+
+    <p>
+      The Homecity FC journey is built on people, passion
+      and opportunity. We look forward to hearing from you.
+    </p>
+
+    <div class="cta-actions">
+      <a href="https://wa.me/254704480629" class="cta-primary" target="_blank" rel="noopener noreferrer">
+        CHAT WITH US <span>→</span>
+      </a>
+
+      <a href="https://mail.google.com/mail" class="cta-secondary" target="_blank" rel="noopener noreferrer">
+        SEND AN EMAIL
+      </a>
+    </div>
+
+  </section>
+
+  <script src="/js/contact.js" is:inline></script>
+
+</BaseLayout>
+

@@ -1,0 +1,131 @@
+
+<footer class="site-footer">
+  <div class="footer-content">
+    <div class="footer-brand">
+      <img src="/images/home-city-fc-logo-44.svg" alt="Homecity FC logo" />
+      <h2>HOMECITY <span>FC.</span></h2>
+      <p>Football. Community. Excellence.</p>
+    </div>
+
+    <div class="footer-column">
+      <h3>Explore</h3>
+      <a href="/">Home</a>
+      <a href="/about">About Us</a>
+      <a href="/senior-team">Senior Team</a>
+      <a href="/women-team">Women Team</a>
+      <a href="/academies">Academies</a>
+    </div>
+
+    <div class="footer-column">
+      <h3>Club</h3>
+      <a href="/match-center">Match Center</a>
+      <a href="/news">News</a>
+      <a href="/gallery">Gallery</a>
+      <a href="/fan-shop">Fan Shop</a>
+      <a href="/partners">Partners</a>
+    </div>
+
+    <div class="footer-column">
+      <h3>Get in Touch</h3>
+      <a href="/contact">Contact Us</a>
+      <a href="/support">Support Us</a>
+      <a href="https://mail.google.com/mail" target="_blank" rel="noopener noreferrer">Email the Club</a>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>© {new Date().getFullYear()} Homecity FC. All rights reserved.</p>
+    <p>Built for the love of football.</p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    padding: 65px 5% 20px;
+    color: #fff;
+    background: #0d0d0d;
+    border-top: 2px solid #fec107;
+  }
+
+  .footer-content {
+    max-width: 1400px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 1.5fr repeat(3, 1fr);
+    gap: 40px;
+  }
+
+  .footer-brand img {
+    width: 75px;
+    height: 75px;
+    object-fit: contain;
+  }
+
+  .footer-brand h2 {
+    font-size: 22px;
+    margin: 12px 0 8px;
+  }
+
+  .footer-brand h2 span {
+    color: #fec107;
+  }
+
+  .footer-brand p,
+  .footer-bottom {
+    color: #aaa;
+    font-size: 13px;
+  }
+
+  .footer-column {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 13px;
+  }
+
+  .footer-column h3 {
+    margin: 0 0 8px;
+    color: #fec107;
+    font-size: 15px;
+  }
+
+  .footer-column a {
+    color: #aaa;
+    font-size: 13px;
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .footer-column a:hover {
+    color: #fec107;
+  }
+
+  .footer-bottom {
+    max-width: 1400px;
+    margin: 45px auto 0;
+    padding-top: 20px;
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+  }
+
+  .footer-bottom p {
+    margin: 0;
+  }
+
+  @media (max-width: 750px) {
+    .footer-content {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 35px 20px;
+    }
+
+    .footer-brand {
+      grid-column: 1 / -1;
+    }
+
+    .footer-bottom {
+      flex-direction: column;
+    }
+  }
+</style>

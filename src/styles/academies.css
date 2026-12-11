@@ -1,0 +1,445 @@
+.academy-hero {
+    min-height: 510px;
+    padding: 120px 8% 80px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    position: relative;
+    overflow: hidden;
+    color: white;
+    background: radial-gradient(ellipse at 80% 40%, rgba(254,193,7,.13), transparent 42%), var(--pitch-black);
+  }
+
+  .hero-content { max-width: 760px; position: relative; z-index: 1; }
+  .eyebrow { color: var(--primary-yellow); font-size: 10px; font-weight: 800; letter-spacing: 2.5px; }
+  .academy-hero h1, .academy-cta h2 {
+    font-size: clamp(46px, 8vw, 90px);
+    line-height: .95;
+    letter-spacing: -4px;
+    font-weight: 900;
+    margin: 24px 0;
+  }
+  .academy-hero h1 span, .academy-cta h2 span, .intro-heading h2 span,
+  .section-heading h2 span, .values-heading h2 span, .senior-pathway h2 span {
+    color: var(--primary-yellow);
+  }
+  .academy-hero p, .academy-cta p {
+    max-width: 540px;
+    color: var(--text-muted);
+    line-height: 1.8;
+    font-size: 15px;
+  }
+  .yellow-button, .outline-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 24px;
+    margin-top: 24px;
+    padding: 16px 22px;
+    background: var(--primary-yellow);
+    color: #111;
+    text-decoration: none;
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 1px;
+  }
+  .hero-mark {
+    font-size: clamp(200px, 30vw, 380px);
+    line-height: 1;
+    font-weight: 900;
+    font-style: italic;
+    color: rgba(254,193,7,.07);
+  }
+
+  .academy-intro {
+    padding: 85px 8%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+    background: #161616;
+    color: white;
+  }
+  .intro-heading h2, .values-heading h2, .senior-pathway h2 {
+    font-size: clamp(38px, 5vw, 62px);
+    line-height: 1;
+    letter-spacing: -2px;
+    font-weight: 900;
+    margin: 18px 0;
+  }
+  .intro-copy p, .senior-pathway p {
+    color: var(--text-muted);
+    line-height: 1.9;
+    font-size: 14px;
+  }
+
+  .pathway-section {
+    padding: 90px 8%;
+    background: #101010;
+    color: white;
+  }
+  .section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 30px;
+    margin-bottom: 45px;
+  }
+  .section-heading h2 {
+    font-size: clamp(36px, 5vw, 58px);
+    line-height: 1;
+    letter-spacing: -2px;
+    font-weight: 900;
+    margin: 18px 0 0;
+  }
+  .section-heading > p {
+    max-width: 330px;
+    color: var(--text-muted);
+    line-height: 1.8;
+    font-size: 13px;
+  }
+  .pathway-list { border-top: 1px solid #333; }
+  .pathway-card {
+    display: grid;
+    grid-template-columns: 75px 1.2fr 1fr 25px;
+    gap: 30px;
+    align-items: center;
+    padding: 35px 10px;
+    border-bottom: 1px solid #333;
+    transition: background .25s;
+  }
+  .pathway-card:hover { background: #181818; }
+  .level-number { color: var(--primary-yellow); font-size: 25px; font-weight: 900; }
+  .level-age, .focus-title {
+    color: var(--primary-yellow);
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 2px;
+  }
+  .level-main h3 { font-size: 25px; margin: 9px 0; font-weight: 900; }
+  .level-main p { color: var(--text-muted); font-size: 12px; line-height: 1.8; max-width: 420px; }
+  .level-focus ul { list-style: none; padding: 0; margin: 12px 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .level-focus li { color: #bbb; font-size: 11px; }
+  .level-focus li::before { content: "— "; color: var(--primary-yellow); }
+  .level-arrow { color: var(--primary-yellow); font-size: 22px; }
+  .pathway-note { color: #777; font-size: 11px; margin-top: 25px; }
+
+  .academy-values {
+    padding: 85px 8%;
+    background: #171717;
+    color: white;
+  }
+  .values-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-top: 40px;
+  }
+  .values-grid article { padding: 25px 20px; border: 1px solid #333; background: #1d1d1d; }
+  .values-grid article > span { color: var(--primary-yellow); font-size: 25px; font-weight: 900; }
+  .values-grid h3 { font-size: 13px; line-height: 1.5; margin: 20px 0 10px; }
+  .values-grid p { color: var(--text-muted); font-size: 12px; line-height: 1.8; }
+
+  .senior-pathway {
+    padding: 85px 8%;
+    display: grid;
+    grid-template-columns: 1.2fr .8fr;
+    gap: 50px;
+    align-items: center;
+    background: #0d0d0d;
+    color: white;
+  }
+  .senior-pathway > div:first-child { max-width: 600px; }
+  .outline-button { background: transparent; color: var(--primary-yellow); border: 1px solid var(--primary-yellow); }
+  .pathway-graphic { display: flex; flex-direction: column; align-items: center; }
+  .pathway-node {
+    width: min(100%, 260px);
+    padding: 19px;
+    border: 1px solid #444;
+    text-align: center;
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: 2px;
+  }
+  .pathway-node.highlight { background: var(--primary-yellow); color: #111; border-color: var(--primary-yellow); }
+  .pathway-connector { width: 2px; height: 35px; background: var(--primary-yellow); }
+
+  .academy-cta {
+    padding: 90px 8%;
+    text-align: center;
+    color: white;
+    background: radial-gradient(ellipse at center, rgba(254,193,7,.10), transparent 55%), #111;
+  }
+  .academy-cta p { 
+    margin: auto; 
+    }
+
+
+/* ================================
+   HOME CITY FC ACADEMY LEVELS
+================================ */
+
+.academy-levels {
+  padding: 90px 5%;
+  background: var(--pitch-black);
+  overflow: hidden;
+}
+
+.academy-container {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* Heading */
+
+.academy-heading {
+  max-width: 650px;
+  margin-bottom: 45px;
+}
+
+.academy-eyebrow {
+  display: inline-block;
+  color: var(--primary-yellow);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  margin-bottom: 15px;
+}
+
+.academy-heading h2 {
+  font-size: clamp(30px, 4vw, 46px);
+  font-weight: 900;
+  text-transform: uppercase;
+  line-height: 1.1;
+  margin: 0 0 18px;
+}
+
+.academy-heading h2 span {
+  color: var(--primary-yellow);
+}
+
+.academy-heading p {
+  color: var(--text-muted);
+  font-size: 15px;
+  line-height: 1.8;
+  margin: 0;
+}
+
+/* Academy grid */
+
+.academy-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 14px;
+}
+
+/* Individual cards */
+
+.academy-card {
+  position: relative;
+  min-width: 0;
+  min-height: 285px;
+  padding: 25px 18px;
+  background: var(--carbon-gray);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  transition: transform 0.3s ease,
+              background 0.3s ease,
+              border-color 0.3s ease;
+  overflow: hidden;
+}
+
+.academy-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 3px;
+  background: var(--primary-yellow);
+  transition: width 0.3s ease;
+}
+
+.academy-card:hover {
+  transform: translateY(-7px);
+  background: var(--card-bg);
+  border-color: var(--primary-yellow);
+}
+
+.academy-card:hover::before {
+  width: 100%;
+}
+
+/* Card numbering */
+
+.academy-number {
+  color: rgba(255, 255, 255, 0.25);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin-bottom: 28px;
+}
+
+/* Age group */
+
+.academy-age {
+  color: var(--primary-yellow);
+  font-size: 43px;
+  font-weight: 900;
+  line-height: 1;
+  margin-bottom: 14px;
+}
+
+/* Card title */
+
+.academy-card h3 {
+  color: var(--text-light);
+  font-size: 15px;
+  font-weight: 800;
+  text-transform: uppercase;
+  margin: 0 0 12px;
+}
+
+/* Card description */
+
+.academy-card p {
+  color: var(--text-muted);
+  font-size: 12px;
+  line-height: 1.7;
+  margin: 0 0 22px;
+}
+
+/* Age label */
+
+.academy-tag {
+  margin-top: auto;
+  padding: 7px 10px;
+  color: var(--primary-yellow);
+  background: rgba(254, 193, 7, 0.08);
+  border: 1px solid var(--border-subtle);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+/* Footer */
+
+.academy-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-top: 30px;
+  padding-top: 22px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.academy-footer > span {
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.academy-footer a {
+  color: var(--primary-yellow);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.academy-footer a:hover {
+  color: var(--text-light);
+}
+
+.academy-footer a span {
+  margin-left: 8px;
+  font-size: 18px;
+}
+
+/* ================================
+   RESPONSIVE DESIGN
+================================ */
+
+/* Smaller desktops and laptops */
+
+@media (max-width: 1200px) {
+  .academy-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Tablets */
+
+@media (max-width: 768px) {
+  .academy-levels {
+    padding: 70px 5%;
+  }
+
+  .academy-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .academy-card {
+    min-height: 260px;
+  }
+}
+
+/* Mobile phones */
+
+@media (max-width: 480px) {
+  .academy-levels {
+    padding: 60px 20px;
+  }
+
+  .academy-heading {
+    margin-bottom: 30px;
+  }
+
+  .academy-grid {
+    display: flex;
+    overflow-x: auto;
+    gap: 12px;
+    padding: 5px 2px 18px;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: thin;
+    scrollbar-color: var(--primary-yellow) var(--carbon-gray);
+  }
+
+  .academy-card {
+    flex: 0 0 230px;
+    min-height: 265px;
+    scroll-snap-align: start;
+  }
+
+  .academy-footer {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+
+  @media (max-width: 850px) {
+    .pathway-card { grid-template-columns: 50px 1fr 1fr 20px; gap: 15px; }
+    .values-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 650px) {
+    .academy-hero { min-height: 420px; padding: 105px 6% 60px; }
+    .academy-hero h1, .academy-cta h2 { letter-spacing: -2px; }
+    .hero-mark { display: none; }
+    .academy-intro, .senior-pathway { grid-template-columns: 1fr; gap: 25px; padding: 65px 6%; }
+    .pathway-section, .academy-values { padding: 65px 6%; }
+    .section-heading { display: block; }
+    .section-heading > p { margin-top: 15px; }
+    .pathway-card { grid-template-columns: 40px 1fr 20px; gap: 12px; }
+    .level-focus { grid-column: 2 / 3; }
+    .level-focus ul { grid-template-columns: 1fr 1fr; }
+    .level-main h3 { font-size: 21px; }
+    .values-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+    .values-grid article { padding: 18px 14px; }
+    .academy-cta { padding: 70px 6%; }
+  }

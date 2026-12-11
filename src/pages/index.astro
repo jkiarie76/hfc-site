@@ -1,16 +1,295 @@
+
 ---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import "../styles/home.css";
+
+const teams = [
+  {
+    number: "01",
+    name: "SENIOR TEAM",
+    description: "The first team. The badge. The ambition.",
+    link: "/about/senior-team",
+    label: "MEET THE SQUAD",
+    status: "EXPLORE TEAM",
+    className: "senior",
+  },
+  {
+    number: "02",
+    name: "ACADEMIES",
+    description: "Developing talent and inspiring the next generation.",
+    link: "/about/academies",
+    label: "DISCOVER ACADEMIES",
+    status: "PLAYER DEVELOPMENT",
+    className: "academy",
+  },
+  {
+    number: "03",
+    name: "WOMEN TEAM",
+    description: "A new chapter in the Homecity football journey.",
+    link: "/about/women-team",
+    label: "COMING SOON",
+    status: "COMING SOON",
+    className: "women",
+  },
+];
+
+const quickLinks = [
+  { number: "01", title: "MATCH CENTER", description: "Fixtures, results and standings.", link: "/match-center" },
+  { number: "02", title: "LATEST NEWS", description: "What's happening at Homecity.", link: "/news" },
+  { number: "03", title: "OUR GALLERY", description: "Explore the moments behind the badge.", link: "/about/gallery" },
+];
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<BaseLayout
+  title="Homecity FC | One Club. One Dream."
+  description="The official Homecity FC website. Follow our teams, fixtures, news, community and journey."
+>
+  
+  <!-- HERO -->
+  <section class="home-hero">
+    <div class="hero-image">
+      <img
+        src="/images/hfc1.png"
+        alt="Homecity FC senior team"
+        fetchpriority="high"
+      />
+    </div>
+
+    <div class="hero-overlay"></div>
+
+    <div class="hero-content">
+      <div class="hero-kicker">
+        <span class="kicker-line"></span>
+        ONE CLUB. ONE DREAM.
+      </div>
+
+      <h1>
+        THIS IS<br />
+        <span>HOMECITY.</span>
+      </h1>
+
+      <p>
+        More than a football club. We are building a community,
+        developing talent and creating opportunities through the
+        beautiful game.
+      </p>
+
+      <div class="hero-actions">
+        <a href="/about" class="primary-button">
+          DISCOVER HOMECITY <span>↗</span>
+        </a>
+
+        <a href="/match-center" class="secondary-button">
+          MATCH CENTER
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-bottom">
+      <span>HOMECITY FOOTBALL CLUB</span>
+      <span class="hero-scroll">SCROLL TO EXPLORE <span>↓</span></span>
+      <span>THIKA · KENYA</span>
+    </div>
+
+    <div class="hero-side-text">
+      FOOTBALL · COMMUNITY · OPPORTUNITY
+    </div>
+  </section>
+
+  <!-- MATCH CENTER -->
+  <section class="match-section">
+    <div class="match-heading">
+      <div>
+        <span class="eyebrow">FOLLOW THE JOURNEY</span>
+        <h2>THE MATCH <span>CENTER.</span></h2>
+      </div>
+      <a href="/match-center" class="text-link">
+        VIEW ALL FIXTURES <span>↗</span>
+      </a>
+    </div>
+
+    <div class="match-panel">
+      <div class="competition-info">
+        <span>FKF THIKA LEAGUE</span>
+        <span>2026 / 2027 · ZONE D</span>
+      </div>
+
+      <div class="match-placeholder">
+        <div class="match-team">
+          <img src="/images/home-city-fc-logo-44.svg" alt="Homecity FC logo" />
+          <strong>HOMECITY FC</strong>
+          <span>HOME TEAM</span>
+        </div>
+
+        <div class="match-status">
+          <span class="vs">VS</span>
+          <span class="match-coming">FIXTURES COMING SOON</span>
+        </div>
+
+        <div class="match-team opponent">
+          <div class="opponent-mark">?</div>
+          <strong>NEXT OPPONENT</strong>
+          <span>TO BE CONFIRMED</span>
+        </div>
+      </div>
+
+      <div class="match-footer">
+        <span>OFFICIAL FIXTURE DETAILS AWAITING CONFIRMATION</span>
+        <a href="/match-center">EXPLORE MATCH CENTER ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT THE CLUB -->
+  <section class="about-section">
+    <div class="about-image">
+      <img src="/images/fans.png" alt="Homecity FC supporters and community" />
+      <div class="image-caption">
+        <span>ONE COMMUNITY.</span>
+        <span>ONE HOME.</span>
+      </div>
+    </div>
+
+    <div class="about-content">
+      <span class="eyebrow">MORE THAN A FOOTBALL CLUB</span>
+      <h2>BUILT ON<br />FOOTBALL.<br /><span>UNITED BY<br />COMMUNITY.</span></h2>
+
+      <p>
+        Homecity FC is about more than what happens on the pitch.
+        We are building a club that connects sport, community and
+        opportunity, while creating a platform for talent to grow.
+      </p>
+
+      <p>
+        From our senior team to the next generation, every part of
+        the journey contributes to one shared ambition.
+      </p>
+
+      <a href="/about" class="primary-button">
+        OUR STORY <span>↗</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- OUR TEAMS -->
+  <section class="teams-section">
+    <div class="section-heading">
+      <div>
+        <span class="eyebrow">ONE CLUB. MANY PATHWAYS.</span>
+        <h2>MEET OUR <span>TEAMS.</span></h2>
+      </div>
+      <p>
+        Different journeys. One badge. One Homecity family.
+      </p>
+    </div>
+
+    <div class="teams-grid">
+      {teams.map((team) => (
+        <article class={`team-card ${team.className}`}>
+          <div class="team-card-visual">
+            <span class="team-number">{team.number}</span>
+            <span class="team-watermark">H</span>
+            <span class="team-status">{team.status}</span>
+          </div>
+
+          <div class="team-card-content">
+            <span class="team-small-label">HOMECITY FC</span>
+            <h3>{team.name}</h3>
+            <p>{team.description}</p>
+            <a href={team.link}>
+              {team.label} <span>↗</span>
+            </a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <!-- NEWS AND CLUB LINKS -->
+  <section class="news-section">
+    <div class="section-heading">
+      <div>
+        <span class="eyebrow">STAY IN THE KNOW</span>
+        <h2>INSIDE <span>HOMECITY.</span></h2>
+      </div>
+      <a href="/news" class="text-link">
+        ALL CLUB NEWS <span>↗</span>
+      </a>
+    </div>
+
+    <div class="news-feature">
+      <div class="news-feature-copy">
+        <span class="eyebrow">THE HOMECITY UPDATE</span>
+        <h3>EVERY STORY<br />STARTS SOMEWHERE.</h3>
+        <p>
+          Follow club announcements, match reports, academy developments
+          and the latest news from across Homecity FC.
+        </p>
+        <a href="/news" class="primary-button">
+          EXPLORE CLUB NEWS <span>↗</span>
+        </a>
+      </div>
+      <div class="news-feature-art">
+        <span>H</span>
+        <div>THE HOMECITY JOURNEY</div>
+      </div>
+    </div>
+
+    <div class="quick-links">
+      {quickLinks.map((item) => (
+        <a href={item.link} class="quick-link">
+          <span class="quick-number">{item.number}</span>
+          <div>
+            <h3>{item.title}</h3>
+            <p>{item.description}</p>
+          </div>
+          <span class="quick-arrow">↗</span>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <!-- PARTNERS -->
+  <section class="partners-section">
+    <div class="partners-copy">
+      <span class="eyebrow">GROW WITH HOMECITY</span>
+      <h2>BIG AMBITIONS.<br /><span>STRONG PARTNERSHIPS.</span></h2>
+      <p>
+        We believe in partnerships that go beyond visibility.
+        Together, we can create opportunities, develop talent and
+        make a lasting impact through football.
+      </p>
+      <a href="/partners" class="primary-button">
+        PARTNER WITH US <span>↗</span>
+      </a>
+    </div>
+
+    <div class="partner-graphic">
+      <span class="partner-plus">+</span>
+      <span class="partner-word">HOMECITY</span>
+      <span class="partner-sub">BUILT TOGETHER</span>
+    </div>
+  </section>
+
+  <!-- SUPPORT -->
+  <section class="support-section">
+    <div class="support-content">
+      <span class="eyebrow">BE PART OF THE JOURNEY</span>
+      <h2>THE FUTURE<br />IS <span>HOMECITY.</span></h2>
+      <p>
+        Every supporter, partner and community member plays a role
+        in our journey. Stand with the club and help us grow the game.
+      </p>
+      <div class="support-actions">
+        <a href="/support" class="primary-button">
+          SUPPORT HOMECITY <span>↗</span>
+        </a>
+        <a href="/contact" class="secondary-button">
+          GET IN TOUCH
+        </a>
+      </div>
+    </div>
+    <div class="support-watermark">H</div>
+  </section>
+</BaseLayout>
+

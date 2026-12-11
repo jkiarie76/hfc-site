@@ -1,0 +1,577 @@
+
+  /* HERO */
+  .match-hero {
+    position: relative;
+    min-height: 570px;
+    display: flex;
+    align-items: center;
+    padding: 100px 8%;
+    overflow: hidden;
+    
+  }
+
+  .hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(0deg, rgba(13,13,13,.75), transparent 45%);
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 760px;
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--primary-yellow);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+  }
+
+  .eyebrow span {
+    width: 25px;
+    height: 2px;
+    background: var(--primary-yellow);
+  }
+
+  .match-hero h1 {
+    margin: 25px 0;
+    color: #fff;
+    font-size: clamp(48px, 7vw, 88px);
+    font-weight: 950;
+    line-height: .98;
+    letter-spacing: -3px;
+  }
+
+  .match-hero h1 span,
+  .section-heading h2 span,
+  .standings-heading h2 span,
+  .match-cta h2 span {
+    color: var(--primary-yellow);
+  }
+
+  .hero-content > p {
+    max-width: 570px;
+    color: #c0c0c0;
+    font-size: 15px;
+    line-height: 1.8;
+  }
+
+  .hero-button,
+  .cta-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 25px;
+    margin-top: 25px;
+    padding: 16px 23px;
+    background: var(--primary-yellow);
+    color: var(--pitch-black);
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    text-decoration: none;
+    transition: .25s ease;
+  }
+
+  .hero-button:hover,
+  .cta-button:hover {
+    background: #e5ad00;
+    transform: translateY(-3px);
+  }
+
+  .hero-button span,
+  .cta-button span {
+    font-size: 17px;
+  }
+
+  .hero-bottom {
+    position: absolute;
+    z-index: 1;
+    bottom: 25px;
+    left: 8%;
+    right: 8%;
+    display: flex;
+    justify-content: space-between;
+    color: #aaa;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+  }
+
+  /* COMPETITION STRIP */
+  .competition-strip {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    align-items: center;
+    gap: 25px;
+    padding: 32px 8%;
+    background: var(--primary-yellow);
+    color: var(--pitch-black);
+  }
+
+  .competition-label,
+  .competition-detail > span {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+  }
+
+  .competition-name h2 {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 950;
+  }
+
+  .competition-name p {
+    margin: 6px 0 0;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+  }
+
+  .competition-detail {
+    padding-left: 25px;
+    border-left: 1px solid rgba(0,0,0,.2);
+  }
+
+  .competition-detail strong {
+    font-size: 19px;
+    font-weight: 950;
+  }
+
+  /* FIXTURES AND RESULTS */
+  .match-section {
+    padding: 90px 8%;
+    background: var(--pitch-black);
+  }
+
+  .section-heading,
+  .standings-heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 25px;
+    margin-bottom: 35px;
+  }
+
+  .section-heading h2,
+  .standings-heading h2,
+  .match-cta h2 {
+    margin: 15px 0;
+    color: #fff;
+    font-size: clamp(32px, 4vw, 47px);
+    font-weight: 950;
+    line-height: 1.05;
+    letter-spacing: -1.5px;
+  }
+
+  .section-heading p,
+  .standings-heading p,
+  .match-cta p {
+    color: var(--text-muted);
+    font-size: 13px;
+    line-height: 1.7;
+  }
+
+  .match-tabs {
+    display: flex;
+    gap: 25px;
+    border-bottom: 1px solid #333;
+    margin-bottom: 25px;
+  }
+
+  .match-tab {
+    padding: 15px 0;
+    color: #888;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    text-decoration: none;
+    border-bottom: 2px solid transparent;
+  }
+
+  .match-tab.active,
+  .match-tab:hover {
+    color: var(--primary-yellow);
+    border-color: var(--primary-yellow);
+  }
+
+  .match-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 250px;
+    padding: 35px 20px;
+    text-align: center;
+    background: var(--carbon-gray);
+    border: 1px solid #292929;
+  }
+
+  .results-placeholder {
+    margin-top: 18px;
+  }
+
+  .placeholder-icon {
+    margin-bottom: 15px;
+    color: var(--primary-yellow);
+    font-size: 35px;
+  }
+
+  .placeholder-label {
+    color: var(--primary-yellow);
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: 2px;
+  }
+
+  .match-placeholder h3 {
+    margin: 12px 0;
+    color: #fff;
+    font-size: 23px;
+    font-weight: 950;
+  }
+
+  .match-placeholder p {
+    max-width: 450px;
+    margin: 0;
+    color: #999;
+    font-size: 13px;
+    line-height: 1.7;
+  }
+
+  /* STANDINGS */
+  .standings-section {
+    padding: 90px 8%;
+    background: var(--carbon-gray);
+  }
+
+  .table-status {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: #aaa;
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+  }
+
+  .status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--primary-yellow);
+  }
+
+  .table-card {
+    overflow: hidden;
+    border: 1px solid #333;
+    background: #111;
+  }
+
+  .table-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 25px 28px;
+    border-bottom: 1px solid #333;
+  }
+
+  .table-kicker {
+    color: var(--primary-yellow);
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+  }
+
+  .table-top h3 {
+    margin: 7px 0 0;
+    color: #fff;
+    font-size: 20px;
+    font-weight: 950;
+  }
+
+  .team-total {
+    padding: 8px 12px;
+    border: 1px solid #444;
+    color: #aaa;
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: 1px;
+  }
+
+  .table-scroll {
+    width: 100%;
+    overflow-x: auto;
+  }
+
+  .standings-table {
+    width: 100%;
+    border-collapse: collapse;
+    white-space: nowrap;
+    text-align: center;
+  }
+
+  .standings-table th {
+    padding: 17px 12px;
+    background: #1b1b1b;
+    color: #888;
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: 1px;
+  }
+
+  .standings-table td {
+    padding: 18px 12px;
+    border-bottom: 1px solid #292929;
+    color: #aaa;
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  .standings-table .position-col {
+    width: 65px;
+    color: #777;
+  }
+
+  .standings-table .club-col {
+    min-width: 245px;
+    text-align: left;
+  }
+
+  .club-name {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #eee;
+    font-size: 11px;
+    font-weight: 900;
+  }
+
+  .homecity-indicator {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 25px;
+    height: 25px;
+    background: var(--primary-yellow);
+    color: #111;
+    font-size: 11px;
+    font-weight: 950;
+  }
+
+  .homecity-row {
+    background: rgba(254,193,7,.07);
+  }
+
+  .homecity-row td,
+  .homecity-row .club-name {
+    color: var(--primary-yellow);
+  }
+
+  .you-label {
+    padding: 4px 6px;
+    background: rgba(254,193,7,.15);
+    color: var(--primary-yellow);
+    font-size: 8px;
+    letter-spacing: 1px;
+  }
+
+  .standings-table .points-col {
+    color: var(--primary-yellow);
+    font-weight: 950;
+  }
+
+  .extra-team[hidden],
+  .match-placeholder[hidden] {
+    display: none;
+  }
+
+  .table-disclaimer {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 16px 25px;
+    border-top: 1px solid #292929;
+    color: #999;
+    font-size: 11px;
+    line-height: 1.6;
+  }
+
+  .table-disclaimer span {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 17px;
+    height: 17px;
+    border: 1px solid var(--primary-yellow);
+    border-radius: 50%;
+    color: var(--primary-yellow);
+    font-size: 10px;
+    font-weight: 900;
+  }
+
+  .table-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 20px 25px;
+    border-top: 1px solid #292929;
+  }
+
+  .table-footer > span {
+    color: #888;
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: 1px;
+  }
+
+  .expand-table {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 12px 16px;
+    border: 1px solid var(--primary-yellow);
+    background: transparent;
+    color: var(--primary-yellow);
+    font-family: inherit;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: .25s ease;
+  }
+
+  .expand-table:hover {
+    background: var(--primary-yellow);
+    color: #111;
+  }
+
+  .expand-table span {
+    font-size: 17px;
+  }
+
+  .standings-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin-top: 20px;
+    color: #888;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1px;
+  }
+
+  .standings-legend span {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .legend-homecity {
+    width: 8px;
+    height: 8px;
+    background: var(--primary-yellow);
+  }
+
+  /* CTA */
+  .match-cta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 35px;
+    padding: 75px 8%;
+    background: var(--pitch-black);
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  .match-cta > div {
+    max-width: 650px;
+  }
+
+  .match-cta h2 {
+    font-size: clamp(30px, 4vw, 43px);
+  }
+
+  .match-cta .cta-button {
+    margin-top: 0;
+    flex-shrink: 0;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 800px) {
+    .competition-strip {
+      grid-template-columns: 1fr 1fr;
+      gap: 25px;
+    }
+
+    .competition-detail {
+      padding-left: 15px;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .match-hero {
+      min-height: 520px;
+      padding: 85px 6%;
+    }
+
+    .match-hero h1 {
+      letter-spacing: -2px;
+    }
+
+    .hero-bottom {
+      left: 6%;
+      right: 6%;
+      font-size: 8px;
+    }
+
+    .competition-strip {
+      padding: 28px 6%;
+    }
+
+    .competition-name h2 {
+      font-size: 19px;
+    }
+
+    .match-section,
+    .standings-section {
+      padding: 65px 6%;
+    }
+
+    .section-heading,
+    .standings-heading {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+
+    .table-top {
+      padding: 20px;
+    }
+
+    .table-footer {
+      align-items: flex-start;
+      flex-direction: column;
+      padding: 18px;
+    }
+
+    .table-disclaimer {
+      padding: 14px 18px;
+    }
+
+    .match-cta {
+      align-items: flex-start;
+      flex-direction: column;
+      padding: 65px 6%;
+    }
+  }
+

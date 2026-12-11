@@ -1,0 +1,240 @@
+
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import "../styles/academies.css";
+
+const academyLevels = [
+  {
+    number: "01",
+    name: "FOUNDATION",
+    age: "ENTRY LEVEL",
+    description: "Introducing young players to football through movement, coordination, basic techniques and the joy of playing.",
+    focus: ["Ball mastery", "Coordination", "Basic techniques", "Love for the game"],
+  },
+  {
+    number: "02",
+    name: "DEVELOPMENT",
+    age: "SKILL DEVELOPMENT",
+    description: "Building technical ability, confidence and a better understanding of the game through structured training.",
+    focus: ["Passing and receiving", "Dribbling", "Ball control", "Teamwork"],
+  },
+  {
+    number: "03",
+    name: "ADVANCED",
+    age: "PERFORMANCE LEVEL",
+    description: "Preparing players for more demanding football through tactical awareness, decision-making and competitive experience.",
+    focus: ["Tactical awareness", "Game intelligence", "Position-specific skills", "Match preparation"],
+  },
+  {
+    number: "04",
+    name: "ELITE PATHWAY",
+    age: "NEXT LEVEL",
+    description: "Supporting talented players as they prepare for higher levels of competition and potential progression into senior football.",
+    focus: ["Performance development", "Competitive exposure", "Player discipline", "Senior team pathway"],
+  },
+];
+---
+
+<BaseLayout
+  title="Homecity FC Academies | Developing Future Champions"
+  description="Discover the Homecity FC academy pathway and our commitment to developing the next generation of football talent."
+>
+  <section class="academy-hero">
+    <div class="hero-content">
+      <span class="eyebrow">HOMECITY FC / PLAYER DEVELOPMENT</span>
+      <h1>WHERE FUTURE<br /><span>CHAMPIONS BEGIN.</span></h1>
+      <p>
+        Every great football journey starts somewhere. At Homecity FC,
+        we believe in developing talent, building character and giving
+        young players the opportunity to grow through football.
+      </p>
+      <a href="#pathway" class="yellow-button">EXPLORE OUR PATHWAY <span>↓</span></a>
+    </div>
+    <div class="hero-mark">H</div>
+  </section>
+
+  <section class="academy-intro">
+    <div class="intro-heading">
+      <span class="eyebrow">THE NEXT GENERATION</span>
+      <h2>MORE THAN<br />JUST <span>FOOTBALL.</span></h2>
+    </div>
+    <div class="intro-copy">
+      <p>
+        Our academy philosophy is built around the belief that developing
+        a footballer goes beyond what happens on the pitch.
+      </p>
+      <p>
+        We want young players to grow in confidence, discipline,
+        teamwork and responsibility while developing the skills needed
+        to enjoy and compete in the beautiful game.
+      </p>
+    </div>
+  </section>
+
+  <section class="pathway-section" id="pathway">
+    <div class="section-heading">
+      <div>
+        <span class="eyebrow">THE HOMECITY DEVELOPMENT SYSTEM</span>
+        <h2>THE PLAYER <span>PATHWAY.</span></h2>
+      </div>
+      <p>
+        A progressive approach to football development, supporting players
+        as their skills, understanding and ambitions grow.
+      </p>
+    </div>
+
+    <div class="pathway-list">
+      {academyLevels.map((level) => (
+        <article class="pathway-card">
+          <div class="level-number">{level.number}</div>
+          <div class="level-main">
+            <span class="level-age">{level.age}</span>
+            <h3>{level.name}</h3>
+            <p>{level.description}</p>
+          </div>
+          <div class="level-focus">
+            <span class="focus-title">DEVELOPMENT FOCUS</span>
+            <ul>
+              {level.focus.map((item) => <li>{item}</li>)}
+            </ul>
+          </div>
+          <span class="level-arrow">↗</span>
+        </article>
+      ))}
+    </div>
+    <p class="pathway-note">
+      Development levels shown are a proposed pathway. Official age groups
+      and programme structure will be confirmed by the club.
+    </p>
+  </section>
+
+
+  <section class="academy-levels" id="academy-levels">
+    <div class="academy-container">
+
+      <div class="academy-heading">
+        <span class="academy-eyebrow">WHAT WE OFFER</span>
+        <h2>Developing <span>Future Stars.</span></h2>
+        <p>
+          From the first touch to competitive football,
+          we nurture talent at every stage of the journey.
+        </p>
+      </div>
+
+      <div class="academy-grid">
+
+        <article class="academy-card">
+          <span class="academy-number">01</span>
+          <div class="academy-age">U7</div>
+          <h3>Foundation</h3>
+          <p>Building confidence, coordination and a love for football.</p>
+          <span class="academy-tag">AGES 5–7</span>
+        </article>
+
+        <article class="academy-card">
+          <span class="academy-number">02</span>
+          <div class="academy-age">U9</div>
+          <h3>Discovery</h3>
+          <p>Developing ball control, dribbling and basic football skills.</p>
+          <span class="academy-tag">AGES 8–9</span>
+        </article>
+
+        <article class="academy-card">
+          <span class="academy-number">03</span>
+          <div class="academy-age">U11</div>
+          <h3>Development</h3>
+          <p>Improving technical ability, teamwork and game awareness.</p>
+          <span class="academy-tag">AGES 10–11</span>
+        </article>
+
+        <article class="academy-card">
+          <span class="academy-number">04</span>
+          <div class="academy-age">U13</div>
+          <h3>Progression</h3>
+          <p>Building tactical understanding and competitive confidence.</p>
+          <span class="academy-tag">AGES 12–13</span>
+        </article>
+
+        <article class="academy-card">
+          <span class="academy-number">05</span>
+          <div class="academy-age">U15</div>
+          <h3>Performance</h3>
+          <p>Refining skills, discipline and match performance.</p>
+          <span class="academy-tag">AGES 14–15</span>
+        </article>
+
+        <article class="academy-card">
+          <span class="academy-number">06</span>
+          <div class="academy-age">U17</div>
+          <h3>Elite Pathway</h3>
+          <p>Preparing emerging players for higher-level football.</p>
+          <span class="academy-tag">AGES 16–17</span>
+        </article>
+
+      </div>
+
+      <div class="academy-footer">
+        <span>ONE CLUB. ONE DREAM.</span>
+        <a href="/contact">JOIN THE ACADEMY <span>→</span></a>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="academy-values">
+    <div class="values-heading">
+      <span class="eyebrow">OUR DEVELOPMENT PRINCIPLES</span>
+      <h2>BUILDING<br /><span>THE COMPLETE PLAYER.</span></h2>
+    </div>
+    <div class="values-grid">
+      <article>
+        <span>01</span>
+        <h3>TECHNICAL ABILITY</h3>
+        <p>Building strong football fundamentals and confidence on the ball.</p>
+      </article>
+      <article>
+        <span>02</span>
+        <h3>TACTICAL UNDERSTANDING</h3>
+        <p>Helping players understand space, decisions and the different demands of the game.</p>
+      </article>
+      <article>
+        <span>03</span>
+        <h3>CHARACTER</h3>
+        <p>Encouraging discipline, respect, commitment and responsibility.</p>
+      </article>
+      <article>
+        <span>04</span>
+        <h3>OPPORTUNITY</h3>
+        <p>Creating a pathway for talented and committed players to progress.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="senior-pathway">
+    <div>
+      <span class="eyebrow">THE BIGGER PICTURE</span>
+      <h2>FROM THE ACADEMY<br />TO THE <span>FIRST TEAM.</span></h2>
+      <p>
+        We believe in creating opportunities for young talent to develop
+        and progress. The senior team represents an important destination
+        in the wider Homecity football journey.
+      </p>
+      <a href="/about/senior-team" class="outline-button">MEET THE SENIOR TEAM <span>↗</span></a>
+    </div>
+    <div class="pathway-graphic">
+      <div class="pathway-node">ACADEMY</div>
+      <div class="pathway-connector"></div>
+      <div class="pathway-node">DEVELOPMENT</div>
+      <div class="pathway-connector"></div>
+      <div class="pathway-node highlight">SENIOR TEAM</div>
+    </div>
+  </section>
+
+  <section class="academy-cta">
+    <span class="eyebrow">THE FUTURE STARTS HERE</span>
+    <h2>EVERY CHAMPION<br /><span>STARTS SOMEWHERE.</span></h2>
+    <p>Interested in learning more about Homecity FC and our football programmes?</p>
+    <a href="/contact" class="yellow-button">CONTACT HOMECITY <span>↗</span></a>
+  </section>
+</BaseLayout>
+

@@ -1,0 +1,436 @@
+
+---
+const currentPath = Astro.url.pathname.replace(/\/$/, "") || "/";
+
+const isActive = (href: string): boolean => {
+  const normalizedHref = href.replace(/\/$/, "") || "/";
+  return currentPath === normalizedHref;
+};
+
+const navigation = [
+  { label: "Home", href: "/" },
+  {
+    label: "About Us",
+    children: [
+      { label: "Overview", href: "/about" },
+      { label: "Gallery", href: "/gallery" },
+      { label: "Senior Team", href: "/senior-team" },
+      { label: "Academies", href: "/academies" },
+      { label: "Women Team", href: "/women-team" },
+    ],
+  },
+  { label: "Match Center", href: "/match-center" },
+  { label: "News", href: "/news" },
+  { label: "Fan Shop", href: "/fan-shop" },
+  { label: "Partners", href: "/partners" },
+  { label: "Contact Us", href: "/contact" },
+  { label: "Support Us", href: "/support" },
+];
+
+const aboutIsActive = navigation
+  .find((item) => item.label === "About Us")
+  ?.children?.some((child) => isActive(child.href));
+---
+
+<header class="site-header">
+  <div class="header-container">
+
+    <!-- Club Logo -->
+    <a href="/" class="brand" aria-label="Homecity FC Home">
+      <img
+        src="/images/home-city-fc-logo-44.svg"
+        alt="Homecity FC Logo"
+        class="club-logo"
+      />
+      <span class="brand-name">HOMECITY <strong>FC</strong></span>
+    </a>
+
+    <!-- Mobile Menu Toggle -->
+    <button
+      class="menu-toggle"
+      id="menu-toggle"
+      aria-label="Open navigation menu"
+      aria-expanded="false"
+      aria-controls="main-navigation"
+    >
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <!-- Main Navigation -->
+    
+<nav
+  class="main-navigation"
+  id="main-navigation"
+  aria-label="Main navigation"
+>
+  {navigation.map((item) => (
+    item.children ? (
+      <div class:list={["nav-dropdown", { active: aboutIsActive }]}>
+        <button
+          class="dropdown-toggle"
+          aria-expanded="false"
+          aria-current={aboutIsActive ? "page" : undefined}
+        >
+          {item.label}
+          <span class="chevron">⌄</span>
+        </button>
+
+        <div class="dropdown-menu">
+          {item.children.map((child) => (
+            <a
+              href={child.href}
+              class:list={{ active: isActive(child.href) }}
+              aria-current={isActive(child.href) ? "page" : undefined}
+            >
+              {child.label}
+            </a>
+          ))}
+        </div>
+      </div>
+    ) : (
+      <a
+        href={item.href}
+        class:list={["nav-link", { active: isActive(item.href) }]}
+        aria-current={isActive(item.href) ? "page" : undefined}
+      >
+        {item.label}
+      </a>
+    )
+  ))}
+</nav>
+
+
+  </div>
+</header>
+
+<script>
+  const menuToggle = document.querySelector("#menu-toggle");
+  const navigationMenu = document.querySelector("#main-navigation");
+
+  const dropdownToggle = document.querySelector(".dropdown-toggle");
+  const dropdown = document.querySelector(".nav-dropdown");
+
+  menuToggle?.addEventListener("click", () => {
+    const isOpen = navigationMenu?.classList.toggle("menu-open");
+
+    menuToggle.classList.toggle("is-open", Boolean(isOpen));
+    menuToggle.setAttribute("aria-expanded", String(Boolean(isOpen)));
+    menuToggle.setAttribute(
+      "aria-label",
+      isOpen ? "Close navigation menu" : "Open navigation menu"
+    );
+  });
+
+  dropdownToggle?.addEventListener("click", () => {
+    const isOpen = dropdown?.classList.toggle("dropdown-open");
+
+    dropdownToggle.setAttribute("aria-expanded", String(Boolean(isOpen)));
+  });
+</script>
+
+<style>
+  .site-header {
+    width: 100%;
+    background: #0d0d0d;
+    border-bottom: 1px solid rgba(254, 193, 7, 0.15);
+    position: relative;
+    z-index: 1000;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+  }
+
+  .header-container {
+    max-width: 1400px;
+    min-height: 90px;
+    margin: 0 auto;
+    padding: 0 35px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+  }
+
+  /* Brand */
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    flex-shrink: 0;
+  }
+
+  .club-logo {
+    width: 55px;
+    height: 55px;
+    object-fit: contain;
+  }
+
+  .brand-name {
+    color: #ffffff;
+    font-size: 23px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .brand-name strong {
+    color: #fec107;
+  }
+
+  /* Main Navigation */
+  .main-navigation {
+    display: flex;
+    align-items: center;
+    gap: 23px;
+  }
+
+  .nav-link,
+  .dropdown-toggle {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 12px 0;
+    color: #ffffff;
+    background: transparent;
+    border: none;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: color 0.25s ease;
+  }
+
+  /* Left-to-right underline animation */
+  .nav-link::after,
+  .dropdown-toggle::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 4px;
+    width: 100%;
+    height: 2px;
+    background: #fec107;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s ease;
+  }
+
+  .nav-link:hover,
+  .dropdown-toggle:hover,
+  .nav-link.active,
+  .nav-dropdown.active .dropdown-toggle {
+    color: #fec107;
+  }
+
+  .nav-link:hover::after,
+  .dropdown-toggle:hover::after,
+  .nav-link.active::after,
+  .nav-dropdown.active .dropdown-toggle::after {
+    transform: scaleX(1);
+  }
+
+  /* About Us Dropdown */
+  .nav-dropdown {
+    position: relative;
+  }
+
+  .chevron {
+    font-size: 16px;
+    transition: transform 0.25s ease;
+  }
+
+  .nav-dropdown:hover .chevron,
+  .nav-dropdown.dropdown-open .chevron {
+    transform: rotate(180deg);
+  }
+
+  .dropdown-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 190px;
+    padding: 10px 0;
+    background: #161616;
+    border: 1px solid rgba(254, 193, 7, 0.15);
+    border-top: 2px solid #fec107;
+    display: flex;
+    flex-direction: column;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: opacity 0.25s ease, transform 0.25s ease,
+      visibility 0.25s ease;
+  }
+
+  .nav-dropdown:hover .dropdown-menu,
+  .nav-dropdown:focus-within .dropdown-menu,
+  .nav-dropdown.dropdown-open .dropdown-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+
+  .dropdown-menu a {
+    padding: 11px 18px;
+    color: #ffffff;
+    font-size: 13px;
+    text-decoration: none;
+    transition: color 0.2s ease, background 0.2s ease;
+  }
+
+  .dropdown-menu a:hover,
+  .dropdown-menu a.active {
+    color: #fec107;
+    background: #252525;
+    border-left: 2px solid #fec107;
+  }
+
+  /* support us style */
+  /* Support Us button */
+.nav-link[href="/support"] {
+  background: #fec107;
+  color: #0d0d0d;
+  padding: 12px 20px;
+  border-radius: 4px;
+  font-weight: 700;
+  transition: background 1 ease, transform 1s ease;
+}
+
+/* Hover effect */
+.nav-link[href="/support"]:hover {
+  background: #e5ad00;
+  color: #0d0d0d;
+  transform: translateY(-2px);
+}
+
+/* Remove the underline animation from Support Us */
+.nav-link[href="/support"]::after {
+  display: none;
+}
+
+  /* Mobile Menu Button */
+  .menu-toggle {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px;
+    width: 42px;
+    height: 42px;
+    padding: 8px;
+    background: transparent;
+    border: 1px solid rgba(254, 193, 7, 0.4);
+    border-radius: 4px;
+    cursor: pointer;
+  }
+
+  .menu-toggle span {
+    display: block;
+    width: 100%;
+    height: 2px;
+    background: #fec107;
+    transition: transform 1s ease, opacity 1s ease;
+  }
+
+  .menu-toggle.is-open span:first-child {
+    transform: translateY(8px) rotate(45deg);
+  }
+
+  .menu-toggle.is-open span:nth-child(2) {
+    opacity: 0;
+  }
+
+  .menu-toggle.is-open span:last-child {
+    transform: translateY(-8px) rotate(-45deg);
+  }
+
+  /* Responsive Navigation */
+  @media (max-width: 1100px) {
+    .header-container {
+      min-height: 80px;
+      padding: 0 22px;
+    }
+
+    .menu-toggle {
+      display: flex;
+    }
+
+    .main-navigation {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      width: 100%;
+      padding: 15px 25px 25px;
+      background: #0d0d0d;
+      border-top: 1px solid rgba(254, 193, 7, 0.15);
+      display: none;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 5px;
+    }
+
+    .main-navigation.menu-open {
+      display: flex;
+    }
+
+    .nav-link,
+    .dropdown-toggle {
+      width: 100%;
+      justify-content: space-between;
+      padding: 13px 5px;
+      font-size: 14px;
+    }
+
+    .nav-link::after,
+    .dropdown-toggle::after {
+      bottom: 5px;
+    }
+
+    .dropdown-menu {
+      position: static;
+      width: 100%;
+      display: none;
+      opacity: 1;
+      visibility: visible;
+      transform: none;
+      border: none;
+      border-left: 2px solid #fec107;
+      margin: 5px 0 10px 5px;
+      padding: 5px 0;
+    }
+
+    .nav-dropdown:hover .dropdown-menu,
+    .nav-dropdown:focus-within .dropdown-menu {
+      display: none;
+    }
+
+    .nav-dropdown.dropdown-open .dropdown-menu {
+      display: flex;
+    }
+
+    .dropdown-menu a {
+      padding: 12px 18px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .header-container {
+      padding: 0 16px;
+    }
+
+    .club-logo {
+      width: 45px;
+      height: 45px;
+    }
+
+    .brand-name {
+      font-size: 20px;
+    }
+  }
+</style>
