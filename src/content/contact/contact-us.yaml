@@ -1,117 +1,109 @@
-
 seo:
-  title: "Contact Us | Homecity FC"
-  description: "Get in touch with Homecity FC. Contact us about football, partnerships, academy programmes and general enquiries."
-
+  title: Contact Us | Homecity FC
+  description: Get in touch with Homecity FC. Contact us about football, partnerships, academy programmes and general enquiries.
 hero:
-  eyebrow: "CONTACT HOMECITY FC"
-  headingLine1: "GET IN TOUCH."
-  headingHighlight: "WE'RE HERE."
-  description: "Have a question, an idea or want to be part of the Homecity FC journey? We'd love to hear from you."
-  buttonText: "GET IN TOUCH"
-  buttonLink: "#contact-details"
-  sideLabel: "HOMECITY FC · CONTACT"
-
+  eyebrow: CONTACT US HOMECITY FC
+  headingLine1: GET IN TOUCH.
+  headingHighlight: WE'RE HERE.
+  description: Have a question, an idea or want to be part of the Homecity FC journey? We'd love to hear from you.
+  buttonText: GET IN TOUCH
+  buttonLink: '#contact-details'
+  sideLabel: HOMECITY FC · CONTACT
 contactHeading:
-  eyebrow: "WE'RE JUST A MESSAGE AWAY"
-  heading: "LET'S START A"
-  headingHighlight: "CONVERSATION."
-  description: "Whether you're a supporter, parent, potential partner or simply interested in the club, our team is ready to connect."
-
+  eyebrow: WE'RE JUST A MESSAGE AWAY
+  heading: LET'S START A
+  headingHighlight: CONVERSATION.
+  description: Whether you're a supporter, parent, potential partner or simply interested in the club, our team is ready to connect.
 contactCards:
-  - icon: "☎"
-    label: "GIVE US A CALL"
-    title: "Phone"
-    linkText: "+254 704 480629"
-    link: "tel:+254704480629"
-    note: "Speak directly with our team"
+  - icon: ☎
+    label: GIVE US A CALL
+    title: Phone
+    linkText: +254 704 480629
+    link: tel:+254704480629
+    note: Speak directly with our team
     openInNewTab: false
-
-  - icon: "◉"
-    label: "CHAT WITH US"
-    title: "WhatsApp"
-    linkText: "Message us"
-    link: "https://wa.me/254704480629"
-    note: "Connect with us on WhatsApp"
+    secondaryText: ''
+  - icon: ◉
+    label: CHAT WITH US
+    title: WhatsApp
+    linkText: Message us
+    link: https://wa.me/254704480629
+    note: Connect with us on WhatsApp
     openInNewTab: true
-
-  - icon: "✉"
-    label: "SEND AN EMAIL"
-    title: "Email"
-    linkText: "info@homecityfc.co.ke"
-    link: "mailto:info@homecityfc.co.ke"
-    note: "For enquiries and collaborations"
+    secondaryText: ''
+  - icon: ✉
+    label: SEND AN EMAIL
+    title: Email
+    linkText: info@homecityfc.co.ke
+    link: mailto:info@homecityfc.co.ke
+    note: For enquiries and collaborations
     openInNewTab: false
-
-  - icon: "⌖"
-    label: "COME VISIT US"
-    title: "Our Location"
-    linkText: "View on Google Maps"
-    link: "https://www.google.com/maps/search/?api=1&query=Kipara+Grounds+Kisii+Estate+Thika+Kenya"
-    secondaryText: "Kipara Grounds, Kisii Estate"
-    note: "Thika, Kenya"
+    secondaryText: ''
+  - icon: ⌖
+    label: COME VISIT US
+    title: Our Location
+    linkText: View on Google Maps
+    link: https://www.google.com/maps/search/?api=1&query=Kipara+Grounds+Kisii+Estate+Thika+Kenya
+    note: Thika, Kenya
     openInNewTab: true
-
+    secondaryText: Kipara Grounds, Kisii Estate
 message:
-  eyebrow: "SEND US A MESSAGE"
-  headingLine1: "WE'D LOVE TO"
-  headingHighlight: "HEAR FROM YOU."
-  description: "Fill in the form and tell us how we can help. Whether it's about joining the academy, supporting the club or working together, we're listening."
-  brandTitle: "ONE CLUB. ONE DREAM."
-  brandDescription: "Building connections on and off the pitch."
-
+  eyebrow: SEND US A MESSAGE
+  headingLine1: WE'D LOVE TO
+  headingHighlight: HEAR FROM YOU.
+  description: Fill in the form and tell us how we can help. Whether it's about joining the academy, supporting the club or working together, we're listening.
+  brandTitle: ONE CLUB. ONE DREAM.
+  brandDescription: Building connections on and off the pitch.
 form:
-  heading: "Send an Enquiry"
-  instructions: "All fields marked with * are required."
-  nameLabel: "FULL NAME *"
-  namePlaceholder: "Enter your full name"
-  emailLabel: "EMAIL ADDRESS *"
-  emailPlaceholder: "Enter your email address"
-  phoneLabel: "PHONE NUMBER"
-  phonePlaceholder: "+254..."
-  enquiryLabel: "ENQUIRY TYPE *"
-  enquiryPlaceholder: "Select an enquiry"
+  heading: Send an Enquiry
+  instructions: All fields marked with * are required.
+  nameLabel: FULL NAME *
+  namePlaceholder: Enter your full name
+  emailLabel: EMAIL ADDRESS *
+  emailPlaceholder: Enter your email address
+  phoneLabel: PHONE NUMBER
+  phonePlaceholder: +254...
+  enquiryLabel: ENQUIRY TYPE *
+  enquiryPlaceholder: Select an enquiry
   enquiryOptions:
-    - label: "General Enquiry"
-      value: "General Enquiry"
-    - label: "Academy Registration"
-      value: "Academy Registration"
-    - label: "Partnership & Sponsorship"
-      value: "Partnership and Sponsorship"
-    - label: "Football Trials"
-      value: "Football Trials"
-    - label: "Matchday & Fixtures"
-      value: "Matchday and Fixtures"
-    - label: "Media & Press"
-      value: "Media and Press"
-    - label: "Other"
-      value: "Other"
-  subjectLabel: "SUBJECT *"
-  subjectPlaceholder: "What is your enquiry about?"
-  messageLabel: "YOUR MESSAGE *"
-  messagePlaceholder: "Write your message here..."
-  buttonText: "SEND YOUR MESSAGE"
-  disclaimer: "Your enquiry will be sent directly to the Homecity FC team."
-
+    - label: General Enquiry
+      value: General Enquiry
+    - label: Academy Registration
+      value: Academy Registration
+    - label: Partnership & Sponsorship
+      value: Partnership and Sponsorship
+    - label: Football Trials
+      value: Football Trials
+    - label: Matchday & Fixtures
+      value: Matchday and Fixtures
+    - label: Media & Press
+      value: Media and Press
+    - label: Other
+      value: Other
+  subjectLabel: SUBJECT *
+  subjectPlaceholder: What is your enquiry about?
+  messageLabel: YOUR MESSAGE *
+  messagePlaceholder: Write your message here...
+  buttonText: SEND YOUR MESSAGE
+  disclaimer: Your enquiry will be sent directly to the Homecity FC team.
 location:
-  eyebrow: "FIND YOUR WAY TO HOMECITY"
-  headingLine1: "COME VISIT"
-  headingHighlight: "THE CLUB."
-  description: "Football brings people together. We'd love to welcome you to our home and share the Homecity FC experience."
-  groundName: "KIPARA GROUNDS"
-  address: "Kisii Estate, Thika, Kenya"
-  directionsText: "GET DIRECTIONS"
-  directionsLink: "https://www.google.com/maps/search/?api=1&query=Kipara+Grounds+Kisii+Estate+Thika+Kenya"
-  visualLabel: "OUR HOME"
-  visualTitle: "HFC"
-  visualCaption: "KIPARA GROUNDS · THIKA"
-
+  eyebrow: FIND YOUR WAY TO HOMECITY
+  headingLine1: COME VISIT
+  headingHighlight: THE CLUB.
+  description: Football brings people together. We'd love to welcome you to our home and share the Homecity FC experience.
+  groundName: KIPARA GROUNDS
+  address: Kisii Estate, Thika, Kenya
+  directionsText: GET DIRECTIONS
+  directionsLink: https://www.google.com/maps/search/?api=1&query=Kipara+Grounds+Kisii+Estate+Thika+Kenya
+  visualLabel: OUR HOME
+  visualTitle: HFC
+  visualCaption: KIPARA GROUNDS · THIKA
 finalCta:
-  eyebrow: "ONE CLUB. ONE DREAM."
-  headingLine1: "LET'S MAKE"
-  headingHighlight: "THINGS HAPPEN."
-  description: "The Homecity FC journey is built on people, passion and opportunity. We look forward to hearing from you."
-  primaryButtonText: "CHAT WITH US"
-  primaryButtonLink: "https://wa.me/254704480629"
-  secondaryButtonText: "SEND AN EMAIL"
-  secondaryButtonLink: "mailto:info@homecityfc.co.ke"
+  eyebrow: ONE CLUB. ONE DREAM.
+  headingLine1: LET'S MAKE
+  headingHighlight: THINGS HAPPEN.
+  description: The Homecity FC journey is built on people, passion and opportunity. We look forward to hearing from you.
+  primaryButtonText: CHAT WITH US
+  primaryButtonLink: https://wa.me/254704480629
+  secondaryButtonText: SEND AN EMAIL
+  secondaryButtonLink: mailto:info@homecityfc.co.ke
