@@ -1,0 +1,100 @@
+
+hero:
+  eyebrow: "SUPPORT HOMECITY FC"
+  headingLine1: "BE PART OF"
+  headingHighlight: "THE JOURNEY."
+  intro: "Every great football club is built by people who believe in something bigger than the game."
+  description: "Your support can help Homecity FC develop talent, create opportunities and make a lasting difference both on and off the pitch."
+  buttonText: "HOW YOU CAN HELP"
+  buttonLink: "#support-options"
+  statusText: "ONLINE SUPPORT PAYMENTS COMING SOON"
+
+whySupport:
+  eyebrow: "WHY YOUR SUPPORT MATTERS"
+  headingLine1: "MORE THAN"
+  headingHighlight: "FOOTBALL."
+  description: "Supporting Homecity FC means investing in people, creating opportunities and helping build a stronger football community."
+
+benefits:
+  - icon: "⚽"
+    title: "GROW THE GAME"
+    description: "Help strengthen the club, improve football opportunities and create a better environment for players."
+
+  - icon: "✦"
+    title: "DEVELOP TALENT"
+    description: "Support young players as they learn, grow and pursue their football ambitions."
+
+  - icon: "◎"
+    title: "BUILD COMMUNITY"
+    description: "Help football bring people together and create positive experiences beyond the pitch."
+
+optionsHeading:
+  eyebrow: "MAKE A DIFFERENCE"
+  headingLine1: "YOUR SUPPORT."
+  headingHighlight: "OUR FUTURE."
+  description: "There are different ways to become part of the Homecity FC journey. Every form of support helps us move forward."
+
+supportOptions:
+  - label: "SUPPORT THE TEAM"
+    title: "FIRST TEAM"
+    description: "Stand behind our players and help strengthen the club's football journey."
+    buttonText: "SUPPORT THE TEAM"
+    buttonLink: "#payments"
+
+  - label: "INVEST IN THE FUTURE"
+    title: "THE ACADEMY"
+    description: "Help nurture young talent and create opportunities for the next generation of footballers."
+    buttonText: "SUPPORT THE ACADEMY"
+    buttonLink: "#payments"
+
+  - label: "MAKE AN IMPACT"
+    title: "COMMUNITY"
+    description: "Help us use football to bring people together and support community initiatives."
+    buttonText: "SUPPORT THE COMMUNITY"
+    buttonLink: "#payments"
+
+payments:
+  eyebrow: "SUPPORT HOMECITY ONLINE"
+  headingLine1: "YOUR CONTRIBUTION."
+  headingHighlight: "OUR NEXT CHAPTER."
+  description: "We're working on a secure online payment experience that will make it easier for fans and well-wishers to contribute directly to Homecity FC."
+  statusText: "ONLINE PAYMENTS COMING SOON"
+  note: "Our online contribution platform is currently being prepared. We'll announce when it is ready."
+  cardTitle: "MAKE AN IMPACT."
+  cardDescription: "Your support helps us keep moving forward."
+  cardFooter: "PAYMENT OPTIONS COMING SOON"
+
+paymentMethods:
+  - name: "M-PESA"
+    icon: "M"
+    available: false
+
+  - name: "CARD"
+    icon: "▤"
+    available: false
+
+otherSupport:
+  eyebrow: "MORE WAYS TO GET INVOLVED"
+  headingLine1: "SUPPORT DOESN'T"
+  headingHighlight: "STOP AT PAYMENTS."
+  description: "You can support Homecity FC through partnerships, sponsorships, collaborations and by spreading the word about the club."
+
+otherLinks:
+  - label: "PARTNERSHIPS & SPONSORSHIPS"
+    url: "/partners"
+
+  - label: "GET IN TOUCH WITH THE CLUB"
+    url: "/contact"
+
+  - label: "CONNECT ON WHATSAPP"
+    url: "https://wa.me/254704480629"
+
+finalCta:
+  eyebrow: "LET'S BUILD SOMETHING GREAT"
+  headingLine1: "EVERY CONTRIBUTION"
+  headingHighlight: "MATTERS."
+  description: "Be part of the Homecity FC story. Together, we can create opportunities and inspire the next generation."
+  primaryButtonText: "SUPPORT HOMECITY"
+  primaryButtonLink: "#payments"
+  secondaryButtonText: "CONTACT THE CLUB"
+  secondaryButtonLink: "/contact"

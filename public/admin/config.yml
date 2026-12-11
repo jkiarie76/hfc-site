@@ -1,0 +1,134 @@
+
+backend:
+  name: github
+  repo: jkiarie76/hfc-site
+  branch: main
+
+media_folder: public/images/uploads
+public_folder: /images/uploads
+
+collections:
+  - name: support
+    label: Support Us
+    description: Manage all content displayed on the Support Us page.
+    icon: volunteer_activism
+    files:
+      - name: support_page
+        label: Support Us Page
+        file: src/content/support/support-us.yaml
+        format: yaml
+        fields:
+
+          # HERO SECTION
+          - name: hero
+            label: Hero Section
+            widget: object
+            fields:
+              - { name: eyebrow, label: Eyebrow, widget: string }
+              - { name: headingLine1, label: Heading Line 1, widget: string }
+              - { name: headingHighlight, label: Highlighted Heading, widget: string }
+              - { name: intro, label: Introduction, widget: text }
+              - { name: description, label: Description, widget: text }
+              - { name: buttonText, label: Button Text, widget: string }
+              - { name: buttonLink, label: Button Link, widget: string }
+              - { name: statusText, label: Status Message, widget: string }
+
+          # WHY SUPPORT HOMECITY
+          - name: whySupport
+            label: Why Support Homecity
+            widget: object
+            fields:
+              - { name: eyebrow, label: Eyebrow, widget: string }
+              - { name: headingLine1, label: Heading Line 1, widget: string }
+              - { name: headingHighlight, label: Highlighted Heading, widget: string }
+              - { name: description, label: Description, widget: text }
+
+          - name: benefits
+            label: Support Benefits
+            widget: list
+            label_singular: Benefit
+            summary: "{{fields.title}}"
+            fields:
+              - { name: icon, label: Icon, widget: string }
+              - { name: title, label: Title, widget: string }
+              - { name: description, label: Description, widget: text }
+
+          # WAYS TO SUPPORT
+          - name: optionsHeading
+            label: Ways to Support Heading
+            widget: object
+            fields:
+              - { name: eyebrow, label: Eyebrow, widget: string }
+              - { name: headingLine1, label: Heading Line 1, widget: string }
+              - { name: headingHighlight, label: Highlighted Heading, widget: string }
+              - { name: description, label: Description, widget: text }
+
+          - name: supportOptions
+            label: Support Options
+            widget: list
+            label_singular: Support Option
+            summary: "{{fields.title}}"
+            fields:
+              - { name: label, label: Small Label, widget: string }
+              - { name: title, label: Title, widget: string }
+              - { name: description, label: Description, widget: text }
+              - { name: buttonText, label: Button Text, widget: string }
+              - { name: buttonLink, label: Button Link, widget: string }
+
+          # PAYMENT SECTION
+          - name: payments
+            label: Payment Section
+            widget: object
+            fields:
+              - { name: eyebrow, label: Eyebrow, widget: string }
+              - { name: headingLine1, label: Heading Line 1, widget: string }
+              - { name: headingHighlight, label: Highlighted Heading, widget: string }
+              - { name: description, label: Description, widget: text }
+              - { name: statusText, label: Payment Status, widget: string }
+              - { name: note, label: Payment Note, widget: text }
+              - { name: cardTitle, label: Payment Card Title, widget: string }
+              - { name: cardDescription, label: Payment Card Description, widget: text }
+              - { name: cardFooter, label: Payment Card Footer, widget: string }
+
+          - name: paymentMethods
+            label: Payment Methods
+            widget: list
+            label_singular: Payment Method
+            summary: "{{fields.name}}"
+            fields:
+              - { name: name, label: Method Name, widget: string }
+              - { name: icon, label: Method Icon, widget: string }
+              - { name: available, label: Available, widget: boolean, default: false }
+
+          # OTHER WAYS TO SUPPORT
+          - name: otherSupport
+            label: Other Ways to Support
+            widget: object
+            fields:
+              - { name: eyebrow, label: Eyebrow, widget: string }
+              - { name: headingLine1, label: Heading Line 1, widget: string }
+              - { name: headingHighlight, label: Highlighted Heading, widget: string }
+              - { name: description, label: Description, widget: text }
+
+          - name: otherLinks
+            label: Other Support Links
+            widget: list
+            label_singular: Support Link
+            summary: "{{fields.label}}"
+            fields:
+              - { name: label, label: Link Label, widget: string }
+              - { name: url, label: Destination URL, widget: string }
+
+          # FINAL CALL TO ACTION
+          - name: finalCta
+            label: Final Call to Action
+            widget: object
+            fields:
+              - { name: eyebrow, label: Eyebrow, widget: string }
+              - { name: headingLine1, label: Heading Line 1, widget: string }
+              - { name: headingHighlight, label: Highlighted Heading, widget: string }
+              - { name: description, label: Description, widget: text }
+              - { name: primaryButtonText, label: Primary Button Text, widget: string }
+              - { name: primaryButtonLink, label: Primary Button Link, widget: string }
+              - { name: secondaryButtonText, label: Secondary Button Text, widget: string }
+              - { name: secondaryButtonLink, label: Secondary Button Link, widget: string }

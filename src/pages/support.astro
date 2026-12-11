@@ -2,11 +2,20 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import "../styles/support.css";
+import { getEntry } from "astro:content";
+
+const supportEntry = await getEntry("support", "support-us");
+
+if (!supportEntry) {
+  throw new Error("Support Us content could not be found.");
+}
+
+const content = supportEntry.data;
 ---
 
 <BaseLayout
   title="Support Us | Homecity FC"
-  description="Support Homecity FC and help us develop football talent, strengthen our community and build a brighter future."
+  description={content.hero.description}
 >
 
   <!-- HERO SECTION -->
@@ -14,33 +23,30 @@ import "../styles/support.css";
     <div class="hero-pattern"></div>
 
     <div class="hero-content">
-      <span class="eyebrow">SUPPORT HOMECITY FC</span>
+      <span class="eyebrow">{content.hero.eyebrow}</span>
 
       <h1>
-        BE PART OF<br />
-        <span>THE JOURNEY.</span>
+        {content.hero.headingLine1}<br />
+        <span>{content.hero.headingHighlight}</span>
       </h1>
 
       <div class="yellow-line"></div>
 
       <p class="hero-intro">
-        Every great football club is built by people who believe
-        in something bigger than the game.
+        {content.hero.intro}
       </p>
 
       <p class="hero-description">
-        Your support can help Homecity FC develop talent,
-        create opportunities and make a lasting difference
-        both on and off the pitch.
+        {content.hero.description}
       </p>
 
-      <a href="#support-options" class="hero-button">
-        HOW YOU CAN HELP <span>→</span>
+      <a href={content.hero.buttonLink} class="hero-button">
+        {content.hero.buttonText} <span>→</span>
       </a>
 
       <div class="hero-status">
         <span></span>
-        ONLINE SUPPORT PAYMENTS COMING SOON
+        {content.hero.statusText}
       </div>
     </div>
 
@@ -54,62 +60,35 @@ import "../styles/support.css";
   <section class="why-support">
 
     <div class="section-heading">
-      <span class="eyebrow">WHY YOUR SUPPORT MATTERS</span>
+      <span class="eyebrow">{content.whySupport.eyebrow}</span>
 
       <h2>
-        MORE THAN<br />
-        <span>FOOTBALL.</span>
+        {content.whySupport.headingLine1}<br />
+        <span>{content.whySupport.headingHighlight}</span>
       </h2>
 
       <div class="yellow-line"></div>
 
-      <p>
-        Supporting Homecity FC means investing in people,
-        creating opportunities and helping build a stronger
-        football community.
-      </p>
+      <p>{content.whySupport.description}</p>
     </div>
 
     <div class="support-benefits">
 
-      <article class="benefit-card">
-        <span class="benefit-number">01</span>
-        <div class="benefit-icon">⚽</div>
+      {content.benefits.map((benefit, index) => (
+        <article class="benefit-card">
+          <span class="benefit-number">
+            {String(index + 1).padStart(2, "0")}
+          </span>
 
-        <h3>GROW THE GAME</h3>
+          <div class="benefit-icon">{benefit.icon}</div>
 
-        <p>
-          Help strengthen the club, improve football opportunities
-          and create a better environment for players.
-        </p>
-      </article>
+          <h3>{benefit.title}</h3>
 
-      <article class="benefit-card">
-        <span class="benefit-number">02</span>
-        <div class="benefit-icon">✦</div>
-
-        <h3>DEVELOP TALENT</h3>
-
-        <p>
-          Support young players as they learn, grow and pursue
-          their football ambitions.
-        </p>
-      </article>
-
-      <article class="benefit-card">
-        <span class="benefit-number">03</span>
-        <div class="benefit-icon">◎</div>
-
-        <h3>BUILD COMMUNITY</h3>
-
-        <p>
-          Help football bring people together and create
-          positive experiences beyond the pitch.
-        </p>
-      </article>
+          <p>{benefit.description}</p>
+        </article>
+      ))}
 
     </div>
-
   </section>
 
 
@@ -117,105 +96,63 @@ import "../styles/support.css";
   <section class="support-options" id="support-options">
 
     <div class="options-heading">
-      <span class="eyebrow">MAKE A DIFFERENCE</span>
+      <span class="eyebrow">{content.optionsHeading.eyebrow}</span>
 
       <h2>
-        YOUR SUPPORT.<br />
-        <span>OUR FUTURE.</span>
+        {content.optionsHeading.headingLine1}<br />
+        <span>{content.optionsHeading.headingHighlight}</span>
       </h2>
 
-      <p>
-        There are different ways to become part of the Homecity
-        FC journey. Every form of support helps us move forward.
-      </p>
+      <p>{content.optionsHeading.description}</p>
     </div>
-
 
     <div class="options-grid">
 
-      <article class="option-card">
-        <span class="option-number">01</span>
-        <span class="option-label">SUPPORT THE TEAM</span>
+      {content.supportOptions.map((option, index) => (
+        <article class="option-card">
+          <span class="option-number">
+            {String(index + 1).padStart(2, "0")}
+          </span>
 
-        <h3>FIRST TEAM</h3>
+          <span class="option-label">{option.label}</span>
 
-        <p>
-          Stand behind our players and help strengthen the
-          club's football journey.
-        </p>
+          <h3>{option.title}</h3>
 
-        <a href="#payments">
-          SUPPORT THE TEAM <span>→</span>
-        </a>
-      </article>
+          <p>{option.description}</p>
 
-
-      <article class="option-card">
-        <span class="option-number">02</span>
-        <span class="option-label">INVEST IN THE FUTURE</span>
-
-        <h3>THE ACADEMY</h3>
-
-        <p>
-          Help nurture young talent and create opportunities
-          for the next generation of footballers.
-        </p>
-
-        <a href="#payments">
-          SUPPORT THE ACADEMY <span>→</span>
-        </a>
-      </article>
-
-
-      <article class="option-card">
-        <span class="option-number">03</span>
-        <span class="option-label">MAKE AN IMPACT</span>
-
-        <h3>COMMUNITY</h3>
-
-        <p>
-          Help us use football to bring people together
-          and support community initiatives.
-        </p>
-
-        <a href="#payments">
-          SUPPORT THE COMMUNITY <span>→</span>
-        </a>
-      </article>
+          <a href={option.buttonLink}>
+            {option.buttonText} <span>→</span>
+          </a>
+        </article>
+      ))}
 
     </div>
-
   </section>
 
 
-  <!-- PAYMENT COMING SOON -->
+  <!-- PAYMENT SECTION -->
   <section class="payment-section" id="payments">
 
     <div class="payment-content">
 
-      <span class="eyebrow">SUPPORT HOMECITY ONLINE</span>
+      <span class="eyebrow">{content.payments.eyebrow}</span>
 
       <h2>
-        YOUR CONTRIBUTION.<br />
-        <span>OUR NEXT CHAPTER.</span>
+        {content.payments.headingLine1}<br />
+        <span>{content.payments.headingHighlight}</span>
       </h2>
 
-      <p>
-        We're working on a secure online payment experience
-        that will make it easier for fans and well-wishers
-        to contribute directly to Homecity FC.
-      </p>
+      <p>{content.payments.description}</p>
 
       <div class="payment-divider"></div>
 
       <div class="payment-status">
         <span class="status-dot"></span>
-        <strong>ONLINE PAYMENTS COMING SOON</strong>
+        <strong>{content.payments.statusText}</strong>
       </div>
 
       <p class="payment-note">
-        Our online contribution platform is currently being
-        prepared. We'll announce when it is ready.
+        {content.payments.note}
       </p>
 
     </div>
@@ -230,28 +167,29 @@ import "../styles/support.css";
 
       <div class="payment-symbol">♡</div>
 
-      <h3>MAKE AN IMPACT.</h3>
+      <h3>{content.payments.cardTitle}</h3>
 
-      <p>
-        Your support helps us keep moving forward.
-      </p>
+      <p>{content.payments.cardDescription}</p>
 
       <div class="payment-methods">
 
-        <div class="payment-method">
-          <span class="method-icon">M</span>
-          <span>M-PESA</span>
-        </div>
-
-        <div class="payment-method">
-          <span class="method-icon">▤</span>
-          <span>CARD</span>
-        </div>
+        {content.paymentMethods.map((method) => (
+          <div 
+            class:list={[
+             "payment-method",
+              { "is-available": method.available }
+            ]}
+            title={method.available ? "Available" : "Coming soon"}
+          >
+            <span class="method-icon">{method.icon}</span>
+            <span>{method.name}</span>
+          </div>
+        ))}
 
       </div>
 
       <div class="payment-coming">
-        PAYMENT OPTIONS COMING SOON
+        {content.payments.cardFooter}
       </div>
 
     </div>
@@ -264,37 +202,25 @@ import "../styles/support.css";
 
     <div class="other-support-content">
 
-      <span class="eyebrow">MORE WAYS TO GET INVOLVED</span>
+      <span class="eyebrow">{content.otherSupport.eyebrow}</span>
 
       <h2>
-        SUPPORT DOESN'T<br />
-        <span>STOP AT PAYMENTS.</span>
+        {content.otherSupport.headingLine1}<br />
+        <span>{content.otherSupport.headingHighlight}</span>
       </h2>
 
       <div class="yellow-line"></div>
 
-      <p>
-        You can support Homecity FC through partnerships,
-        sponsorships, collaborations and by spreading the
-        word about the club.
-      </p>
+      <p>{content.otherSupport.description}</p>
 
       <div class="other-support-links">
 
-        <a href="/partners">
-          <span>PARTNERSHIPS & SPONSORSHIPS</span>
-          <span>↗</span>
-        </a>
-
-        <a href="/contact">
-          <span>GET IN TOUCH WITH THE CLUB</span>
-          <span>↗</span>
-        </a>
-
-        <a href="https://wa.me/254704480629">
-          <span>CONNECT ON WHATSAPP</span>
-          <span>↗</span>
-        </a>
+        {content.otherLinks.map((link) => (
+          <a href={link.url}>
+            <span>{link.label}</span>
+            <span>↗</span>
+          </a>
+        ))}
 
       </div>
 
@@ -311,27 +237,29 @@ import "../styles/support.css";
   <!-- FINAL CTA -->
   <section class="support-cta">
 
-    <span class="eyebrow">LET'S BUILD SOMETHING GREAT</span>
+    <span class="eyebrow">{content.finalCta.eyebrow}</span>
 
     <h2>
-      EVERY CONTRIBUTION<br />
-      <span>MATTERS.</span>
+      {content.finalCta.headingLine1}<br />
+      <span>{content.finalCta.headingHighlight}</span>
     </h2>
 
-    <p>
-      Be part of the Homecity FC story. Together,
-      we can create opportunities and inspire the next generation.
-    </p>
+    <p>{content.finalCta.description}</p>
 
     <div class="cta-actions">
 
-      <a href="#payments"
-        class="cta-primary">
-        SUPPORT HOMECITY <span>→</span>
+      <a
+        href={content.finalCta.primaryButtonLink}
+        class="cta-primary"
+      >
+        {content.finalCta.primaryButtonText} <span>→</span>
       </a>
 
-      <a href="/contact" class="cta-secondary">
-        CONTACT THE CLUB
+      <a
+        href={content.finalCta.secondaryButtonLink}
+        class="cta-secondary"
+      >
+        {content.finalCta.secondaryButtonText}
       </a>
 
     </div>
