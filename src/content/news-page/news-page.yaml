@@ -1,0 +1,34 @@
+seo:
+  title: "News | Homecity FC"
+  description: "The latest news, updates, match reports and stories from Homecity FC."
+
+hero:
+  eyebrow: "HOMECITY FC · NEWS & UPDATES"
+  headingLine1: "THE LATEST"
+  headingHighlight: "FROM HOMECITY."
+  description: "The stories behind the badge. Stay connected with the latest updates, team news, match reports and everything happening across the Homecity community."
+  backgroundImage: "/images/fans.png"
+  backgroundImageAlt: "Homecity FC fans coming together to support their club"
+  buttonText: "EXPLORE LATEST NEWS"
+  buttonLink: "#news-feed"
+  bottomLeft: "ONE CLUB. ONE DREAM."
+  bottomRight: "THIKA, KENYA"
+
+newsroom:
+  eyebrow: "STORIES THAT MATTER"
+  headingLine1: "HOMECITY"
+  headingHighlight: "NEWSROOM."
+  description: "Everything you need to know about your club, all in one place."
+  archiveLabel: "NEWS ARCHIVE"
+  filterLabel: "FILTER STORIES"
+  emptyHeading: "NO STORIES FOUND"
+  emptyDescription: "There are currently no stories in this category."
+  readMoreText: "READ FULL STORY"
+
+finalCta:
+  eyebrow: "STAY IN THE LOOP"
+  headingLine1: "NEVER MISS A"
+  headingHighlight: "HOMECITY MOMENT."
+  description: "Follow the journey and stay connected with everything happening at Homecity FC."
+  buttonText: "GET IN TOUCH"
+  buttonLink: "/contact"

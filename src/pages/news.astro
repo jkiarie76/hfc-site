@@ -2,57 +2,24 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import "../styles/news.css";
+import { getCollection, getEntry } from "astro:content";
 
-const stories = [
-  {
-    category: "First Team",
-    title: "The Homecity First Team: The Journey Continues",
-    excerpt: "Follow the latest developments and stories from the Homecity FC senior team.",
-    date: "LATEST UPDATE",
-    style: "first-team",
-    number: "01",
-  },
-  {
-    category: "Academy",
-    title: "Building the Next Generation of Football Talent",
-    excerpt: "Discover how Homecity is creating opportunities for young footballers to grow.",
-    date: "ACADEMY UPDATE",
-    style: "academy",
-    number: "02",
-  },
-  {
-    category: "Club News",
-    title: "One Club. One Dream. The Homecity Story.",
-    excerpt: "Get to know the people, values and vision driving the Homecity community.",
-    date: "CLUB UPDATE",
-    style: "club",
-    number: "03",
-  },
-  {
-    category: "Match Reports",
-    title: "Matchday: The Action, The Moments, The Memories",
-    excerpt: "Stay connected to the moments that make every Homecity match special.",
-    date: "MATCHDAY",
-    style: "match",
-    number: "04",
-  },
-  {
-    category: "First Team",
-    title: "Inside the First Team: Preparation and Progress",
-    excerpt: "A closer look at the work and preparation behind the team.",
-    date: "TEAM UPDATE",
-    style: "training",
-    number: "05",
-  },
-  {
-    category: "Academy",
-    title: "Growing the Game Beyond the Pitch",
-    excerpt: "Celebrating development, discipline and opportunity through football.",
-    date: "ACADEMY UPDATE",
-    style: "development",
-    number: "06",
-  },
-];
+const pageEntry = await getEntry("newsPage", "news-page");
+
+if (!pageEntry) {
+  throw new Error("News page content could not be found.");
+}
+
+const content = pageEntry.data;
+
+// Load published articles only.
+const allArticles = await getCollection("news");
+
+const stories = allArticles
+  .filter(({ data }) => {
+    return !data.draft && data.publishDate <= new Date();
+  })
+  .sort((a, b) => b.data.publishDate.getTime() - a.data.publishDate.getTime());
 
 const filters = [
   "All News",
@@ -61,65 +28,75 @@ const filters = [
   "Match Reports",
   "Club News",
 ];
+
+const formatDate = (date: Date) =>
+  date.toLocaleDateString("en-GB", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+  });
 ---
 
 <BaseLayout
-  title="News | Homecity FC"
-  description="The latest news, updates, match reports and stories from Homecity FC."
+  title={content.seo.title}
+  description={content.seo.description}
 >
-  <section 
-  class="news-hero"
-  style="background: linear-gradient(90deg, rgba(0, 0, 0, 0.97) 0%, rgba(0, 0, 0, 0.8) 55%, rgba(0, 0, 0, 0.35) 100%), url('/images/fans.png') center 40% / cover no-repeat, var(--pitch-black);"
+  <!-- NEWS HERO -->
+  <section
+    class="news-hero"
+    style={`background: linear-gradient(90deg, rgba(0, 0, 0, 0.97) 0%, rgba(0, 0, 0, 0.8) 55%, rgba(0, 0, 0, 0.35) 100%), url('${content.hero.backgroundImage}') center 40% / cover no-repeat, var(--pitch-black);`}
   >
     <div class="news-hero-overlay"></div>
 
     <div class="news-hero-content">
       <span class="eyebrow">
-        HOMECITY FC <span></span> NEWS & UPDATES
+        {content.hero.eyebrow}
+        <span></span>
       </span>
 
       <h1>
-        THE LATEST
-        <span>FROM HOMECITY.</span>
+        {content.hero.headingLine1}
+        <span>{content.hero.headingHighlight}</span>
       </h1>
 
-      <p>
-        The stories behind the badge. Stay connected with the latest
-        updates, team news, match reports and everything happening
-        across the Homecity community.
-      </p>
+      <p>{content.hero.description}</p>
 
-      <a href="#news-feed" class="hero-button">
-        EXPLORE LATEST NEWS <span>↗</span>
+      <a href={content.hero.buttonLink} class="hero-button">
+        {content.hero.buttonText} <span>↗</span>
       </a>
     </div>
 
     <div class="hero-bottom">
-      <span>ONE CLUB. ONE DREAM.</span>
-      <span>THIKA, KENYA</span>
+      <span>{content.hero.bottomLeft}</span>
+      <span>{content.hero.bottomRight}</span>
     </div>
   </section>
 
+  <!-- NEWSROOM -->
   <section class="news-section" id="news-feed">
     <div class="section-heading">
       <div>
-        <span class="eyebrow">STORIES THAT MATTER</span>
-        <h2>HOMECITY <span>NEWSROOM.</span></h2>
-        <p>
-          Everything you need to know about your club, all in one place.
-        </p>
+        <span class="eyebrow">{content.newsroom.eyebrow}</span>
+
+        <h2>
+          {content.newsroom.headingLine1}
+          <span>{content.newsroom.headingHighlight}</span>
+        </h2>
+
+        <p>{content.newsroom.description}</p>
       </div>
 
       <div class="news-count">
-        <span>NEWS ARCHIVE</span>
+        <span>{content.newsroom.archiveLabel}</span>
         <strong>{stories.length.toString().padStart(2, "0")}</strong>
       </div>
     </div>
 
+    <!-- FILTERS -->
     <div class="news-toolbar">
       <div class="filter-label">
         <span class="filter-icon">☷</span>
-        FILTER STORIES
+        {content.newsroom.filterLabel}
       </div>
 
       <div class="news-filters" role="group" aria-label="Filter news stories">
@@ -136,52 +113,134 @@ const filters = [
       </div>
     </div>
 
+    <!-- NEWS CARDS -->
     <div class="news-grid" id="news-grid">
-      {stories.map((story) => (
-        <article class="news-card" data-category={story.category}>
-          <div class:list={["news-card-visual", `visual-${story.style}`]}>
-            <span class="visual-number">{story.number}</span>
-            <span class="visual-brand">HOMECITY FC</span>
-            <span class="visual-caption">{story.category.toUpperCase()}</span>
-          </div>
+      {stories.map((story, index) => (
+        <article
+          class="news-card"
+          data-category={story.data.category}
+        >
+          <a
+            href={`/news/${story.data.slug}`}
+            class="news-card-link"
+            aria-label={`Read ${story.data.title}`}
+          >
+            <div class="news-card-visual">
+              <img
+                src={story.data.coverImage}
+                alt={story.data.coverImageAlt}
+                loading="lazy"
+              />
 
-          <div class="news-card-content">
-            <div class="story-meta">
-              <span class="story-category">{story.category}</span>
-              <span class="story-date">{story.date}</span>
+              <span class="visual-number">
+                {String(index + 1).padStart(2, "0")}
+              </span>
+
+              <span class="visual-brand">HOMECITY FC</span>
+
+              {story.data.featured && (
+                <span class="featured-label">FEATURED STORY</span>
+              )}
+
+              <span class="visual-caption">
+                {story.data.category.toUpperCase()}
+              </span>
             </div>
 
-            <h3>{story.title}</h3>
-            <p>{story.excerpt}</p>
+            <div class="news-card-content">
+              <div class="story-meta">
+                <span class="story-category">
+                  {story.data.category}
+                </span>
 
-            <span class="read-story">
-              STORY COMING SOON <span>↗</span>
-            </span>
-          </div>
+                <span class="story-date">
+                  {formatDate(story.data.publishDate)}
+                </span>
+              </div>
+
+              <h3>{story.data.title}</h3>
+
+              <p>{story.data.excerpt}</p>
+
+              <span class="read-story">
+                {content.newsroom.readMoreText}
+                <span>↗</span>
+              </span>
+            </div>
+          </a>
         </article>
       ))}
     </div>
 
-    <div class="empty-state" id="empty-state" hidden>
-      <h3>NO STORIES FOUND</h3>
-      <p>There are currently no stories in this category.</p>
+    <!-- EMPTY STATE -->
+    <div
+      class="empty-state"
+      id="empty-state"
+      hidden={stories.length > 0}
+    >
+      <h3>{content.newsroom.emptyHeading}</h3>
+      <p>{content.newsroom.emptyDescription}</p>
     </div>
   </section>
 
+  <!-- FINAL CTA -->
   <section class="news-cta">
     <div>
-      <span class="eyebrow">STAY IN THE LOOP</span>
-      <h2>NEVER MISS A <span>HOMECITY MOMENT.</span></h2>
-      <p>
-        Follow the journey and stay connected with everything happening
-        at Homecity FC.
-      </p>
+      <span class="eyebrow">{content.finalCta.eyebrow}</span>
+
+      <h2>
+        {content.finalCta.headingLine1}
+        <span>{content.finalCta.headingHighlight}</span>
+      </h2>
+
+      <p>{content.finalCta.description}</p>
     </div>
 
-    <a href="/contact" class="cta-button">
-      GET IN TOUCH <span>↗</span>
+    <a href={content.finalCta.buttonLink} class="cta-button">
+      {content.finalCta.buttonText} <span>↗</span>
     </a>
   </section>
 </BaseLayout>
 
+<script>
+  const filterButtons = document.querySelectorAll<HTMLButtonElement>(
+    ".filter-button"
+  );
 
+  const newsCards = document.querySelectorAll<HTMLElement>(".news-card");
+
+  const emptyState = document.querySelector<HTMLElement>("#empty-state");
+
+  filterButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+      const selectedFilter = button.dataset.filter;
+
+      let visibleCount = 0;
+
+      filterButtons.forEach((item) => {
+        const active = item === button;
+
+        item.classList.toggle("active", active);
+        item.setAttribute("aria-pressed", String(active));
+      });
+
+      newsCards.forEach((card) => {
+        const category = card.dataset.category;
+
+        const shouldShow =
+          selectedFilter === "All News" ||
+          category === selectedFilter;
+
+        card.hidden = !shouldShow;
+
+        if (shouldShow) {
+          visibleCount++;
+        }
+      });
+
+      if (emptyState) {
+        emptyState.hidden = visibleCount > 0;
+      }
+    });
+  });
+</script>

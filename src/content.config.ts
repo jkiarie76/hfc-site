@@ -293,9 +293,84 @@ const partners = defineCollection({
   }),
 });
 
+const newsPage = defineCollection({
+  loader: glob({
+    base: "./src/content/news-page",
+    pattern: "news-page.yaml",
+  }),
+  schema: z.object({
+    seo: z.object({
+      title: z.string(),
+      description: z.string(),
+    }),
+
+    hero: z.object({
+      eyebrow: z.string(),
+      headingLine1: z.string(),
+      headingHighlight: z.string(),
+      description: z.string(),
+      backgroundImage: z.string(),
+      backgroundImageAlt: z.string(),
+      buttonText: z.string(),
+      buttonLink: z.string(),
+      bottomLeft: z.string(),
+      bottomRight: z.string(),
+    }),
+
+    newsroom: z.object({
+      eyebrow: z.string(),
+      headingLine1: z.string(),
+      headingHighlight: z.string(),
+      description: z.string(),
+      archiveLabel: z.string(),
+      filterLabel: z.string(),
+      emptyHeading: z.string(),
+      emptyDescription: z.string(),
+      readMoreText: z.string(),
+    }),
+
+    finalCta: z.object({
+      eyebrow: z.string(),
+      headingLine1: z.string(),
+      headingHighlight: z.string(),
+      description: z.string(),
+      buttonText: z.string(),
+      buttonLink: z.string(),
+    }),
+  }),
+});
+const news = defineCollection({
+  loader: glob({
+    base: "./src/content/news",
+    pattern: "**/*.md",
+  }),
+  schema: z.object({
+    title: z.string(),
+    slug: z.string(),
+    category: z.enum([
+      "First Team",
+      "Academy",
+      "Match Reports",
+      "Club News",
+    ]),
+    excerpt: z.string(),
+    coverImage: z.string(),
+    coverImageAlt: z.string(),
+    publishDate: z.coerce.date(),
+    author: z.string(),
+    featured: z.boolean().default(false),
+    draft: z.boolean().default(true),
+    seoTitle: z.string().optional(),
+    seoDescription: z.string().optional(),
+  }),
+});
+
 
 export const collections = {
   support,
   contact,
   partners,
+  newsPage,
+  news,
 };
+

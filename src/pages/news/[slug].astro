@@ -1,0 +1,90 @@
+
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import "../../styles/news-article.css";
+import { getCollection, render } from "astro:content";
+
+export async function getStaticPaths() {
+  const articles = await getCollection("news", ({ data }) =>
+    !data.draft && data.publishDate <= new Date()
+  );
+
+  return articles.map((article) => ({
+    params: { slug: article.data.slug },
+    props: { article },
+  }));
+}
+
+const { article } = Astro.props;
+const { Content } = await render(article);
+
+const data = article.data;
+
+const formattedDate = data.publishDate.toLocaleDateString("en-GB", {
+  day: "numeric",
+  month: "long",
+  year: "numeric",
+});
+
+const pageTitle = data.seoTitle || `${data.title} | Homecity FC`;
+const pageDescription = data.seoDescription || data.excerpt;
+---
+
+<BaseLayout title={pageTitle} description={pageDescription}>
+  <main class="article-page">
+
+    <!-- Article Hero -->
+    <section class="article-hero">
+      <div class="article-container">
+
+        <a href="/news" class="article-back">
+          ← BACK TO NEWS
+        </a>
+
+        <div class="article-heading">
+          <span class="article-category">{data.category}</span>
+
+          <h1>{data.title}</h1>
+
+          <p class="article-excerpt">{data.excerpt}</p>
+
+          <div class="article-meta">
+            <span>{formattedDate}</span>
+            <span class="meta-divider">|</span>
+            <span>By {data.author}</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Cover Image -->
+    <section class="article-cover-section">
+      <div class="article-container">
+        <img
+          class="article-cover"
+          src={data.coverImage}
+          alt={data.coverImageAlt}
+        />
+      </div>
+    </section>
+
+    <!-- Full Article Content -->
+    <section class="article-content-section">
+      <div class="article-container article-content">
+
+        <Content />
+
+        <div class="article-end">
+          <span>ONE CLUB. ONE DREAM.</span>
+        </div>
+
+        <a href="/news" class="article-return">
+          ← BACK TO ALL NEWS
+        </a>
+
+      </div>
+    </section>
+
+  </main>
+</BaseLayout>

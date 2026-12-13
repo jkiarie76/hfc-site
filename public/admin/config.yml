@@ -378,3 +378,142 @@ collections:
               - { name: primaryButtonLink, label: Primary Button Link, widget: string }
               - { name: secondaryButtonText, label: Secondary Button Text, widget: string }
               - { name: secondaryButtonLink, label: Secondary Button Link, widget: string }
+  - name: newsPage
+    label: News Page
+    description: Manage the Newsroom page layout, headings and descriptions.
+    files:
+      - name: news_page
+        label: News Page Settings
+        file: src/content/news-page/news-page.yaml
+        format: yaml
+        fields:
+
+          - name: seo
+            label: SEO Settings
+            widget: object
+            fields:
+              - { name: title, label: Page Title, widget: string }
+              - { name: description, label: Search Description, widget: text }
+
+          - name: hero
+            label: Hero Section
+            widget: object
+            fields:
+              - { name: eyebrow, label: Eyebrow, widget: string }
+              - { name: headingLine1, label: Heading Line 1, widget: string }
+              - { name: headingHighlight, label: Highlighted Heading, widget: string }
+              - { name: description, label: Description, widget: text }
+              - { name: backgroundImage, label: Background Image, widget: image }
+              - { name: backgroundImageAlt, label: Image Description, widget: string }
+              - { name: buttonText, label: Button Text, widget: string }
+              - { name: buttonLink, label: Button Link, widget: string }
+              - { name: bottomLeft, label: Bottom Left Text, widget: string }
+              - { name: bottomRight, label: Bottom Right Text, widget: string }
+
+          - name: newsroom
+            label: Newsroom Section
+            widget: object
+            fields:
+              - { name: eyebrow, label: Eyebrow, widget: string }
+              - { name: headingLine1, label: Heading Line 1, widget: string }
+              - { name: headingHighlight, label: Highlighted Heading, widget: string }
+              - { name: description, label: Description, widget: text }
+              - { name: archiveLabel, label: Archive Label, widget: string }
+              - { name: filterLabel, label: Filter Label, widget: string }
+              - { name: emptyHeading, label: Empty State Heading, widget: string }
+              - { name: emptyDescription, label: Empty State Description, widget: text }
+              - { name: readMoreText, label: Read More Button, widget: string }
+
+          - name: finalCta
+            label: Final Call to Action
+            widget: object
+            fields:
+              - { name: eyebrow, label: Eyebrow, widget: string }
+              - { name: headingLine1, label: Heading Line 1, widget: string }
+              - { name: headingHighlight, label: Highlighted Heading, widget: string }
+              - { name: description, label: Description, widget: text }
+              - { name: buttonText, label: Button Text, widget: string }
+              - { name: buttonLink, label: Button Link, widget: string }
+   
+  - name: news
+    label: News Articles
+    description: Create, edit and manage individual Homecity FC news articles.
+    folder: src/content/news
+    create: true
+    extension: md
+    format: frontmatter
+    slug: "{{slug}}"
+    summary: "{{title}} — {{category}}"
+    sortable_fields:
+      - publishDate
+      - title
+      - category
+    fields:
+      - name: title
+        label: Article Title
+        widget: string
+
+      - name: slug
+        label: Article URL Slug
+        widget: string
+
+      - name: category
+        label: Article Category
+        widget: select
+        options:
+          - label: First Team
+            value: "First Team"
+          - label: Academy
+            value: "Academy"
+          - label: Match Reports
+            value: "Match Reports"
+          - label: Club News
+            value: "Club News"
+
+      - name: excerpt
+        label: Short Description
+        widget: text
+
+      - name: coverImage
+        label: Cover Image
+        widget: image
+
+      - name: coverImageAlt
+        label: Image Description
+        widget: string
+
+      - name: publishDate
+        label: Publication Date
+        widget: datetime
+        type: date
+        format: "YYYY-MM-DD"
+        date_format: "YYYY-MM-DD"
+        time_format: false
+
+      - name: author
+        label: Author
+        widget: string
+
+      - name: featured
+        label: Featured Article
+        widget: boolean
+        default: false
+
+      - name: draft
+        label: Draft (Hide from Public)
+        widget: boolean
+        default: true
+
+      - name: seoTitle
+        label: SEO Title
+        widget: string
+        required: false
+
+      - name: seoDescription
+        label: SEO Description
+        widget: text
+        required: false
+
+      - name: body
+        label: Article Content
+        widget: markdown
