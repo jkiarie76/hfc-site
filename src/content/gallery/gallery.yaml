@@ -1,0 +1,36 @@
+seo:
+  title: Gallery | Homecity FC
+  description: Explore the Homecity FC gallery — senior team, academies, women team, matchdays, training and community.
+hero:
+  eyebrow: THE HOMECITY EXPERIENCE
+  headingLine1: OUR GAME.
+  headingHighlight: OUR MOMENTS.
+  description: From the training ground to matchday, from our senior team to the next generation. Explore the moments that make Homecity FC.
+  buttonText: EXPLORE THE GALLERY
+  buttonLink: '#club-gallery'
+  sideNumber: '01'
+  sideLabel: THE HOMECITY STORY
+gallerySection:
+  eyebrow: INSIDE HOMECITY
+  headingLine1: THE
+  headingHighlight: GALLERY.
+  description: Every team. Every session. Every moment. This is Homecity FC.
+  note: More Homecity moments will be added as our official photo collection grows.
+items:
+  - category: Community
+    image: /images/uploads/fans.png
+    imageAlt: our fans
+    title: Esteemed Fans
+    description: Our esteemed fans during our matches great to have them by our side
+  - category: Matchday
+    image: /images/uploads/hfc1.png
+    imageAlt: match day
+    title: Match Day
+    description: one of our matchdays at kipara grounds Thika Kenya
+finalCta:
+  eyebrow: ONE CLUB. ONE DREAM.
+  headingLine1: BE PART OF
+  headingHighlight: THE STORY.
+  description: Follow the journey and experience everything happening at Homecity FC.
+  buttonText: CONNECT WITH US
+  buttonLink: /contact
