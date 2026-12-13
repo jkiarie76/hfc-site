@@ -200,7 +200,102 @@ const contact = defineCollection({
 });
 
 
+const partners = defineCollection({
+  loader: glob({
+    base: "./src/content/partners",
+    pattern: "partners.yaml",
+  }),
+  schema: z.object({
+    seo: z.object({
+      title: z.string(),
+      description: z.string(),
+    }),
+
+    hero: z.object({
+      eyebrow: z.string(),
+      headingLine1: z.string(),
+      headingHighlight: z.string(),
+      intro: z.string(),
+      description: z.string(),
+      buttonText: z.string(),
+      buttonLink: z.string(),
+      sideLabel: z.string(),
+    }),
+
+    whyHomecity: z.object({
+      eyebrow: z.string(),
+      headingLine1: z.string(),
+      headingHighlight: z.string(),
+      description: z.string(),
+    }),
+
+    benefits: z.array(z.object({
+      icon: z.string(),
+      title: z.string(),
+      description: z.string(),
+    })),
+
+    ourPartners: z.object({
+      eyebrow: z.string(),
+      headingLine1: z.string(),
+      headingHighlight: z.string(),
+      description: z.string(),
+      placeholderLabel: z.string(),
+      note: z.string(),
+      partners: z.array(z.object({
+        name: z.string(),
+        logo: z.string(),
+        website: z.string(),
+        alt: z.string(),
+      })),
+    }),
+
+    impact: z.object({
+      eyebrow: z.string(),
+      headingLine1: z.string(),
+      headingHighlight: z.string(),
+      description: z.string(),
+      image: z.string(),
+      imageAlt: z.string(),
+      imageCaption: z.string(),
+      activities: z.array(z.object({
+        title: z.string(),
+        link: z.string(),
+      })),
+    }),
+
+    partnershipTypes: z.object({
+      eyebrow: z.string(),
+      headingLine1: z.string(),
+      headingHighlight: z.string(),
+      description: z.string(),
+      buttonText: z.string(),
+      opportunities: z.array(z.object({
+        tag: z.string(),
+        headingLine1: z.string(),
+        headingLine2: z.string(),
+        description: z.string(),
+        link: z.string(),
+        featured: z.boolean(),
+      })),
+    }),
+
+    finalCta: z.object({
+      eyebrow: z.string(),
+      headingLine1: z.string(),
+      headingHighlight: z.string(),
+      description: z.string(),
+      primaryButtonText: z.string(),
+      primaryButtonLink: z.string(),
+      secondaryButtonText: z.string(),
+      secondaryButtonLink: z.string(),
+    }),
+  }),
+});
+
+
 export const collections = {
   support,
   contact,
+  partners,
 };

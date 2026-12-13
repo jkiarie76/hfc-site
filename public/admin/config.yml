@@ -254,3 +254,127 @@ collections:
               - { name: primaryButtonLink, label: Primary Button Link, widget: string }
               - { name: secondaryButtonText, label: Secondary Button Text, widget: string }
               - { name: secondaryButtonLink, label: Secondary Button Link, widget: string }
+
+  - name: partners
+    label: Partners
+    description: Manage Homecity FC sponsors and partnership opportunities.
+    files:
+      - name: partners_page
+        label: Partners Page
+        file: src/content/partners/partners.yaml
+        format: yaml
+        fields:
+          - name: seo
+            label: SEO Settings
+            widget: object
+            fields:
+              - { name: title, label: Page Title, widget: string }
+              - { name: description, label: Search Description, widget: text }
+
+          - name: hero
+            label: Hero Section
+            widget: object
+            fields:
+              - { name: eyebrow, label: Eyebrow, widget: string }
+              - { name: headingLine1, label: Heading Line 1, widget: string }
+              - { name: headingHighlight, label: Highlighted Heading, widget: string }
+              - { name: intro, label: Introduction, widget: text }
+              - { name: description, label: Description, widget: text }
+              - { name: buttonText, label: Button Text, widget: string }
+              - { name: buttonLink, label: Button Link, widget: string }
+              - { name: sideLabel, label: Side Label, widget: string }
+
+          - name: whyHomecity
+            label: Why Homecity
+            widget: object
+            fields:
+              - { name: eyebrow, label: Eyebrow, widget: string }
+              - { name: headingLine1, label: Heading Line 1, widget: string }
+              - { name: headingHighlight, label: Highlighted Heading, widget: string }
+              - { name: description, label: Description, widget: text }
+
+          - name: benefits
+            label: Partnership Benefits
+            widget: list
+            label_singular: Benefit
+            summary: "{{fields.title}}"
+            fields:
+              - { name: icon, label: Icon, widget: string }
+              - { name: title, label: Benefit Title, widget: string }
+              - { name: description, label: Description, widget: text }
+
+          - name: ourPartners
+            label: Our Partners Section
+            widget: object
+            fields:
+              - { name: eyebrow, label: Eyebrow, widget: string }
+              - { name: headingLine1, label: Heading Line 1, widget: string }
+              - { name: headingHighlight, label: Highlighted Heading, widget: string }
+              - { name: description, label: Description, widget: text }
+              - { name: placeholderLabel, label: Placeholder Label, widget: string }
+              - { name: note, label: Partners Note, widget: string }
+              - name: partners
+                label: Partner Logos
+                widget: list
+                label_singular: Partner
+                summary: "{{fields.name}}"
+                fields:
+                  - { name: name, label: Partner Name, widget: string }
+                  - { name: logo, label: Partner Logo, widget: image }
+                  - { name: website, label: Partner Website, widget: string, required: false }
+                  - { name: alt, label: Image Description, widget: string }
+
+          - name: impact
+            label: Beyond Football
+            widget: object
+            fields:
+              - { name: eyebrow, label: Eyebrow, widget: string }
+              - { name: headingLine1, label: Heading Line 1, widget: string }
+              - { name: headingHighlight, label: Highlighted Heading, widget: string }
+              - { name: description, label: Description, widget: text }
+              - { name: image, label: Impact Image, widget: image }
+              - { name: imageAlt, label: Image Description, widget: string }
+              - { name: imageCaption, label: Image Caption, widget: string }
+              - name: activities
+                label: Impact Activities
+                widget: list
+                label_singular: Activity
+                summary: "{{fields.title}}"
+                fields:
+                  - { name: title, label: Activity Title, widget: string }
+                  - { name: link, label: Activity Link, widget: string }
+
+          - name: partnershipTypes
+            label: Partnership Opportunities
+            widget: object
+            fields:
+              - { name: eyebrow, label: Eyebrow, widget: string }
+              - { name: headingLine1, label: Heading Line 1, widget: string }
+              - { name: headingHighlight, label: Highlighted Heading, widget: string }
+              - { name: description, label: Description, widget: text }
+              - { name: buttonText, label: Card Button Text, widget: string }
+              - name: opportunities
+                label: Partnership Cards
+                widget: list
+                label_singular: Opportunity
+                summary: "{{fields.headingLine1}} {{fields.headingLine2}}"
+                fields:
+                  - { name: tag, label: Small Tag, widget: string }
+                  - { name: headingLine1, label: Heading Line 1, widget: string }
+                  - { name: headingLine2, label: Heading Line 2, widget: string }
+                  - { name: description, label: Description, widget: text }
+                  - { name: link, label: Enquiry Link, widget: string }
+                  - { name: featured, label: Featured Card, widget: boolean, default: false }
+
+          - name: finalCta
+            label: Final Call to Action
+            widget: object
+            fields:
+              - { name: eyebrow, label: Eyebrow, widget: string }
+              - { name: headingLine1, label: Heading Line 1, widget: string }
+              - { name: headingHighlight, label: Highlighted Heading, widget: string }
+              - { name: description, label: Description, widget: text }
+              - { name: primaryButtonText, label: Primary Button Text, widget: string }
+              - { name: primaryButtonLink, label: Primary Button Link, widget: string }
+              - { name: secondaryButtonText, label: Secondary Button Text, widget: string }
+              - { name: secondaryButtonLink, label: Secondary Button Link, widget: string }

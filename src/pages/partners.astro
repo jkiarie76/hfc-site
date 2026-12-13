@@ -2,419 +2,274 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import "../styles/partners.css";
+import { getEntry } from "astro:content";
+
+const partnersEntry = await getEntry("partners", "partners");
+if (!partnersEntry) {
+  throw new Error("Partners page content could not be found.");
+}
+
+const content = partnersEntry.data;
+const placeholders = Array.from({ length: 6 }, (_, index) => index + 1);
 ---
 
 <BaseLayout
-  title="Sponsors & Partners | Homecity FC"
-  description="Partner with Homecity FC. Discover sponsorship, community and brand partnership opportunities."
+  title={content.seo.title}
+  description={content.seo.description}
 >
 
-  <!-- =====================================
-       HERO SECTION
-  ====================================== -->
-
+  <!-- HERO SECTION -->
   <section class="partners-hero">
-
     <div class="hero-background"></div>
 
     <div class="hero-content">
-
-      <span class="eyebrow">PARTNER WITH HOMECITY</span>
+      <span class="eyebrow">{content.hero.eyebrow}</span>
 
       <h1>
-        MORE THAN<br />
-        <span>A SPONSOR.</span>
+        {content.hero.headingLine1}<br />
+        <span>{content.hero.headingHighlight}</span>
       </h1>
 
       <div class="hero-line"></div>
 
-      <p class="hero-intro">
-        Homecity FC is building a football club that connects sports,
-        community and opportunity.
-      </p>
+      <p class="hero-intro">{content.hero.intro}</p>
+      <p class="hero-description">{content.hero.description}</p>
 
-      <p class="hero-description">
-        Our partners are not simply logos on a shirt. They are part
-        of the journey that help us create experiences, develop young
-        talent and grow the Homecity community.
-      </p>
-
-      <a href="#partnership-types" class="hero-button">
-        EXPLORE PARTNERSHIP
+      <a href={content.hero.buttonLink} class="hero-button">
+        {content.hero.buttonText}
         <span>→</span>
       </a>
-
     </div>
 
     <div class="hero-side-label">
-      HOMECITY FC · PARTNERSHIPS
+      {content.hero.sideLabel}
     </div>
-
   </section>
 
 
-  <!-- =====================================
-       WHY HOMECITY
-  ====================================== -->
-
+  <!-- WHY HOMECITY -->
   <section class="why-section">
-
     <div class="section-intro">
-
-      <span class="eyebrow">WHY HOMECITY</span>
+      <span class="eyebrow">{content.whyHomecity.eyebrow}</span>
 
       <h2>
-        YOUR BRAND.<br />
-        <span>OUR PLATFORM.</span>
+        {content.whyHomecity.headingLine1}<br />
+        <span>{content.whyHomecity.headingHighlight}</span>
       </h2>
 
       <div class="section-line"></div>
 
-      <p>
-        Partnerships can create meaningful connections between
-        brands, football and the Homecity community.
-      </p>
-
+      <p>{content.whyHomecity.description}</p>
     </div>
-
 
     <div class="benefits-grid">
+      {content.benefits.map((benefit, index) => (
+        <article class="benefit-card">
+          <span class="benefit-number">
+            {String(index + 1).padStart(2, "0")}
+          </span>
 
-      <article class="benefit-card">
-        <span class="benefit-number">01</span>
-        <div class="benefit-icon">◈</div>
+          <div class="benefit-icon">{benefit.icon}</div>
 
-        <h3>BRAND VISIBILITY</h3>
-
-        <p>
-          Put your brand in front of players, supporters, families
-          and the wider Homecity community.
-        </p>
-      </article>
-
-
-      <article class="benefit-card">
-        <span class="benefit-number">02</span>
-        <div class="benefit-icon">◎</div>
-
-        <h3>COMMUNITY</h3>
-
-        <p>
-          Build authentic relationships through football,
-          grassroots programmes and community initiatives.
-        </p>
-      </article>
-
-
-      <article class="benefit-card">
-        <span class="benefit-number">03</span>
-        <div class="benefit-icon">↗</div>
-
-        <h3>DIGITAL REACH</h3>
-
-        <p>
-          Connect with the Homecity audience through digital
-          content, campaigns and club platforms.
-        </p>
-      </article>
-
-
-      <article class="benefit-card">
-        <span class="benefit-number">04</span>
-        <div class="benefit-icon">✳</div>
-
-        <h3>ACTIVATION</h3>
-
-        <p>
-          Create campaigns and experiences that bring your brand
-          closer to football supporters.
-        </p>
-      </article>
-
+          <h3>{benefit.title}</h3>
+          <p>{benefit.description}</p>
+        </article>
+      ))}
     </div>
-
   </section>
 
 
-  <!-- =====================================
-       OUR PARTNERS
-  ====================================== -->
-
+  <!-- OUR PARTNERS -->
   <section class="our-partners">
-
     <div class="partners-heading">
-
-      <span class="eyebrow">OUR PARTNERS</span>
+      <span class="eyebrow">{content.ourPartners.eyebrow}</span>
 
       <h2>
-        POWERED BY<br />
-        <span>PARTNERS.</span>
+        {content.ourPartners.headingLine1}<br />
+        <span>{content.ourPartners.headingHighlight}</span>
       </h2>
 
-      <p>
-        The organisations and brands supporting the Homecity FC journey.
-      </p>
-
+      <p>{content.ourPartners.description}</p>
     </div>
-
 
     <div class="partner-grid">
-
-      <div class="partner-placeholder">
-        <span>PARTNER</span>
-        <strong>01</strong>
-      </div>
-
-      <div class="partner-placeholder">
-        <span>PARTNER</span>
-        <strong>02</strong>
-      </div>
-
-      <div class="partner-placeholder">
-        <span>PARTNER</span>
-        <strong>03</strong>
-      </div>
-
-      <div class="partner-placeholder">
-        <span>PARTNER</span>
-        <strong>04</strong>
-      </div>
-
-      <div class="partner-placeholder">
-        <span>PARTNER</span>
-        <strong>05</strong>
-      </div>
-
-      <div class="partner-placeholder">
-        <span>PARTNER</span>
-        <strong>06</strong>
-      </div>
-
+      {content.ourPartners.partners.length > 0 ? (
+        content.ourPartners.partners.map((partner, index) => (
+          <div class="partner-placeholder partner-logo-card">
+            {partner.website ? (
+              <a
+                href={partner.website}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Visit ${partner.name} website`}
+              >
+                {partner.logo ? (
+                  <img src={partner.logo} alt={partner.alt || partner.name} loading="lazy" />
+                ) : (
+                  <strong>{partner.name}</strong>
+                )}
+              </a>
+            ) : (
+              <>
+                {partner.logo ? (
+                  <img src={partner.logo} alt={partner.alt || partner.name} loading="lazy" />
+                ) : (
+                  <strong>{partner.name}</strong>
+                )}
+              </>
+            )}
+          </div>
+        ))
+      ) : (
+        placeholders.map((number) => (
+          <div class="partner-placeholder">
+            <span>{content.ourPartners.placeholderLabel}</span>
+            <strong>{String(number).padStart(2, "0")}</strong>
+          </div>
+        ))
+      )}
     </div>
 
-    <p class="partners-note">
-      YOUR BRAND COULD BE HERE.
-    </p>
-
+    <p class="partners-note">{content.ourPartners.note}</p>
   </section>
 
 
-  <!-- =====================================
-       BEYOND FOOTBALL
-  ====================================== -->
-
+  <!-- BEYOND FOOTBALL -->
   <section class="impact-section">
-
     <div class="impact-image">
       <img
-        src="/images/fans.png"
-        alt="Homecity FC supporters coming together through football"
+        src={content.impact.image}
+        alt={content.impact.imageAlt}
         loading="lazy"
       />
 
       <div class="image-caption">
-        ONE COMMUNITY. ONE PASSION.
+        {content.impact.imageCaption}
       </div>
     </div>
-
 
     <div class="impact-content">
-
-      <span class="eyebrow">BEYOND FOOTBALL</span>
+      <span class="eyebrow">{content.impact.eyebrow}</span>
 
       <h2>
-        CREATING<br />
-        <span>IMPACT.</span>
+        {content.impact.headingLine1}<br />
+        <span>{content.impact.headingHighlight}</span>
       </h2>
 
       <div class="section-line"></div>
 
-      <p>
-        Homecity FC believes football can create opportunities
-        beyond the pitch. Through partnerships, we can support
-        youth development, grassroots football and initiatives
-        that bring people together.
-      </p>
-
+      <p>{content.impact.description}</p>
 
       <div class="impact-list">
+        {content.impact.activities.map((activity, index) => (
+          <div class="impact-item">
+            <span>{String(index + 1).padStart(2, "0")}</span>
 
-        <div class="impact-item">
-          <span>01</span>
-          <h3 style="color: var(--primary-yellow);">Youth Development</h3>
-          <a href="gallery" style="text-decoration: none; color: var(--primary-yellow);">
-            <span class="impact-arrow">↗</span>
-          </a>
-        </div>
+            <h3 style="color: var(--primary-yellow);">
+              {activity.title}
+            </h3>
 
-        <div class="impact-item">
-          <span>02</span>
-          <h3 style="color: var(--primary-yellow);">Grassroots Football</h3>
-          <a href="gallery" style="text-decoration: none; color: var(--primary-yellow);">
-            <span class="impact-arrow">↗</span>
-          </a>
-        </div>
-
-        <div class="impact-item">
-          <span>03</span>
-          <h3 style="color: var(--primary-yellow);">Community Engagement</h3>
-          <a href="gallery" style="text-decoration: none; color: var(--primary-yellow);">
-            <span class="impact-arrow">↗</span>
-          </a>
-        </div>
-
+            <a
+              href={activity.link}
+              style="text-decoration: none; color: var(--primary-yellow);"
+              aria-label={`Explore ${activity.title}`}
+            >
+              <span class="impact-arrow">↗</span>
+            </a>
+          </div>
+        ))}
       </div>
-
     </div>
-
   </section>
 
 
-  <!-- =====================================
-       CHOOSE YOUR PARTNERSHIP
-  ====================================== -->
-
+  <!-- PARTNERSHIP OPPORTUNITIES -->
   <section class="partnership-types" id="partnership-types">
-
     <div class="types-heading">
-
-      <span class="eyebrow">PARTNERSHIP OPPORTUNITIES</span>
+      <span class="eyebrow">{content.partnershipTypes.eyebrow}</span>
 
       <h2>
-        CHOOSE YOUR<br />
-        <span>PARTNERSHIP.</span>
+        {content.partnershipTypes.headingLine1}<br />
+        <span>{content.partnershipTypes.headingHighlight}</span>
       </h2>
 
-      <p>
-        Whether you want to support the entire club or make a
-        difference in a specific area, there is an opportunity
-        to build something meaningful together.
-      </p>
-
+      <p>{content.partnershipTypes.description}</p>
     </div>
-
 
     <div class="types-grid">
+      {content.partnershipTypes.opportunities.map((opportunity, index) => (
+        <article
+          class:list={[
+            "type-card",
+            { "featured-type": opportunity.featured }
+          ]}
+        >
+          <span class="type-number">
+            {String(index + 1).padStart(2, "0")}
+          </span>
 
-      <article class="type-card featured-type">
-        <span class="type-number">01</span>
-        <span class="type-tag">CLUB-WIDE PARTNERSHIP</span>
+          <span class="type-tag">{opportunity.tag}</span>
 
-        <h3>MAIN<br />PARTNER</h3>
+          <h3>
+            {opportunity.headingLine1}<br />
+            {opportunity.headingLine2}
+          </h3>
 
-        <p>
-          Become a leading partner of Homecity FC and connect
-          your brand with the club's overall journey, identity
-          and ambitions.
-        </p>
+          <p>{opportunity.description}</p>
 
-        <a href="https://mail.google.com/mail" target="_blank" rel="noopener noreferrer">
-          DISCUSS THIS OPPORTUNITY <span>→</span>
-        </a>
-      </article>
-
-
-      <article class="type-card">
-        <span class="type-number">02</span>
-        <span class="type-tag">DEVELOPING FUTURE TALENT</span>
-
-        <h3>ACADEMY<br />PARTNER</h3>
-
-        <p>
-          Support young football talent through player development,
-          training opportunities and grassroots football.
-        </p>
-
-        <a href="https://mail.google.com/mail" target="_blank" rel="noopener noreferrer">
-          DISCUSS THIS OPPORTUNITY <span>→</span>
-        </a>
-      </article>
-
-
-      <article class="type-card">
-        <span class="type-number">03</span>
-        <span class="type-tag">MATCHDAY EXPERIENCES</span>
-
-        <h3>MATCHDAY<br />PARTNER</h3>
-
-        <p>
-          Associate your brand with matchday experiences,
-          supporter engagement and the excitement of football.
-        </p>
-
-        <a href="https://mail.google.com/mail" target="_blank" rel="noopener noreferrer">
-          DISCUSS THIS OPPORTUNITY <span>→</span>
-        </a>
-      </article>
-
-
-      <article class="type-card">
-        <span class="type-number">04</span>
-        <span class="type-tag">MAKING A DIFFERENCE</span>
-
-        <h3>COMMUNITY<br />PARTNER</h3>
-
-        <p>
-          Work with Homecity FC on community initiatives,
-          social impact programmes and opportunities beyond football.
-        </p>
-
-        <a href="https://mail.google.com/mail" target="_blank" rel="noopener noreferrer">
-          DISCUSS THIS OPPORTUNITY <span>→</span>
-        </a>
-      </article>
-
+          <a
+            href={opportunity.link}
+            target={opportunity.link.startsWith("http") ? "_blank" : undefined}
+            rel={opportunity.link.startsWith("http") ? "noopener noreferrer" : undefined}
+          >
+            {content.partnershipTypes.buttonText}
+            <span>→</span>
+          </a>
+        </article>
+      ))}
     </div>
-
   </section>
 
 
-  <!-- =====================================
-       FINAL CALL TO ACTION
-  ====================================== -->
-
+  <!-- FINAL CALL TO ACTION -->
   <section class="partnership-cta">
-
     <div class="cta-content">
-
-      <span class="eyebrow">LET'S BUILD TOGETHER</span>
+      <span class="eyebrow">{content.finalCta.eyebrow}</span>
 
       <h2>
-        YOUR BRAND<br />
-        <span>STARTS HERE.</span>
+        {content.finalCta.headingLine1}<br />
+        <span>{content.finalCta.headingHighlight}</span>
       </h2>
 
       <div class="section-line"></div>
 
-      <p>
-        Talk to the Homecity FC team about partnership,
-        sponsorship and collaboration opportunities.
-      </p>
+      <p>{content.finalCta.description}</p>
 
       <div class="cta-actions">
-
         <a
-          href="https://mail.google.com/mail"
-          target="_blank"
-          rel="noopener noreferrer"
+          href={content.finalCta.primaryButtonLink}
+          target={content.finalCta.primaryButtonLink.startsWith("http") ? "_blank" : undefined}
+          rel={content.finalCta.primaryButtonLink.startsWith("http") ? "noopener noreferrer" : undefined}
           class="cta-primary"
         >
-          BECOME A PARTNER <span>→</span>
+          {content.finalCta.primaryButtonText}
+          <span>→</span>
         </a>
 
-        <a href="https://mail.google.com/mail" target="_blank" rel="noopener noreferrer" class="cta-secondary">
-          TALK TO US
+        <a
+          href={content.finalCta.secondaryButtonLink}
+          target={content.finalCta.secondaryButtonLink.startsWith("http") ? "_blank" : undefined}
+          rel={content.finalCta.secondaryButtonLink.startsWith("http") ? "noopener noreferrer" : undefined}
+          class="cta-secondary"
+        >
+          {content.finalCta.secondaryButtonText}
         </a>
-
       </div>
-
     </div>
 
     <div class="cta-decoration">
       <span>HFC</span>
     </div>
-
   </section>
 
 </BaseLayout>
-

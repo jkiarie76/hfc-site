@@ -1,0 +1,109 @@
+
+seo:
+  title: "Sponsors & Partners | Homecity FC"
+  description: "Partner with Homecity FC. Discover sponsorship, community and brand partnership opportunities."
+
+hero:
+  eyebrow: "PARTNER WITH HOMECITY"
+  headingLine1: "MORE THAN"
+  headingHighlight: "A SPONSOR."
+  intro: "Homecity FC is building a football club that connects sports, community and opportunity."
+  description: "Our partners are not simply logos on a shirt. They are part of the journey that helps us create experiences, develop young talent and grow the Homecity community."
+  buttonText: "EXPLORE PARTNERSHIP"
+  buttonLink: "#partnership-types"
+  sideLabel: "HOMECITY FC · PARTNERSHIPS"
+
+whyHomecity:
+  eyebrow: "WHY HOMECITY"
+  headingLine1: "YOUR BRAND."
+  headingHighlight: "OUR PLATFORM."
+  description: "Partnerships can create meaningful connections between brands, football and the Homecity community."
+
+benefits:
+  - icon: "◈"
+    title: "BRAND VISIBILITY"
+    description: "Put your brand in front of players, supporters, families and the wider Homecity community."
+
+  - icon: "◎"
+    title: "COMMUNITY"
+    description: "Build authentic relationships through football, grassroots programmes and community initiatives."
+
+  - icon: "↗"
+    title: "DIGITAL REACH"
+    description: "Connect with the Homecity audience through digital content, campaigns and club platforms."
+
+  - icon: "✳"
+    title: "ACTIVATION"
+    description: "Create campaigns and experiences that bring your brand closer to football supporters."
+
+ourPartners:
+  eyebrow: "OUR PARTNERS"
+  headingLine1: "POWERED BY"
+  headingHighlight: "PARTNERS."
+  description: "The organisations and brands supporting the Homecity FC journey."
+  placeholderLabel: "PARTNER"
+  note: "YOUR BRAND COULD BE HERE."
+  partners: []
+
+impact:
+  eyebrow: "BEYOND FOOTBALL"
+  headingLine1: "CREATING"
+  headingHighlight: "IMPACT."
+  description: "Homecity FC believes football can create opportunities beyond the pitch. Through partnerships, we can support youth development, grassroots football and initiatives that bring people together."
+  image: "/images/fans.png"
+  imageAlt: "Homecity FC supporters coming together through football"
+  imageCaption: "ONE COMMUNITY. ONE PASSION."
+  activities:
+    - title: "Youth Development"
+      link: "/gallery"
+
+    - title: "Grassroots Football"
+      link: "/gallery"
+
+    - title: "Community Engagement"
+      link: "/gallery"
+
+partnershipTypes:
+  eyebrow: "PARTNERSHIP OPPORTUNITIES"
+  headingLine1: "CHOOSE YOUR"
+  headingHighlight: "PARTNERSHIP."
+  description: "Whether you want to support the entire club or make a difference in a specific area, there is an opportunity to build something meaningful together."
+  buttonText: "DISCUSS THIS OPPORTUNITY"
+  opportunities:
+    - tag: "CLUB-WIDE PARTNERSHIP"
+      headingLine1: "MAIN"
+      headingLine2: "PARTNER"
+      description: "Become a leading partner of Homecity FC and connect your brand with the club's overall journey, identity and ambitions."
+      link: "mailto:info@homecityfc.co.ke"
+      featured: true
+
+    - tag: "DEVELOPING FUTURE TALENT"
+      headingLine1: "ACADEMY"
+      headingLine2: "PARTNER"
+      description: "Support young football talent through player development, training opportunities and grassroots football."
+      link: "mailto:info@homecityfc.co.ke"
+      featured: false
+
+    - tag: "MATCHDAY EXPERIENCES"
+      headingLine1: "MATCHDAY"
+      headingLine2: "PARTNER"
+      description: "Associate your brand with matchday experiences, supporter engagement and the excitement of football."
+      link: "mailto:info@homecityfc.co.ke"
+      featured: false
+
+    - tag: "MAKING A DIFFERENCE"
+      headingLine1: "COMMUNITY"
+      headingLine2: "PARTNER"
+      description: "Work with Homecity FC on community initiatives, social impact programmes and opportunities beyond football."
+      link: "mailto:info@homecityfc.co.ke"
+      featured: false
+
+finalCta:
+  eyebrow: "LET'S BUILD TOGETHER"
+  headingLine1: "YOUR BRAND"
+  headingHighlight: "STARTS HERE."
+  description: "Talk to the Homecity FC team about partnership, sponsorship and collaboration opportunities."
+  primaryButtonText: "BECOME A PARTNER"
+  primaryButtonLink: "mailto:info@homecityfc.co.ke"
+  secondaryButtonText: "TALK TO US"
+  secondaryButtonLink: "mailto:info@homecityfc.co.ke"
