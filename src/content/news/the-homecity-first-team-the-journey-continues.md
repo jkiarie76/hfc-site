@@ -8,7 +8,7 @@ coverImageAlt: Homecity FC supporters
 publishDate: 2026-12-13
 author: Homecity Fc Media Team
 featured: true
-draft: true
+draft: false
 seoTitle: The Homecity First Team | Homecity FC
 seoDescription: Follow the latest developments from the Homecity FC senior team.
 ---
