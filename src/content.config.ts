@@ -366,11 +366,153 @@ const news = defineCollection({
 });
 
 
+const aboutOverview = defineCollection({
+  loader: glob({
+    base: "./src/content/about-overview",
+    pattern: "about-overview.yaml",
+  }),
+  schema: z.object({
+    seo: z.object({
+      title: z.string(),
+      description: z.string(),
+    }),
+
+    hero: z.object({
+      eyebrow: z.string(),
+      headingLine1: z.string(),
+      headingHighlight: z.string(),
+      description: z.string(),
+      backgroundImage: z.string(),
+      backgroundImageAlt: z.string(),
+      buttonText: z.string(),
+      buttonLink: z.string(),
+      bottomLeft: z.string(),
+      bottomRight: z.string(),
+    }),
+
+    intro: z.object({
+      image: z.string(),
+      imageAlt: z.string(),
+      eyebrow: z.string(),
+      headingLine1: z.string(),
+      headingHighlight: z.string(),
+      paragraphs: z.array(z.string()),
+      signature: z.string(),
+    }),
+
+    direction: z.object({
+      eyebrow: z.string(),
+      headingLine1: z.string(),
+      headingHighlight: z.string(),
+      description: z.string(),
+      vision: z.object({
+        label: z.string(),
+        title: z.string(),
+        description: z.string(),
+      }),
+      mission: z.object({
+        label: z.string(),
+        title: z.string(),
+        description: z.string(),
+      }),
+    }),
+
+    values: z.object({
+      eyebrow: z.string(),
+      headingLine1: z.string(),
+      headingHighlight: z.string(),
+      description: z.string(),
+      items: z.array(
+        z.object({
+          title: z.string(),
+          description: z.string(),
+          symbol: z.string(),
+        })
+      ),
+    }),
+
+    leadership: z.object({
+      eyebrow: z.string(),
+      headingLine1: z.string(),
+      headingHighlight: z.string(),
+      introParagraphs: z.array(z.string()),
+      buttonText: z.string(),
+      buttonLink: z.string(),
+      visualMark: z.string(),
+      visualName: z.string(),
+      visualLine1: z.string(),
+      visualLine2: z.string(),
+      groups: z.array(
+        z.object({
+          title: z.string(),
+          members: z.array(
+            z.object({
+              role: z.string(),
+              name: z.string(),
+              photo: z.string(),
+              photoAlt: z.string(),
+            })
+          ),
+        })
+      ),
+    }),
+
+    pathway: z.object({
+      eyebrow: z.string(),
+      headingLine1: z.string(),
+      headingHighlight: z.string(),
+      description: z.string(),
+      cards: z.array(
+        z.object({
+          number: z.string(),
+          category: z.string(),
+          tag: z.string(),
+          title: z.string(),
+          description: z.string(),
+          buttonText: z.string(),
+          link: z.string(),
+        })
+      ),
+    }),
+
+    community: z.object({
+      image: z.string(),
+      imageAlt: z.string(),
+      eyebrow: z.string(),
+      headingLine1: z.string(),
+      headingHighlight: z.string(),
+      paragraphs: z.array(z.string()),
+      points: z.array(
+        z.object({
+          label: z.string(),
+        })
+      ),
+      buttonText: z.string(),
+      buttonLink: z.string(),
+    }),
+
+    finalCta: z.object({
+      backgroundImage: z.string(),
+      backgroundImageAlt: z.string(),
+      eyebrow: z.string(),
+      headingLine1: z.string(),
+      headingHighlight: z.string(),
+      description: z.string(),
+      primaryButtonText: z.string(),
+      primaryButtonLink: z.string(),
+      secondaryButtonText: z.string(),
+      secondaryButtonLink: z.string(),
+    }),
+  }),
+});
+
+
 export const collections = {
   support,
   contact,
   partners,
   newsPage,
   news,
+  aboutOverview,
 };
 

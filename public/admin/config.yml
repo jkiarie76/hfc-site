@@ -517,3 +517,174 @@ collections:
       - name: body
         label: Article Content
         widget: markdown
+
+
+  - name: aboutOverview
+    label: About Overview
+    files:
+      - name: aboutOverview
+        label: About Us Overview Page
+        file: src/content/about-overview/about-overview.yaml
+        format: yaml
+        fields:
+          - name: seo
+            label: SEO Settings
+            widget: object
+            fields:
+              - { name: title, label: Page Title, widget: string }
+              - { name: description, label: Meta Description, widget: text }
+
+          - name: hero
+            label: Hero Section
+            widget: object
+            fields:
+              - { name: eyebrow, label: Eyebrow, widget: string }
+              - { name: headingLine1, label: Main Heading, widget: string }
+              - { name: headingHighlight, label: Highlighted Heading, widget: string }
+              - { name: description, label: Description, widget: text }
+              - { name: backgroundImage, label: Background Image, widget: image }
+              - { name: backgroundImageAlt, label: Image Description, widget: string }
+              - { name: buttonText, label: Button Text, widget: string }
+              - { name: buttonLink, label: Button Link, widget: string }
+              - { name: bottomLeft, label: Bottom Left Text, widget: string }
+              - { name: bottomRight, label: Bottom Right Text, widget: string }
+
+          - name: intro
+            label: Club Introduction
+            widget: object
+            fields:
+              - { name: image, label: Introduction Image, widget: image }
+              - { name: imageAlt, label: Image Description, widget: string }
+              - { name: eyebrow, label: Eyebrow, widget: string }
+              - { name: headingLine1, label: Main Heading, widget: string }
+              - { name: headingHighlight, label: Highlighted Heading, widget: string }
+              - name: paragraphs
+                label: Introduction Paragraphs
+                widget: list
+                field: { name: paragraph, label: Paragraph, widget: text }
+              - { name: signature, label: Signature, widget: string }
+
+          - name: direction
+            label: Vision and Mission
+            widget: object
+            fields:
+              - { name: eyebrow, label: Eyebrow, widget: string }
+              - { name: headingLine1, label: Main Heading, widget: string }
+              - { name: headingHighlight, label: Highlighted Heading, widget: string }
+              - { name: description, label: Section Description, widget: text }
+              - name: vision
+                label: Vision
+                widget: object
+                fields:
+                  - { name: label, label: Label, widget: string }
+                  - { name: title, label: Heading, widget: string }
+                  - { name: description, label: Description, widget: text }
+              - name: mission
+                label: Mission
+                widget: object
+                fields:
+                  - { name: label, label: Label, widget: string }
+                  - { name: title, label: Heading, widget: string }
+                  - { name: description, label: Description, widget: text }
+
+          - name: values
+            label: Core Values
+            widget: object
+            fields:
+              - { name: eyebrow, label: Eyebrow, widget: string }
+              - { name: headingLine1, label: Main Heading, widget: string }
+              - { name: headingHighlight, label: Highlighted Heading, widget: string }
+              - { name: description, label: Section Description, widget: text }
+              - name: items
+                label: Values
+                widget: list
+                fields:
+                  - { name: title, label: Value Name, widget: string }
+                  - { name: description, label: Description, widget: text }
+                  - { name: symbol, label: Symbol, widget: string }
+
+          - name: leadership
+            label: Club Leadership
+            widget: object
+            fields:
+              - { name: eyebrow, label: Eyebrow, widget: string }
+              - { name: headingLine1, label: Main Heading, widget: string }
+              - { name: headingHighlight, label: Highlighted Heading, widget: string }
+              - name: introParagraphs
+                label: Introduction Paragraphs
+                widget: list
+                field: { name: paragraph, label: Paragraph, widget: text }
+              - { name: buttonText, label: Button Text, widget: string }
+              - { name: buttonLink, label: Button Link, widget: string }
+              - { name: visualMark, label: Visual Letter, widget: string }
+              - { name: visualName, label: Visual Club Name, widget: string }
+              - { name: visualLine1, label: Visual First Line, widget: string }
+              - { name: visualLine2, label: Visual Second Line, widget: string }
+              - name: groups
+                label: Leadership Groups
+                widget: list
+                fields:
+                  - { name: title, label: Group Name, widget: string }
+                  - name: members
+                    label: Members
+                    widget: list
+                    fields:
+                      - { name: role, label: Position, widget: string }
+                      - { name: name, label: Member Name, widget: string }
+                      - { name: photo, label: Member Photo, widget: image }
+                      - { name: photoAlt, label: Photo Description, widget: string }
+
+          - name: pathway
+            label: Football Pathway
+            widget: object
+            fields:
+              - { name: eyebrow, label: Eyebrow, widget: string }
+              - { name: headingLine1, label: Main Heading, widget: string }
+              - { name: headingHighlight, label: Highlighted Heading, widget: string }
+              - { name: description, label: Section Description, widget: text }
+              - name: cards
+                label: Team Cards
+                widget: list
+                fields:
+                  - { name: number, label: Card Number, widget: string }
+                  - { name: category, label: Category, widget: string }
+                  - { name: tag, label: Tagline, widget: string }
+                  - { name: title, label: Card Heading, widget: string }
+                  - { name: description, label: Description, widget: text }
+                  - { name: buttonText, label: Button Text, widget: string }
+                  - { name: link, label: Card Link, widget: string }
+
+          - name: community
+            label: Community Section
+            widget: object
+            fields:
+              - { name: image, label: Community Image, widget: image }
+              - { name: imageAlt, label: Image Description, widget: string }
+              - { name: eyebrow, label: Eyebrow, widget: string }
+              - { name: headingLine1, label: Main Heading, widget: string }
+              - { name: headingHighlight, label: Highlighted Heading, widget: string }
+              - name: paragraphs
+                label: Paragraphs
+                widget: list
+                field: { name: paragraph, label: Paragraph, widget: text }
+              - name: points
+                label: Community Activities
+                widget: list
+                field: { name: label, label: Activity, widget: string }
+              - { name: buttonText, label: Button Text, widget: string }
+              - { name: buttonLink, label: Button Link, widget: string }
+
+          - name: finalCta
+            label: Final Call to Action
+            widget: object
+            fields:
+              - { name: backgroundImage, label: Background Image, widget: image }
+              - { name: backgroundImageAlt, label: Image Description, widget: string }
+              - { name: eyebrow, label: Eyebrow, widget: string }
+              - { name: headingLine1, label: Main Heading, widget: string }
+              - { name: headingHighlight, label: Highlighted Heading, widget: string }
+              - { name: description, label: Description, widget: text }
+              - { name: primaryButtonText, label: Primary Button Text, widget: string }
+              - { name: primaryButtonLink, label: Primary Button Link, widget: string }
+              - { name: secondaryButtonText, label: Secondary Button Text, widget: string }
+              - { name: secondaryButtonLink, label: Secondary Button Link, widget: string }
