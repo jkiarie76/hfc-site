@@ -507,6 +507,66 @@ const aboutOverview = defineCollection({
 });
 
 
+const gallery = defineCollection({
+  loader: glob({
+    base: "./src/content/gallery",
+    pattern: "gallery.yaml",
+  }),
+
+  schema: z.object({
+    seo: z.object({
+      title: z.string(),
+      description: z.string(),
+    }),
+
+    hero: z.object({
+      eyebrow: z.string(),
+      headingLine1: z.string(),
+      headingHighlight: z.string(),
+      description: z.string(),
+      buttonText: z.string(),
+      buttonLink: z.string(),
+      sideNumber: z.string(),
+      sideLabel: z.string(),
+    }),
+
+    gallerySection: z.object({
+      eyebrow: z.string(),
+      headingLine1: z.string(),
+      headingHighlight: z.string(),
+      description: z.string(),
+      note: z.string(),
+    }),
+
+    items: z.array(
+      z.object({
+        category: z.enum([
+          "Senior Team",
+          "Academies",
+          "Women Team",
+          "Matchday",
+          "Training",
+          "Community",
+        ]),
+        image: z.string(),
+        imageAlt: z.string(),
+        title: z.string(),
+        description: z.string(),
+      })
+    ),
+
+    finalCta: z.object({
+      eyebrow: z.string(),
+      headingLine1: z.string(),
+      headingHighlight: z.string(),
+      description: z.string(),
+      buttonText: z.string(),
+      buttonLink: z.string(),
+    }),
+  }),
+});
+
+
 export const collections = {
   support,
   contact,
@@ -514,5 +574,6 @@ export const collections = {
   newsPage,
   news,
   aboutOverview,
+  gallery,
 };
 

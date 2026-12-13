@@ -1,0 +1,96 @@
+
+seo:
+  title: "Gallery | Homecity FC"
+  description: "Explore the Homecity FC gallery — senior team, academies, women team, matchdays, training and community."
+
+hero:
+  eyebrow: "THE HOMECITY EXPERIENCE"
+  headingLine1: "OUR GAME."
+  headingHighlight: "OUR MOMENTS."
+  description: "From the training ground to matchday, from our senior team to the next generation. Explore the moments that make Homecity FC."
+  buttonText: "EXPLORE THE GALLERY"
+  buttonLink: "#club-gallery"
+  sideNumber: "01"
+  sideLabel: "THE HOMECITY STORY"
+
+gallerySection:
+  eyebrow: "INSIDE HOMECITY"
+  headingLine1: "THE"
+  headingHighlight: "GALLERY."
+  description: "Every team. Every session. Every moment. This is Homecity FC."
+  note: "More Homecity moments will be added as our official photo collection grows."
+
+items:
+  - category: "Senior Team"
+    image: ""
+    imageAlt: ""
+    title: "Senior Team"
+    description: "First team moments"
+
+  - category: "Senior Team"
+    image: ""
+    imageAlt: ""
+    title: "On the Pitch"
+    description: "The senior squad in action"
+
+  - category: "Academies"
+    image: ""
+    imageAlt: ""
+    title: "Academy Football"
+    description: "Developing young talent"
+
+  - category: "Academies"
+    image: ""
+    imageAlt: ""
+    title: "Future Stars"
+    description: "The next generation"
+
+  - category: "Women Team"
+    image: ""
+    imageAlt: ""
+    title: "Women of Homecity"
+    description: "Our women's football journey"
+
+  - category: "Matchday"
+    image: ""
+    imageAlt: ""
+    title: "Matchday"
+    description: "The atmosphere of football"
+
+  - category: "Matchday"
+    image: ""
+    imageAlt: ""
+    title: "Game Time"
+    description: "Moments from competition"
+
+  - category: "Training"
+    image: ""
+    imageAlt: ""
+    title: "Training Ground"
+    description: "The work behind the game"
+
+  - category: "Training"
+    image: ""
+    imageAlt: ""
+    title: "Preparation"
+    description: "Building better players"
+
+  - category: "Community"
+    image: ""
+    imageAlt: ""
+    title: "Our Community"
+    description: "Football bringing people together"
+
+  - category: "Community"
+    image: ""
+    imageAlt: ""
+    title: "Together We Grow"
+    description: "Beyond the pitch"
+
+finalCta:
+  eyebrow: "ONE CLUB. ONE DREAM."
+  headingLine1: "BE PART OF"
+  headingHighlight: "THE STORY."
+  description: "Follow the journey and experience everything happening at Homecity FC."
+  buttonText: "CONNECT WITH US"
+  buttonLink: "/contact"

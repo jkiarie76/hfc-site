@@ -27,10 +27,22 @@ const pathwayClasses = [
   description={page.seo.description}
 >
   <!-- HERO -->
-  <section class="about-hero">
-    <div class="hero-overlay"></div>
+  <section class="about-hero" style="position: relative; overflow: hidden; background: var(--pitch-black);">
 
-    <div class="hero-content">
+    <img
+      src={page.hero.backgroundImage}
+      alt={page.hero.backgroundImageAlt}
+      class="about-hero-image"
+      style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 40%; z-index: 0;"
+      fetchpriority="high"
+    />
+
+    <div
+      class="hero-overlay"
+      style="position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, rgba(0, 0, 0, 0.97) 0%, rgba(0, 0, 0, 0.8) 55%, rgba(0, 0, 0, 0.35) 100%);"
+    ></div>
+
+    <div class="hero-content" style="position: relative; z-index: 2;">
       <span class="eyebrow">
         {heroEyebrow[0].trim()} <span></span> {heroEyebrow[1]?.trim() || "ABOUT US"}
       </span>
@@ -47,7 +59,7 @@ const pathwayClasses = [
       </a>
     </div>
 
-    <div class="hero-bottom">
+    <div class="hero-bottom" style="position: relative; z-index: 2;">
       <span>{page.hero.bottomLeft}</span>
       <span>{page.hero.bottomRight}</span>
     </div>
@@ -274,17 +286,34 @@ const pathwayClasses = [
   </section>
 
   <!-- FINAL CTA -->
-  <section class="about-cta">
-    <span class="eyebrow">{page.finalCta.eyebrow}</span>
+  <section
+    class="about-cta"
+    style="position: relative; isolation: isolate; overflow: hidden; background: var(--pitch-black);"
+  >
+    <img
+      src={page.finalCta.backgroundImage}
+      alt={page.finalCta.backgroundImageAlt}
+      class="about-cta-image"
+      style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; z-index: -2;"
+      loading="lazy"
+    />
 
-    <h2>
+    <div
+      style="position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(0, 0, 0, 0.97) 0%, rgba(0, 0, 0, 0.8) 55%, rgba(0, 0, 0, 0.35) 100%);"
+    ></div>
+
+    <span class="eyebrow" style="position: relative;">
+      {page.finalCta.eyebrow}
+    </span>
+
+    <h2 style="position: relative;">
       {page.finalCta.headingLine1}
       <span>{page.finalCta.headingHighlight}</span>
     </h2>
 
-    <p>{page.finalCta.description}</p>
+    <p style="position: relative;">{page.finalCta.description}</p>
 
-    <div class="cta-actions">
+    <div class="cta-actions" style="position: relative;">
       <a href={page.finalCta.primaryButtonLink} class="hero-button">
         {page.finalCta.primaryButtonText} <span>↗</span>
       </a>

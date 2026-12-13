@@ -688,3 +688,83 @@ collections:
               - { name: primaryButtonLink, label: Primary Button Link, widget: string }
               - { name: secondaryButtonText, label: Secondary Button Text, widget: string }
               - { name: secondaryButtonLink, label: Secondary Button Link, widget: string }
+
+
+  - name: gallery
+    label: Gallery
+    description: Manage gallery photographs, categories and page content.
+    files:
+      - name: gallery_page
+        label: Gallery Page
+        file: src/content/gallery/gallery.yaml
+        format: yaml
+        fields:
+
+          - name: seo
+            label: SEO Settings
+            widget: object
+            fields:
+              - { name: title, label: Page Title, widget: string }
+              - { name: description, label: Search Description, widget: text }
+
+          - name: hero
+            label: Hero Section
+            widget: object
+            fields:
+              - { name: eyebrow, label: Eyebrow, widget: string }
+              - { name: headingLine1, label: Heading Line 1, widget: string }
+              - { name: headingHighlight, label: Highlighted Heading, widget: string }
+              - { name: description, label: Description, widget: text }
+              - { name: buttonText, label: Button Text, widget: string }
+              - { name: buttonLink, label: Button Link, widget: string }
+              - { name: sideNumber, label: Side Number, widget: string }
+              - { name: sideLabel, label: Side Label, widget: string }
+
+          - name: gallerySection
+            label: Gallery Section Heading
+            widget: object
+            fields:
+              - { name: eyebrow, label: Eyebrow, widget: string }
+              - { name: headingLine1, label: Heading Line 1, widget: string }
+              - { name: headingHighlight, label: Highlighted Heading, widget: string }
+              - { name: description, label: Description, widget: text }
+              - { name: note, label: Gallery Note, widget: text }
+
+          - name: items
+            label: Gallery Photographs
+            widget: list
+            label_singular: Photograph
+            summary: "{{fields.title}} — {{fields.category}}"
+            fields:
+              - name: category
+                label: Gallery Category
+                widget: select
+                options:
+                  - label: Senior Team
+                    value: "Senior Team"
+                  - label: Academies
+                    value: "Academies"
+                  - label: Women Team
+                    value: "Women Team"
+                  - label: Matchday
+                    value: "Matchday"
+                  - label: Training
+                    value: "Training"
+                  - label: Community
+                    value: "Community"
+
+              - { name: image, label: Photograph, widget: image }
+              - { name: imageAlt, label: Image Description, widget: string }
+              - { name: title, label: Photograph Title, widget: string }
+              - { name: description, label: Description, widget: text }
+
+          - name: finalCta
+            label: Final Call to Action
+            widget: object
+            fields:
+              - { name: eyebrow, label: Eyebrow, widget: string }
+              - { name: headingLine1, label: Heading Line 1, widget: string }
+              - { name: headingHighlight, label: Highlighted Heading, widget: string }
+              - { name: description, label: Description, widget: text }
+              - { name: buttonText, label: Button Text, widget: string }
+              - { name: buttonLink, label: Button Link, widget: string }

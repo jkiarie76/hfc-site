@@ -7,10 +7,10 @@
     align-items: center;
     padding: 100px 8%;
     overflow: hidden;
-    background:
+    /* background:
       linear-gradient(90deg, rgba(0,0,0,.96), rgba(0,0,0,.76) 55%, rgba(0,0,0,.3)),
       url("/images/fans.png") center 40% / cover no-repeat,
-      var(--pitch-black);
+      var(--pitch-black); */
   }
 
   .hero-overlay {
@@ -687,11 +687,11 @@
   /* FINAL CTA */
   .about-cta {
     padding: 100px 8%;
-    background:
+    /* background:
       linear-gradient(rgba(0,0,0,.9), rgba(0,0,0,.94)),
       url("/images/fans.png") center / cover no-repeat,
       var(--pitch-black);
-    text-align: center;
+    text-align: center; */
   }
 
   .about-cta h2 {
