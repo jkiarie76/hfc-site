@@ -1,118 +1,110 @@
 seo:
-  title: "Senior Team | Homecity FC"
-  description: "Meet the Homecity FC senior team — the players and technical staff representing the club."
-
+  title: Senior Team | Homecity FC
+  description: Meet the Homecity FC senior team — the players and technical staff representing the club.
 hero:
-  eyebrow: "HOMECITY FC / FIRST TEAM"
-  headingLine1: "THE FIRST TEAM."
-  headingHighlight: "ONE DREAM."
-  description: "The players who wear the badge, represent our community and compete with ambition. This is the senior team of Homecity FC."
-  buttonText: "MEET THE SQUAD"
-  buttonLink: "#squad"
-  sideNumber: "01"
-
+  eyebrow: HOMECITY FC / FIRST TEAM
+  headingLine1: THE FIRST TEAM.
+  headingHighlight: ONE DREAM.
+  description: The players who wear the badge, represent our community and compete with ambition. This is the senior team of Homecity FC.
+  buttonText: MEET THE SQUAD
+  buttonLink: '#squad'
+  sideNumber: '01'
 intro:
-  eyebrow: "THE HOME CITY STANDARD"
-  headingLine1: "ONE BADGE."
-  headingHighlight: "ONE PURPOSE."
-  description: "Every player has a role in the journey. Together, we work, compete and represent Homecity FC with unity, discipline and determination. Our story is built on the pitch, one match at a time."
-
+  eyebrow: THE HOME CITY STANDARD
+  headingLine1: ONE BADGE.
+  headingHighlight: ONE PURPOSE.
+  description: Every player has a role in the journey. Together, we work, compete and represent Homecity FC with unity, discipline and determination. Our story is built on the pitch, one match at a time.
 squadSection:
-  eyebrow: "THE MEN WHO REPRESENT US"
-  headingLine1: "MEET THE"
-  headingHighlight: "SQUAD."
-  sideText: "THE SENIOR TEAM / HOMECITY FC"
-  note: "Official player profiles and squad photographs will be added soon."
-
+  eyebrow: THE MEN WHO REPRESENT US
+  headingLine1: MEET THE
+  headingHighlight: SQUAD.
+  sideText: THE SENIOR TEAM / HOMECITY FC
+  note: Official player profiles and squad photographs will be added soon.
 squad:
-  - number: "01"
-    name: "PLAYER NAME"
-    position: "GOALKEEPER"
-    photo: ""
-    photoAlt: ""
-  - number: "02"
-    name: "PLAYER NAME"
-    position: "DEFENDER"
-    photo: ""
-    photoAlt: ""
-  - number: "03"
-    name: "PLAYER NAME"
-    position: "DEFENDER"
-    photo: ""
-    photoAlt: ""
-  - number: "04"
-    name: "PLAYER NAME"
-    position: "DEFENDER"
-    photo: ""
-    photoAlt: ""
-  - number: "05"
-    name: "PLAYER NAME"
-    position: "DEFENDER"
-    photo: ""
-    photoAlt: ""
-  - number: "06"
-    name: "PLAYER NAME"
-    position: "MIDFIELDER"
-    photo: ""
-    photoAlt: ""
-  - number: "07"
-    name: "PLAYER NAME"
-    position: "MIDFIELDER"
-    photo: ""
-    photoAlt: ""
-  - number: "08"
-    name: "PLAYER NAME"
-    position: "MIDFIELDER"
-    photo: ""
-    photoAlt: ""
-  - number: "09"
-    name: "PLAYER NAME"
-    position: "MIDFIELDER"
-    photo: ""
-    photoAlt: ""
-  - number: "10"
-    name: "PLAYER NAME"
-    position: "FORWARD"
-    photo: ""
-    photoAlt: ""
-  - number: "11"
-    name: "PLAYER NAME"
-    position: "FORWARD"
-    photo: ""
-    photoAlt: ""
-  - number: "12"
-    name: "PLAYER NAME"
-    position: "FORWARD"
-    photo: ""
-    photoAlt: ""
-
+  - number: '01'
+    name: PLAYER NAME
+    position: GOALKEEPER
+    photo: /images/uploads/J.K.jpeg
+    photoAlt: ''
+  - number: '02'
+    name: PLAYER NAME
+    position: DEFENDER
+    photo: ''
+    photoAlt: ''
+  - number: '03'
+    name: PLAYER NAME
+    position: DEFENDER
+    photo: ''
+    photoAlt: ''
+  - number: '04'
+    name: PLAYER NAME
+    position: DEFENDER
+    photo: ''
+    photoAlt: ''
+  - number: '05'
+    name: PLAYER NAME
+    position: DEFENDER
+    photo: ''
+    photoAlt: ''
+  - number: '06'
+    name: PLAYER NAME
+    position: MIDFIELDER
+    photo: ''
+    photoAlt: ''
+  - number: '07'
+    name: PLAYER NAME
+    position: MIDFIELDER
+    photo: ''
+    photoAlt: ''
+  - number: '08'
+    name: PLAYER NAME
+    position: MIDFIELDER
+    photo: ''
+    photoAlt: ''
+  - number: '09'
+    name: PLAYER NAME
+    position: MIDFIELDER
+    photo: ''
+    photoAlt: ''
+  - number: '10'
+    name: PLAYER NAME
+    position: FORWARD
+    photo: ''
+    photoAlt: ''
+  - number: '11'
+    name: PLAYER NAME
+    position: FORWARD
+    photo: ''
+    photoAlt: ''
+  - number: '12'
+    name: PLAYER NAME
+    position: FORWARD
+    photo: ''
+    photoAlt: ''
 staffSection:
-  eyebrow: "BEHIND THE TEAM"
-  headingLine1: "THE"
-  headingHighlight: "TECHNICAL TEAM."
-  description: "The people responsible for guiding, preparing and supporting the team throughout the season."
-
+  eyebrow: BEHIND THE TEAM
+  headingLine1: THE
+  headingHighlight: TECHNICAL TEAM.
+  description: The people responsible for guiding, preparing and supporting the team throughout the season.
 staff:
-  - role: "HEAD COACH"
-    name: "NAME COMING SOON"
-  - role: "ASSISTANT COACH"
-    name: "NAME COMING SOON"
-  - role: "TEAM MANAGER"
-    name: "NAME COMING SOON"
-
+  - role: HEAD COACH
+    name: NAME COMING SOON
+  - role: ASSISTANT COACH
+    name: NAME COMING SOON
+  - role: TEAM MANAGER
+    name: NAME COMING SOON
 values:
-  eyebrow: "MORE THAN THE GAME"
-  headingLine1: "WE PLAY FOR"
-  headingHighlight: "HOMECITY."
-  description: "We represent more than eleven players on a pitch. We represent our supporters, our community and every young player who dreams of wearing the Homecity badge."
-  buttonText: "DISCOVER OUR ACADEMIES"
-  buttonLink: "/about/academies"
-  visualMark: "H"
-
+  eyebrow: MORE THAN THE GAME
+  headingLine1: WE PLAY FOR
+  headingHighlight: HOMECITY.
+  description: We represent more than eleven players on a pitch. We represent our supporters, our community and every young player who dreams of wearing the Homecity badge.
+  buttonText: DISCOVER OUR ACADEMIES
+  buttonLink: /about/academies
+  visualMark: H
 finalCta:
-  eyebrow: "FOLLOW THE JOURNEY"
-  headingLine1: "EVERY MATCH."
-  headingHighlight: "EVERY MOMENT."
-  description: "Stay updated with Homecity FC fixtures, results and league progress."
-  buttonText: "VISIT MATCH CENTER"
-  buttonLink: "/match-center" 
+  eyebrow: FOLLOW THE JOURNEY
+  headingLine1: EVERY MATCH.
+  headingHighlight: EVERY MOMENT.
+  description: Stay updated with Homecity FC fixtures, results and league progress.
+  buttonText: VISIT MATCH CENTER
+  buttonLink: /match-center
