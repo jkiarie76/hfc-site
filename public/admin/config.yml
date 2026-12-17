@@ -1129,6 +1129,10 @@ collections:
 
               - { name: awayTeam, label: Away Team, widget: string }
 
+              - { name: homeTeamLogo, label: Home Team Logo (Optional), widget: image, required: false }
+
+              - { name: awayTeamLogo, label: Away Team Logo (Optional), widget: image, required: false }
+
               - { name: venue, label: Match Venue, widget: string }
 
               - name: status

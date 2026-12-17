@@ -370,8 +370,26 @@ const visibleTeams = 4;
     });
 
   // All match times are interpreted as East African Time (UTC+3).
-  const getMatchDateTime = (match: MatchRecord) =>
-    new Date(`${match.date}T${match.kickOff || "23:59"}:00+03:00`);
+  const getMatchDateTime = (match: MatchRecord) => {
+    let time = (match.kickOff || "23:59").trim();
+
+    const twelveHourTime = time.match(
+      /^(\d{1,2}):(\d{2})\s*(AM|PM)$/i
+    );
+
+    if (twelveHourTime) {
+      let hours = Number(twelveHourTime[1]);
+      const minutes = twelveHourTime[2];
+      const period = twelveHourTime[3].toUpperCase();
+
+      if (period === "PM" && hours !== 12) hours += 12;
+      if (period === "AM" && hours === 12) hours = 0;
+
+      time = `${String(hours).padStart(2, "0")}:${minutes}`;
+    }
+
+    return new Date(`${match.date}T${time}:00+03:00`);
+  };
 
   const formatMatchDate = (date: string) => {
     const parsedDate = new Date(`${date}T12:00:00+03:00`);

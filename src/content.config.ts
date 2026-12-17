@@ -852,12 +852,15 @@ const matchCenter = defineCollection({
       emptyResultsDescription: z.string(),
     }),
 
+    
     matches: z.array(
       z.object({
         date: z.coerce.date(),
         kickOff: z.string(),
         homeTeam: z.string(),
         awayTeam: z.string(),
+        homeTeamLogo: z.string().nullable().optional(),
+        awayTeamLogo: z.string().nullable().optional(),
         venue: z.string(),
         status: z.enum([
           "scheduled",
@@ -869,6 +872,7 @@ const matchCenter = defineCollection({
         awayScore: z.number().nullable().optional(),
       })
     ),
+
 
     standingsSection: z.object({
       eyebrow: z.string(),
