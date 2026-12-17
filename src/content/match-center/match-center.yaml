@@ -1,171 +1,158 @@
-
 seo:
-  title: "Match Center | Homecity FC"
-  description: "Follow Homecity FC fixtures, verified results and league standings."
-
+  title: Match Center | Homecity FC
+  description: Follow Homecity FC fixtures, verified results and league standings.
 hero:
-  eyebrow: "HOMECITY FC / MATCH CENTER"
-  headingLine1: "EVERY MATCH."
-  headingHighlight: "EVERY MOMENT."
-  description: "Stay connected to every Homecity FC fixture, result and development throughout the season."
-  buttonText: "VIEW LEAGUE TABLE"
-  buttonLink: "#standings"
-  backgroundImage: "/images/fans.png"
-  backgroundImageAlt: "Homecity FC supporters"
-  bottomLeft: "ONE CLUB. ONE DREAM."
-  bottomRight: "SEASON 2026 / 2027"
-
+  eyebrow: HOMECITY FC / MATCH CENTER
+  headingLine1: EVERY MATCH.
+  headingHighlight: EVERY MOMENT.
+  description: Stay connected to every Homecity FC fixture, result and development throughout the season.
+  buttonText: VIEW LEAGUE TABLE
+  buttonLink: '#standings'
+  backgroundImage: /images/fans.png
+  backgroundImageAlt: Homecity FC supporters
+  bottomLeft: ONE CLUB. ONE DREAM.
+  bottomRight: SEASON 2026 / 2027
 competition:
-  name: "FKF THIKA LEAGUE"
-  federation: "FOOTBALL KENYA FEDERATION"
-  season: "2026 / 2027"
-  zone: "D"
+  name: FKF THIKA LEAGUE
+  federation: FOOTBALL KENYA FEDERATION
+  season: 2026 / 2027
+  zone: D
   teamCount: 10
-
 fixtureSection:
-  eyebrow: "FOLLOW THE ACTION"
-  headingLine1: "FIXTURES"
-  headingHighlight: "& RESULTS."
-  description: "Follow upcoming Homecity FC matches and keep track of officially confirmed results."
-  upcomingLabel: "UPCOMING FIXTURES"
-  resultsLabel: "LATEST RESULTS"
-  emptyUpcomingHeading: "NO UPCOMING FIXTURES"
-  emptyUpcomingDescription: "Upcoming fixtures will appear here once they have been confirmed."
-  emptyResultsHeading: "NO CONFIRMED RESULTS"
-  emptyResultsDescription: "Official match results will appear here once they have been verified by the club."
-
-# Add every fixture here. Keep completed matches in this list.
-# Change status to completed and enter both scores only after verification.
-matches: []
-
+  eyebrow: FOLLOW THE ACTION
+  headingLine1: FIXTURES
+  headingHighlight: '& RESULTS.'
+  description: Follow upcoming Homecity FC matches and keep track of officially confirmed results.
+  upcomingLabel: UPCOMING FIXTURES
+  resultsLabel: LATEST RESULTS
+  emptyUpcomingHeading: NO UPCOMING FIXTURES
+  emptyUpcomingDescription: Upcoming fixtures will appear here once they have been confirmed.
+  emptyResultsHeading: NO CONFIRMED RESULTS
+  emptyResultsDescription: Official match results will appear here once they have been verified by the club.
+matches:
+  - date: 2026-12-17
+    kickOff: 3:00 PM
+    homeTeam: Home City
+    awayTeam: Kisii Stars
+    venue: Kipara Grounds
+    status: scheduled
+    homeScore: null
+    awayScore: null
 standingsSection:
-  eyebrow: "THE LEAGUE"
-  headingLine1: "ZONE D"
-  headingHighlight: "STANDINGS."
-  description: "Follow the league table as the competition progresses."
-  tableNote: "League positions and statistics are subject to official confirmation."
-  expandButtonText: "VIEW FULL TABLE"
-  collapseButtonText: "SHOW LESS"
-
-# Team names are the participating teams, not official league rankings.
-# Enter positions and statistics only when verified.
+  eyebrow: THE LEAGUE
+  headingLine1: ZONE D
+  headingHighlight: STANDINGS.
+  description: Follow the league table as the competition progresses.
+  tableNote: League positions and statistics are subject to official confirmation.
+  expandButtonText: VIEW FULL TABLE
+  collapseButtonText: SHOW LESS
 standings:
-  - team: "LOC 20 WARRIORS FC"
-    position:
-    played:
-    won:
-    drawn:
-    lost:
-    goalsFor:
-    goalsAgainst:
-    goalDifference:
-    points:
-
-  - team: "UMOJA YOUTH FC"
-    position:
-    played:
-    won:
-    drawn:
-    lost:
-    goalsFor:
-    goalsAgainst:
-    goalDifference:
-    points:
-
-  - team: "KISII"
-    position:
-    played:
-    won:
-    drawn:
-    lost:
-    goalsFor:
-    goalsAgainst:
-    goalDifference:
-    points:
-
-  - team: "DUNE FC"
-    position:
-    played:
-    won:
-    drawn:
-    lost:
-    goalsFor:
-    goalsAgainst:
-    goalDifference:
-    points:
-
-  - team: "SANTOS FC THIKA"
-    position:
-    played:
-    won:
-    drawn:
-    lost:
-    goalsFor:
-    goalsAgainst:
-    goalDifference:
-    points:
-
-  - team: "AVOIL FC"
-    position:
-    played:
-    won:
-    drawn:
-    lost:
-    goalsFor:
-    goalsAgainst:
-    goalDifference:
-    points:
-
-  - team: "HOMECITY FC"
-    position:
-    played:
-    won:
-    drawn:
-    lost:
-    goalsFor:
-    goalsAgainst:
-    goalDifference:
-    points:
-
-  - team: "OUTLIERS FC"
-    position:
-    played:
-    won:
-    drawn:
-    lost:
-    goalsFor:
-    goalsAgainst:
-    goalDifference:
-    points:
-
-  - team: "GOSHEN COLLEGE STARS"
-    position:
-    played:
-    won:
-    drawn:
-    lost:
-    goalsFor:
-    goalsAgainst:
-    goalDifference:
-    points:
-
-  - team: "GALAXY FC"
-    position:
-    played:
-    won:
-    drawn:
-    lost:
-    goalsFor:
-    goalsAgainst:
-    goalDifference:
-    points:
-
+  - team: LOC 20 WARRIORS FC
+    position: null
+    played: null
+    won: null
+    drawn: null
+    lost: null
+    goalsFor: null
+    goalsAgainst: null
+    goalDifference: null
+    points: null
+  - team: UMOJA YOUTH FC
+    position: null
+    played: null
+    won: null
+    drawn: null
+    lost: null
+    goalsFor: null
+    goalsAgainst: null
+    goalDifference: null
+    points: null
+  - team: KISII
+    position: null
+    played: null
+    won: null
+    drawn: null
+    lost: null
+    goalsFor: null
+    goalsAgainst: null
+    goalDifference: null
+    points: null
+  - team: DUNE FC
+    position: null
+    played: null
+    won: null
+    drawn: null
+    lost: null
+    goalsFor: null
+    goalsAgainst: null
+    goalDifference: null
+    points: null
+  - team: SANTOS FC THIKA
+    position: null
+    played: null
+    won: null
+    drawn: null
+    lost: null
+    goalsFor: null
+    goalsAgainst: null
+    goalDifference: null
+    points: null
+  - team: AVOIL FC
+    position: null
+    played: null
+    won: null
+    drawn: null
+    lost: null
+    goalsFor: null
+    goalsAgainst: null
+    goalDifference: null
+    points: null
+  - team: HOMECITY FC
+    position: null
+    played: null
+    won: null
+    drawn: null
+    lost: null
+    goalsFor: null
+    goalsAgainst: null
+    goalDifference: null
+    points: null
+  - team: OUTLIERS FC
+    position: null
+    played: null
+    won: null
+    drawn: null
+    lost: null
+    goalsFor: null
+    goalsAgainst: null
+    goalDifference: null
+    points: null
+  - team: GOSHEN COLLEGE STARS
+    position: null
+    played: null
+    won: null
+    drawn: null
+    lost: null
+    goalsFor: null
+    goalsAgainst: null
+    goalDifference: null
+    points: null
+  - team: GALAXY FC
+    position: null
+    played: null
+    won: null
+    drawn: null
+    lost: null
+    goalsFor: null
+    goalsAgainst: null
+    goalDifference: null
+    points: null
 finalCta:
-  eyebrow: "BE PART OF THE JOURNEY"
-  headingLine1: "THE NEXT CHAPTER"
-  headingHighlight: "STARTS WITH US."
-  description: "Stand with Homecity FC as we continue building something special on and off the pitch."
-  primaryButtonText: "SUPPORT HOMECITY"
-  primaryButtonLink: "/support-us"
-  secondaryButtonText: "CONTACT THE CLUB"
-  secondaryButtonLink: "/contact"
+  eyebrow: BE PART OF THE JOURNEY
+  headingLine1: THE NEXT CHAPTER
+  headingHighlight: STARTS WITH US.
+  description: Stand with Homecity FC as we continue building something special on and off the pitch.
+  primaryButtonText: SUPPORT HOMECITY
+  primaryButtonLink: /support-us
+  secondaryButtonText: CONTACT THE CLUB
+  secondaryButtonLink: /contact
