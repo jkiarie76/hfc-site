@@ -37,9 +37,9 @@ matches:
     homeTeamLogo: /images/uploads/home-city-fc-logo-44.svg
     awayTeamLogo: ''
     venue: Kipara Grounds
-    status: scheduled
-    homeScore: null
-    awayScore: null
+    status: completed
+    homeScore: 5
+    awayScore: 0
 standingsSection:
   eyebrow: THE LEAGUE
   headingLine1: ZONE D
