@@ -13,6 +13,15 @@ if (!matchCenterEntries.length) {
 const matchCenter = matchCenterEntries[0].data;
 const allMatches = matchCenter.matches;
 
+const matchesForBrowser = allMatches.map((match) => ({
+  ...match,
+  date:
+    match.date instanceof Date
+      ? match.date.toISOString().slice(0, 10)
+      : String(match.date),
+}));
+
+
 // Calculate goal difference and rank teams automatically.
 const rankedTeams = [...matchCenter.standings]
   .map((team) => ({
@@ -315,7 +324,7 @@ const visibleTeams = 4;
   <script
     type="application/json"
     id="match-data"
-    set:html={JSON.stringify(allMatches).replace(/</g, "\\u003c")}
+    set:html={JSON.stringify(matchesForBrowser).replace(/</g, "\\u003c")}
   ></script>
 </BaseLayout>
 

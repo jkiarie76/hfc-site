@@ -854,7 +854,7 @@ const matchCenter = defineCollection({
 
     matches: z.array(
       z.object({
-        date: z.string(),
+        date: z.coerce.date(),
         kickOff: z.string(),
         homeTeam: z.string(),
         awayTeam: z.string(),
