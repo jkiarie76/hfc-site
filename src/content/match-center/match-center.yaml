@@ -31,7 +31,7 @@ fixtureSection:
   emptyResultsDescription: Official match results will appear here once they have been verified by the club.
 matches:
   - date: 2026-12-17
-    kickOff: 3:00 PM
+    kickOff: 5:00 PM
     homeTeam: Home City
     awayTeam: Kisii Stars
     homeTeamLogo: /images/uploads/home-city-fc-logo-44.svg
