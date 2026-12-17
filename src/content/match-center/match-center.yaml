@@ -34,6 +34,8 @@ matches:
     kickOff: 3:00 PM
     homeTeam: Home City
     awayTeam: Kisii Stars
+    homeTeamLogo: /images/uploads/home-city-fc-logo-44.svg
+    awayTeamLogo: ''
     venue: Kipara Grounds
     status: scheduled
     homeScore: null
@@ -48,105 +50,105 @@ standingsSection:
   collapseButtonText: SHOW LESS
 standings:
   - team: LOC 20 WARRIORS FC
-    position: null
     played: null
     won: null
     drawn: null
     lost: null
     goalsFor: null
     goalsAgainst: null
-    goalDifference: null
     points: null
+    goalDifference: null
+    position: null
   - team: UMOJA YOUTH FC
-    position: null
     played: null
     won: null
     drawn: null
     lost: null
     goalsFor: null
     goalsAgainst: null
-    goalDifference: null
     points: null
+    goalDifference: null
+    position: null
   - team: KISII
-    position: null
     played: null
     won: null
     drawn: null
     lost: null
     goalsFor: null
     goalsAgainst: null
-    goalDifference: null
     points: null
+    goalDifference: null
+    position: null
   - team: DUNE FC
-    position: null
     played: null
     won: null
     drawn: null
     lost: null
     goalsFor: null
     goalsAgainst: null
-    goalDifference: null
     points: null
+    goalDifference: null
+    position: null
   - team: SANTOS FC THIKA
-    position: null
     played: null
     won: null
     drawn: null
     lost: null
     goalsFor: null
     goalsAgainst: null
-    goalDifference: null
     points: null
+    goalDifference: null
+    position: null
   - team: AVOIL FC
-    position: null
     played: null
     won: null
     drawn: null
     lost: null
     goalsFor: null
     goalsAgainst: null
-    goalDifference: null
     points: null
+    goalDifference: null
+    position: null
   - team: HOMECITY FC
-    position: null
     played: null
     won: null
     drawn: null
     lost: null
     goalsFor: null
     goalsAgainst: null
-    goalDifference: null
     points: null
+    goalDifference: null
+    position: null
   - team: OUTLIERS FC
-    position: null
     played: null
     won: null
     drawn: null
     lost: null
     goalsFor: null
     goalsAgainst: null
-    goalDifference: null
     points: null
+    goalDifference: null
+    position: null
   - team: GOSHEN COLLEGE STARS
-    position: null
     played: null
     won: null
     drawn: null
     lost: null
     goalsFor: null
     goalsAgainst: null
-    goalDifference: null
     points: null
+    goalDifference: null
+    position: null
   - team: GALAXY FC
-    position: null
     played: null
     won: null
     drawn: null
     lost: null
     goalsFor: null
     goalsAgainst: null
-    goalDifference: null
     points: null
+    goalDifference: null
+    position: null
 finalCta:
   eyebrow: BE PART OF THE JOURNEY
   headingLine1: THE NEXT CHAPTER
