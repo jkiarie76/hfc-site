@@ -1,150 +1,139 @@
-
 seo:
-  title: "Homecity FC | One Club. One Dream."
-  description: "The official Homecity FC website. Follow our teams, fixtures, news, community and journey."
-
+  title: Homecity FC | One Club. One Dream.
+  description: The official Homecity FC website. Follow our teams, fixtures, news, community and journey.
 hero:
-  eyebrow: "ONE CLUB. ONE DREAM."
-  headingLine1: "THIS IS"
-  headingHighlight: "HOMECITY."
-  description: "More than a football club. We are building a community, developing talent and creating opportunities through the beautiful game."
-  backgroundImage: "/images/hfc1.png"
-  backgroundImageAlt: "Homecity FC senior team"
-  primaryButtonText: "DISCOVER HOMECITY"
-  primaryButtonLink: "/about"
-  secondaryButtonText: "MATCH CENTER"
-  secondaryButtonLink: "/match-center"
-  bottomLeft: "HOMECITY FOOTBALL CLUB"
-  bottomRight: "THIKA · KENYA"
-  sideText: "FOOTBALL · COMMUNITY · OPPORTUNITY"
-
+  eyebrow: ONE CLUB. ONE DREAM.
+  headingLine1: THIS IS
+  headingHighlight: HOMECITY.
+  description: More than a football club. We are building a community, developing talent and creating opportunities through the beautiful game.
+  backgroundImage: /images/hfc1.png
+  backgroundImageAlt: Homecity FC senior team
+  primaryButtonText: DISCOVER HOMECITY
+  primaryButtonLink: /about
+  secondaryButtonText: MATCH CENTER
+  secondaryButtonLink: /match-center
+  bottomLeft: HOMECITY FOOTBALL CLUB
+  bottomRight: THIKA · KENYA
+  sideText: FOOTBALL · COMMUNITY · OPPORTUNITY
 fixtureSection:
-  eyebrow: "FOLLOW THE JOURNEY"
-  headingLine1: "UPCOMING"
-  headingHighlight: "FIXTURES."
-  viewAllText: "VIEW ALL FIXTURES"
-  competitionName: "FKF THIKA LEAGUE"
-  competitionSeason: "2026 / 2027"
-  competitionZone: "ZONE D"
-  emptyHeading: "NO UPCOMING FIXTURES"
-  emptyDescription: "Confirmed upcoming fixtures will appear here once they have been added to the Match Center."
-  footerText: "OFFICIAL FIXTURE DETAILS AWAITING CONFIRMATION"
-  footerLinkText: "EXPLORE MATCH CENTER"
-
+  eyebrow: FOLLOW THE JOURNEY
+  headingLine1: UPCOMING
+  headingHighlight: FIXTURES.
+  viewAllText: VIEW ALL FIXTURES
+  competitionName: FKF THIKA LEAGUE
+  competitionSeason: 2026 / 2027
+  competitionZone: ZONE D
+  emptyHeading: NO UPCOMING FIXTURES
+  emptyDescription: Confirmed upcoming fixtures will appear here once they have been added to the Match Center.
+  footerText: OFFICIAL FIXTURE DETAILS AWAITING CONFIRMATION
+  footerLinkText: EXPLORE MATCH CENTER
 about:
-  image: "/images/fans.png"
-  imageAlt: "Homecity FC supporters and community"
-  imageCaptionLine1: "ONE COMMUNITY."
-  imageCaptionLine2: "ONE HOME."
-  eyebrow: "MORE THAN A FOOTBALL CLUB"
-  headingLine1: "BUILT ON"
-  headingLine2: "FOOTBALL."
-  headingHighlight: "UNITED BY COMMUNITY."
+  image: /images/fans.png
+  imageAlt: Homecity FC supporters and community
+  imageCaptionLine1: ONE COMMUNITY.
+  imageCaptionLine2: ONE HOME.
+  eyebrow: MORE THAN A FOOTBALL CLUB
+  headingLine1: BUILT ON
+  headingLine2: FOOTBALL.
+  headingHighlight: UNITED BY COMMUNITY.
   paragraphs:
-    - "Homecity FC is about more than what happens on the pitch. We are building a club that connects sport, community and opportunity, while creating a platform for talent to grow."
-    - "From our senior team to the next generation, every part of the journey contributes to one shared ambition."
-  buttonText: "OUR STORY"
-  buttonLink: "/about"
-
+    - Homecity FC is about more than what happens on the pitch. We are building a club that connects sport, community and opportunity, while creating a platform for talent to grow.
+    - From our senior team to the next generation, every part of the journey contributes to one shared ambition.
+  buttonText: OUR STORY
+  buttonLink: /about
 teamsSection:
-  eyebrow: "ONE CLUB. MANY PATHWAYS."
-  headingLine1: "MEET OUR"
-  headingHighlight: "TEAMS."
-  description: "Different journeys. One badge. One Homecity family."
+  eyebrow: ONE CLUB. MANY PATHWAYS.
+  headingLine1: MEET OUR
+  headingHighlight: TEAMS.
+  description: Different journeys. One badge. One Homecity family.
+  visualImage: /images/uploads/homepage.jpg
+  visualImageAlt: ''
   teams:
-    - number: "01"
-      name: "SENIOR TEAM"
-      description: "The first team. The badge. The ambition."
-      visualImage: ""
-      visualImageAlt: "Homecity FC teams"
-      link: "/about/senior-team"
-      buttonText: "MEET THE SQUAD"
-      status: "EXPLORE TEAM"
-      className: "senior"
-
-    - number: "02"
-      name: "ACADEMIES"
-      description: "Developing talent and inspiring the next generation."
-      link: "/about/academies"
-      buttonText: "DISCOVER ACADEMIES"
-      status: "PLAYER DEVELOPMENT"
-      className: "academy"
-
-    - number: "03"
-      name: "WOMEN TEAM"
-      description: "A new chapter in the Homecity football journey."
-      link: "/about/women-team"
-      buttonText: "COMING SOON"
-      status: "COMING SOON"
-      className: "women"
-
+    - number: '01'
+      name: SENIOR TEAM
+      description: The first team. The badge. The ambition.
+      link: /about/senior-team
+      buttonText: MEET THE SQUAD
+      status: EXPLORE TEAM
+      className: senior
+      visualImage: ''
+      visualImageAlt: Homecity FC teams
+    - number: '02'
+      name: ACADEMIES
+      description: Developing talent and inspiring the next generation.
+      link: /about/academies
+      buttonText: DISCOVER ACADEMIES
+      status: PLAYER DEVELOPMENT
+      className: academy
+    - number: '03'
+      name: WOMEN TEAM
+      description: A new chapter in the Homecity football journey.
+      link: /about/women-team
+      buttonText: COMING SOON
+      status: COMING SOON
+      className: women
 newsSection:
-  eyebrow: "STAY IN THE KNOW"
-  headingLine1: "INSIDE"
-  headingHighlight: "HOMECITY."
-  viewAllText: "ALL CLUB NEWS"
-  featureEyebrow: "THE HOMECITY UPDATE"
-  featureHeading: "EVERY STORY STARTS SOMEWHERE."
-  featureDescription: "Follow club announcements, match reports, academy developments and the latest news from across Homecity FC."
-  featureButtonText: "EXPLORE CLUB NEWS"
-  featureButtonLink: "/news"
-  featureVisualText: "H"
-  featureVisualImage: ""
-  featureVisualImageAlt: "Homecity FC club moments"
-  featureVisualCaption: "THE HOMECITY JOURNEY"
+  eyebrow: STAY IN THE KNOW
+  headingLine1: INSIDE
+  headingHighlight: HOMECITY.
+  viewAllText: ALL CLUB NEWS
+  featureEyebrow: THE HOMECITY UPDATE
+  featureHeading: EVERY STORY STARTS SOMEWHERE.
+  featureDescription: Follow club announcements, match reports, academy developments and the latest news from across Homecity FC.
+  featureButtonText: EXPLORE CLUB NEWS
+  featureButtonLink: /news
+  featureVisualText: H
+  featureVisualImage: ''
+  featureVisualImageAlt: Homecity FC club moments
+  featureVisualCaption: THE HOMECITY JOURNEY
   quickLinks:
-    - number: "01"
-      title: "MATCH CENTER"
-      description: "Fixtures, results and standings."
-      link: "/match-center"
-
-    - number: "02"
-      title: "LATEST NEWS"
-      description: "What's happening at Homecity."
-      link: "/news"
-
-    - number: "03"
-      title: "OUR GALLERY"
-      description: "Explore the moments behind the badge."
-      link: "/about/gallery"
-
+    - number: '01'
+      title: MATCH CENTER
+      description: Fixtures, results and standings.
+      link: /match-center
+    - number: '02'
+      title: LATEST NEWS
+      description: What's happening at Homecity.
+      link: /news
+    - number: '03'
+      title: OUR GALLERY
+      description: Explore the moments behind the badge.
+      link: /about/gallery
 newsletter:
-  eyebrow: "STAY CONNECTED TO THE CLUB"
-  heading: "NEVER MISS A HOMECITY MOMENT."
-  description: "Get the latest fixture announcements, match results and stories from Homecity FC delivered straight to your inbox."
-  emailLabel: "EMAIL ADDRESS"
-  emailPlaceholder: "Enter your email address"
-  buttonText: "SUBSCRIBE"
-  interestsLegend: "WHAT WOULD YOU LIKE TO RECEIVE?"
+  eyebrow: STAY CONNECTED TO THE CLUB
+  heading: NEVER MISS A HOMECITY MOMENT.
+  description: Get the latest fixture announcements, match results and stories from Homecity FC delivered straight to your inbox.
+  emailLabel: EMAIL ADDRESS
+  emailPlaceholder: Enter your email address
+  buttonText: SUBSCRIBE
+  interestsLegend: WHAT WOULD YOU LIKE TO RECEIVE?
   interests:
-    - label: "Upcoming Fixtures"
-      value: "fixtures"
-    - label: "Match Results"
-      value: "results"
-    - label: "Club News"
-      value: "news"
-  note: "By subscribing, you agree to receive Homecity FC updates. You can unsubscribe at any time."
-  visualText: "H"
-  visualCaption: "ONE CLUB. ONE DREAM."
-
+    - label: Upcoming Fixtures
+      value: fixtures
+    - label: Match Results
+      value: results
+    - label: Club News
+      value: news
+  note: By subscribing, you agree to receive Homecity FC updates. You can unsubscribe at any time.
+  visualText: H
+  visualCaption: ONE CLUB. ONE DREAM.
 partners:
-  eyebrow: "GROW WITH HOMECITY"
-  headingLine1: "BIG AMBITIONS."
-  headingHighlight: "STRONG PARTNERSHIPS."
-  description: "We believe in partnerships that go beyond visibility. Together, we can create opportunities, develop talent and make a lasting impact through football."
-  buttonText: "PARTNER WITH US"
-  buttonLink: "/partners"
-  visualPlus: "+"
-  visualWord: "HOMECITY"
-  visualCaption: "BUILT TOGETHER"
-
+  eyebrow: GROW WITH HOMECITY
+  headingLine1: BIG AMBITIONS.
+  headingHighlight: STRONG PARTNERSHIPS.
+  description: We believe in partnerships that go beyond visibility. Together, we can create opportunities, develop talent and make a lasting impact through football.
+  buttonText: PARTNER WITH US
+  buttonLink: /partners
+  visualPlus: +
+  visualWord: HOMECITY
+  visualCaption: BUILT TOGETHER
 support:
-  eyebrow: "BE PART OF THE JOURNEY"
-  headingLine1: "THE FUTURE"
-  headingHighlight: "IS HOMECITY."
-  description: "Every supporter, partner and community member plays a role in our journey. Stand with the club and help us grow the game."
-  primaryButtonText: "SUPPORT HOMECITY"
-  primaryButtonLink: "/support-us"
-  secondaryButtonText: "GET IN TOUCH"
-  secondaryButtonLink: "/contact"
-  visualMark: "H"
+  eyebrow: BE PART OF THE JOURNEY
+  headingLine1: THE FUTURE
+  headingHighlight: IS HOMECITY.
+  description: Every supporter, partner and community member plays a role in our journey. Stand with the club and help us grow the game.
+  primaryButtonText: SUPPORT HOMECITY
+  primaryButtonLink: /support-us
+  secondaryButtonText: GET IN TOUCH
+  secondaryButtonLink: /contact
+  visualMark: H
