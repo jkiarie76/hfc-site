@@ -759,6 +759,53 @@ const academies = defineCollection({
 });
 
 
+const womenTeam = defineCollection({
+  loader: glob({
+    base: "./src/content/women-team",
+    pattern: "women-team.yaml",
+  }),
+
+  schema: z.object({
+    seo: z.object({
+      title: z.string(),
+      description: z.string(),
+    }),
+
+    hero: z.object({
+      eyebrow: z.string(),
+      status: z.string(),
+      headingLine1: z.string(),
+      headingLine2: z.string(),
+      headingHighlight: z.string(),
+      description: z.string(),
+      buttonText: z.string(),
+      buttonLink: z.string(),
+      visualMark: z.string(),
+    }),
+
+    message: z.object({
+      eyebrow: z.string(),
+      headingLine1: z.string(),
+      headingHighlight: z.string(),
+      description: z.string(),
+      teamName: z.string(),
+      closingMessage: z.string(),
+    }),
+
+    finalCta: z.object({
+      eyebrow: z.string(),
+      headingLine1: z.string(),
+      headingHighlight: z.string(),
+      description: z.string(),
+      firstButtonText: z.string(),
+      firstButtonLink: z.string(),
+      secondButtonText: z.string(),
+      secondButtonLink: z.string(),
+    }),
+  }),
+});
+
+
 export const collections = {
   support,
   contact,
@@ -769,5 +816,6 @@ export const collections = {
   gallery,
   seniorTeam,
   academies,
+  womenTeam,
 };
 

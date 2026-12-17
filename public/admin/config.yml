@@ -998,3 +998,55 @@ collections:
               - { label: Description, name: description, widget: text }
               - { label: Button Text, name: buttonText, widget: string }
               - { label: Button Link, name: buttonLink, widget: string }
+
+  - name: womenTeam
+    label: Women Team
+    files:
+      - name: womenTeamPage
+        label: Women Team Page
+        file: src/content/women-team/women-team.yaml
+        fields:
+          - label: SEO Settings
+            name: seo
+            widget: object
+            fields:
+              - { label: Page Title, name: title, widget: string }
+              - { label: Meta Description, name: description, widget: text }
+
+          - label: Hero Section
+            name: hero
+            widget: object
+            fields:
+              - { label: Eyebrow, name: eyebrow, widget: string }
+              - { label: Status Badge, name: status, widget: string }
+              - { label: Heading Line 1, name: headingLine1, widget: string }
+              - { label: Heading Line 2, name: headingLine2, widget: string }
+              - { label: Heading Highlight, name: headingHighlight, widget: string }
+              - { label: Description, name: description, widget: text }
+              - { label: Button Text, name: buttonText, widget: string }
+              - { label: Button Link, name: buttonLink, widget: string }
+              - { label: Visual Mark, name: visualMark, widget: string }
+
+          - label: Women Team Message
+            name: message
+            widget: object
+            fields:
+              - { label: Eyebrow, name: eyebrow, widget: string }
+              - { label: Heading Line 1, name: headingLine1, widget: string }
+              - { label: Heading Highlight, name: headingHighlight, widget: string }
+              - { label: Description, name: description, widget: text }
+              - { label: Team Name, name: teamName, widget: string }
+              - { label: Closing Message, name: closingMessage, widget: string }
+
+          - label: Final Call to Action
+            name: finalCta
+            widget: object
+            fields:
+              - { label: Eyebrow, name: eyebrow, widget: string }
+              - { label: Heading Line 1, name: headingLine1, widget: string }
+              - { label: Heading Highlight, name: headingHighlight, widget: string }
+              - { label: Description, name: description, widget: text }
+              - { label: First Button Text, name: firstButtonText, widget: string }
+              - { label: First Button Link, name: firstButtonLink, widget: string }
+              - { label: Second Button Text, name: secondButtonText, widget: string }
+              - { label: Second Button Link, name: secondButtonLink, widget: string }

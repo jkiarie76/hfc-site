@@ -1,0 +1,32 @@
+seo:
+  title: "Women Team | Homecity FC"
+  description: "The Homecity FC women's football journey is coming soon. Follow the club for future announcements."
+
+hero:
+  eyebrow: "HOMECITY FC / WOMEN'S FOOTBALL"
+  status: "COMING SOON"
+  headingLine1: "THE FUTURE"
+  headingLine2: "IS"
+  headingHighlight: "WOMEN."
+  description: "A new chapter is on the horizon. We look forward to creating more opportunities, celebrating women's football and growing the Homecity family."
+  buttonText: "STAY CONNECTED"
+  buttonLink: "/contact"
+  visualMark: "H"
+
+message:
+  eyebrow: "A NEW CHAPTER"
+  headingLine1: "MORE OPPORTUNITY."
+  headingHighlight: "MORE FOOTBALL."
+  description: "Women's football is an important part of the future of the game. Homecity FC looks forward to sharing more about its women's team as plans and official details are announced."
+  teamName: "HOMECITY WOMEN TEAM"
+  closingMessage: "COMING SOON"
+
+finalCta:
+  eyebrow: "ONE CLUB. ONE DREAM."
+  headingLine1: "THE JOURNEY"
+  headingHighlight: "IS JUST BEGINNING."
+  description: "Keep up with the latest news and announcements from Homecity FC."
+  firstButtonText: "LATEST CLUB NEWS"
+  firstButtonLink: "/news"
+  secondButtonText: "CONTACT THE CLUB"
+  secondButtonLink: "/contact"
