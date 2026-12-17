@@ -720,3 +720,21 @@
     }
   }
 
+  /* MATCH CENTER CTA BUTTON ALIGNMENT */
+.match-cta-buttons {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.match-cta-buttons .cta-button {
+  min-width: 210px;
+  min-height: 54px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  text-align: center;
+}

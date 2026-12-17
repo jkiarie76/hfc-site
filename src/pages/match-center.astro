@@ -2,55 +2,83 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import "../styles/matchcenter.css";
+import { getCollection } from "astro:content";
 
-const teams = [
-  "LOC 20 WARRIORS FC",
-  "UMOJA YOUTH FC",
-  "KISII",
-  "DUNE FC",
-  "SANTOS FC THIKA",
-  "AVOIL FC",
-  "HOMECITY FC",
-  "OUTLIERS FC",
-  "GOSHEN COLLEGE STARS",
-  "GALAXY FC",
-];
+const matchCenterEntries = await getCollection("matchCenter");
+
+if (!matchCenterEntries.length) {
+  throw new Error("Match Center content has not been created.");
+}
+
+const matchCenter = matchCenterEntries[0].data;
+const allMatches = matchCenter.matches;
+
+// Calculate goal difference and rank teams automatically.
+const rankedTeams = [...matchCenter.standings]
+  .map((team) => ({
+    ...team,
+    goalDifference:
+      team.goalsFor != null && team.goalsAgainst != null
+        ? team.goalsFor - team.goalsAgainst
+        : null,
+  }))
+  .sort((a, b) => {
+    const pointsA = a.points ?? -Infinity;
+    const pointsB = b.points ?? -Infinity;
+
+    if (pointsA !== pointsB) return pointsB - pointsA;
+
+    const gdA = a.goalDifference ?? -Infinity;
+    const gdB = b.goalDifference ?? -Infinity;
+
+    if (gdA !== gdB) return gdB - gdA;
+
+    const gfA = a.goalsFor ?? -Infinity;
+    const gfB = b.goalsFor ?? -Infinity;
+
+    if (gfA !== gfB) return gfB - gfA;
+
+    return 0;
+  })
+  .map((team, index) => ({
+    ...team,
+    position: team.points == null ? null : index + 1,
+  }));
+
+const visibleTeams = 4;
 ---
 
 <BaseLayout
-  title="Match Center | Homecity FC"
-  description="Follow Homecity FC fixtures, results and league standings in the FKF Thika League 2026/2027, Zone D."
+  title={matchCenter.seo.title}
+  description={matchCenter.seo.description}
 >
   <!-- MATCH CENTER HERO -->
-  <section class="match-hero"
-  style="background: linear-gradient(90deg, rgba(0, 0, 0, 0.97) 0%, rgba(0, 0, 0, 0.8) 55%, rgba(0, 0, 0, 0.35) 100%), url('/images/fans.png') center 40% / cover no-repeat, var(--pitch-black);"
+  <section
+    class="match-hero"
+    style={`background: linear-gradient(90deg, rgba(0, 0, 0, 0.97) 0%, rgba(0, 0, 0, 0.8) 55%, rgba(0, 0, 0, 0.35) 100%), url('${matchCenter.hero.backgroundImage}') center 40% / cover no-repeat, var(--pitch-black);`}
   >
     <div class="hero-overlay"></div>
 
     <div class="hero-content">
       <span class="eyebrow">
-        HOMECITY FC <span></span> MATCH CENTER
+        {matchCenter.hero.eyebrow}
       </span>
 
       <h1>
-        EVERY MATCH.
-        <span>EVERY MOMENT.</span>
+        {matchCenter.hero.headingLine1}
+        <span>{matchCenter.hero.headingHighlight}</span>
       </h1>
 
-      <p>
-        Follow our journey through the FKF Thika League.
-        Get the latest fixtures, results and league standings
-        as Homecity FC competes in Zone D.
-      </p>
+      <p>{matchCenter.hero.description}</p>
 
-      <a href="#standings" class="hero-button">
-        VIEW LEAGUE TABLE <span>↘</span>
+      <a href={matchCenter.hero.buttonLink} class="hero-button">
+        {matchCenter.hero.buttonText} <span>↘</span>
       </a>
     </div>
 
     <div class="hero-bottom">
-      <span>ONE CLUB. ONE DREAM.</span>
-      <span>SEASON 2026 / 2027</span>
+      <span>{matchCenter.hero.bottomLeft}</span>
+      <span>{matchCenter.hero.bottomRight}</span>
     </div>
   </section>
 
@@ -58,276 +86,98 @@ const teams = [
   <section class="competition-strip">
     <div class="competition-name">
       <span class="competition-label">CURRENT COMPETITION</span>
-      <h2>FKF THIKA LEAGUE</h2>
-      <p>FOOTBALL KENYA FEDERATION</p>
+      <h2>{matchCenter.competition.name}</h2>
+      <p>{matchCenter.competition.federation}</p>
     </div>
 
     <div class="competition-detail">
       <span>SEASON</span>
-      <strong>2026 / 2027</strong>
+      <strong>{matchCenter.competition.season}</strong>
     </div>
 
     <div class="competition-detail">
       <span>ZONE</span>
-      <strong>D</strong>
+      <strong>{matchCenter.competition.zone}</strong>
     </div>
 
     <div class="competition-detail">
       <span>TEAMS</span>
-      <strong>10</strong>
+      <strong>{matchCenter.competition.teamCount}</strong>
     </div>
   </section>
 
-  
   <!-- FIXTURES AND RESULTS -->
   <section class="match-section">
     <div class="section-heading">
       <div>
-        <span class="eyebrow">FOLLOW THE ACTION</span>
-        <h2>FIXTURES <span>& RESULTS.</span></h2>
-        <p>Stay up to date with every Homecity match.</p>
+        <span class="eyebrow">{matchCenter.fixtureSection.eyebrow}</span>
+        <h2>
+          {matchCenter.fixtureSection.headingLine1}
+          <span>{matchCenter.fixtureSection.headingHighlight}</span>
+        </h2>
+        <p>{matchCenter.fixtureSection.description}</p>
       </div>
     </div>
 
     <div class="match-tabs">
-      <a href="#fixtures" class="match-tab active">UPCOMING FIXTURES</a>
-      <a href="#results" class="match-tab">LATEST RESULTS</a>
+      <a href="#fixtures" class="match-tab active">
+        {matchCenter.fixtureSection.upcomingLabel}
+      </a>
+      <a href="#results" class="match-tab">
+        {matchCenter.fixtureSection.resultsLabel}
+      </a>
     </div>
 
-    <!-- UPCOMING FIXTURES -->
-    <div class="match-list" id="fixtures">
-
-      <!-- FIXTURE 1 -->
-      <article class="match-card">
-        <div class="match-card-top">
-          <span class="match-competition">FKF THIKA LEAGUE</span>
-          <span class="match-badge">UPCOMING</span>
-        </div>
-
-        <div class="match-card-teams">
-          <div class="match-club">
-            <img src="/images/home-city-fc-logo-44.svg" alt="Homecity FC logo" />
-            <strong>HOMECITY FC</strong>
-            <small>HOME</small>
-          </div>
-
-          <span class="match-versus">VS</span>
-
-          <div class="match-club">
-            <div class="match-club-mark">L</div>
-            <strong>LOC 20 WARRIORS FC</strong>
-            <small>AWAY</small>
-          </div>
-        </div>
-
-        <div class="match-card-details">
-          <div class="match-detail"><span>◷</span> DATE: TO BE CONFIRMED</div>
-          <div class="match-detail"><span>◴</span> KICK-OFF: TO BE CONFIRMED</div>
-          <div class="match-detail"><span>⌖</span> VENUE: TO BE CONFIRMED</div>
-        </div>
-
-        <div class="match-card-footer">
-          <span>ZONE D · SEASON 2026/2027</span>
-          <strong>FIXTURE 01</strong>
-        </div>
-      </article>
-
-      <!-- FIXTURE 2 -->
-      <article class="match-card">
-        <div class="match-card-top">
-          <span class="match-competition">FKF THIKA LEAGUE</span>
-          <span class="match-badge">UPCOMING</span>
-        </div>
-
-        <div class="match-card-teams">
-          <div class="match-club">
-            <img src="/images/home-city-fc-logo-44.svg" alt="Homecity FC logo" />
-            <strong>HOMECITY FC</strong>
-            <small>HOME</small>
-          </div>
-
-          <span class="match-versus">VS</span>
-
-          <div class="match-club">
-            <div class="match-club-mark">U</div>
-            <strong>UMOJA YOUTH FC</strong>
-            <small>AWAY</small>
-          </div>
-        </div>
-
-        <div class="match-card-details">
-          <div class="match-detail"><span>◷</span> DATE: TO BE CONFIRMED</div>
-          <div class="match-detail"><span>◴</span> KICK-OFF: TO BE CONFIRMED</div>
-          <div class="match-detail"><span>⌖</span> VENUE: TO BE CONFIRMED</div>
-        </div>
-
-        <div class="match-card-footer">
-          <span>ZONE D · SEASON 2026/2027</span>
-          <strong>FIXTURE 02</strong>
-        </div>
-      </article>
-
-      <!-- FIXTURE 3 -->
-      <article class="match-card">
-        <div class="match-card-top">
-          <span class="match-competition">FKF THIKA LEAGUE</span>
-          <span class="match-badge">UPCOMING</span>
-        </div>
-
-        <div class="match-card-teams">
-          <div class="match-club">
-            <img src="/images/home-city-fc-logo-44.svg" alt="Homecity FC logo" />
-            <strong>HOMECITY FC</strong>
-            <small>HOME</small>
-          </div>
-
-          <span class="match-versus">VS</span>
-
-          <div class="match-club">
-            <div class="match-club-mark">K</div>
-            <strong>KISII</strong>
-            <small>AWAY</small>
-          </div>
-        </div>
-
-        <div class="match-card-details">
-          <div class="match-detail"><span>◷</span> DATE: TO BE CONFIRMED</div>
-          <div class="match-detail"><span>◴</span> KICK-OFF: TO BE CONFIRMED</div>
-          <div class="match-detail"><span>⌖</span> VENUE: TO BE CONFIRMED</div>
-        </div>
-
-        <div class="match-card-footer">
-          <span>ZONE D · SEASON 2026/2027</span>
-          <strong>FIXTURE 03</strong>
-        </div>
-      </article>
+    <!-- UPCOMING FIXTURES: POPULATED FROM CMS IN THE BROWSER -->
+    <div
+      class="match-list"
+      id="fixtures"
+      aria-live="polite"
+    >
+      <div class="match-empty">
+        <h3>{matchCenter.fixtureSection.emptyUpcomingHeading}</h3>
+        <p>{matchCenter.fixtureSection.emptyUpcomingDescription}</p>
+      </div>
     </div>
 
-    <!-- LATEST RESULTS -->
+    <!-- LATEST RESULTS: POPULATED FROM CMS IN THE BROWSER -->
     <div class="match-tabs" style="margin-top: 65px;" id="results">
-      <span class="match-tab active">LATEST RESULTS</span>
+      <span class="match-tab active">
+        {matchCenter.fixtureSection.resultsLabel}
+      </span>
     </div>
 
-    <div class="match-list">
-
-      <!-- RESULT 1 -->
-      <article class="match-card">
-        <div class="match-card-top">
-          <span class="match-competition">FKF THIKA LEAGUE</span>
-          <span class="match-badge completed">COMPLETED</span>
-        </div>
-
-        <div class="match-card-teams">
-          <div class="match-club">
-            <img src="/images/home-city-fc-logo-44.svg" alt="Homecity FC logo" />
-            <strong>HOMECITY FC</strong>
-            <small>HOME</small>
-          </div>
-
-          <span class="match-score">— : —</span>
-
-          <div class="match-club">
-            <div class="match-club-mark">D</div>
-            <strong>DUNE FC</strong>
-            <small>AWAY</small>
-          </div>
-        </div>
-
-        <div class="match-card-details">
-          <div class="match-detail"><span>◷</span> DATE: AWAITING OFFICIAL RECORD</div>
-          <div class="match-detail"><span>⌖</span> VENUE: TO BE CONFIRMED</div>
-        </div>
-
-        <div class="match-card-footer">
-          <span>ZONE D · SEASON 2026/2027</span>
-          <strong>RESULT 01</strong>
-        </div>
-      </article>
-
-      <!-- RESULT 2 -->
-      <article class="match-card">
-        <div class="match-card-top">
-          <span class="match-competition">FKF THIKA LEAGUE</span>
-          <span class="match-badge completed">COMPLETED</span>
-        </div>
-
-        <div class="match-card-teams">
-          <div class="match-club">
-            <img src="/images/home-city-fc-logo-44.svg" alt="Homecity FC logo" />
-            <strong>HOMECITY FC</strong>
-            <small>HOME</small>
-          </div>
-
-          <span class="match-score">— : —</span>
-
-          <div class="match-club">
-            <div class="match-club-mark">S</div>
-            <strong>SANTOS FC THIKA</strong>
-            <small>AWAY</small>
-          </div>
-        </div>
-
-        <div class="match-card-details">
-          <div class="match-detail"><span>◷</span> DATE: AWAITING OFFICIAL RECORD</div>
-          <div class="match-detail"><span>⌖</span> VENUE: TO BE CONFIRMED</div>
-        </div>
-
-        <div class="match-card-footer">
-          <span>ZONE D · SEASON 2026/2027</span>
-          <strong>RESULT 02</strong>
-        </div>
-      </article>
-
-      <!-- RESULT 3 -->
-      <article class="match-card">
-        <div class="match-card-top">
-          <span class="match-competition">FKF THIKA LEAGUE</span>
-          <span class="match-badge completed">COMPLETED</span>
-        </div>
-
-        <div class="match-card-teams">
-          <div class="match-club">
-            <img src="/images/home-city-fc-logo-44.svg" alt="Homecity FC logo" />
-            <strong>HOMECITY FC</strong>
-            <small>HOME</small>
-          </div>
-
-          <span class="match-score">— : —</span>
-
-          <div class="match-club">
-            <div class="match-club-mark">A</div>
-            <strong>AVOIL FC</strong>
-            <small>AWAY</small>
-          </div>
-        </div>
-
-        <div class="match-card-details">
-          <div class="match-detail"><span>◷</span> DATE: AWAITING OFFICIAL RECORD</div>
-          <div class="match-detail"><span>⌖</span> VENUE: TO BE CONFIRMED</div>
-        </div>
-
-        <div class="match-card-footer">
-          <span>ZONE D · SEASON 2026/2027</span>
-          <strong>RESULT 03</strong>
-        </div>
-      </article>
-
+    <div
+      class="match-list"
+      id="results-list"
+      aria-live="polite"
+    >
+      <div class="match-empty">
+        <h3>{matchCenter.fixtureSection.emptyResultsHeading}</h3>
+        <p>{matchCenter.fixtureSection.emptyResultsDescription}</p>
+      </div>
     </div>
   </section>
-
 
   <!-- LEAGUE STANDINGS -->
   <section class="standings-section" id="standings">
     <div class="standings-heading">
       <div>
-        <span class="eyebrow">THE RACE FOR THE TOP</span>
-        <h2>LEAGUE <span>STANDINGS.</span></h2>
-        <p>FKF Thika League · 2026/2027 · Zone D</p>
+        <span class="eyebrow">{matchCenter.standingsSection.eyebrow}</span>
+        <h2>
+          {matchCenter.standingsSection.headingLine1}
+          <span>{matchCenter.standingsSection.headingHighlight}</span>
+        </h2>
+        <p>
+          {matchCenter.competition.name} ·
+          {matchCenter.competition.season} ·
+          Zone {matchCenter.competition.zone}
+        </p>
       </div>
 
       <div class="table-status">
         <span class="status-dot"></span>
-        TEAM LIST
+        LEAGUE TABLE
       </div>
     </div>
 
@@ -335,10 +185,12 @@ const teams = [
       <div class="table-top">
         <div>
           <span class="table-kicker">OFFICIAL COMPETITION</span>
-          <h3>ZONE D TABLE</h3>
+          <h3>ZONE {matchCenter.competition.zone} TABLE</h3>
         </div>
 
-        <span class="team-total">10 TEAMS</span>
+        <span class="team-total">
+          {rankedTeams.length} TEAMS
+        </span>
       </div>
 
       <div class="table-scroll">
@@ -359,37 +211,43 @@ const teams = [
           </thead>
 
           <tbody>
-            {teams.map((team, index) => (
+            {rankedTeams.map((team, index) => (
               <tr
                 class:list={[
                   "team-row",
-                  { "homecity-row": team === "HOMECITY FC" },
-                  { "extra-team": index >= 4 },
+                  { "homecity-row": team.team === "HOMECITY FC" },
+                  { "extra-team": index >= visibleTeams },
                 ]}
-                hidden={index >= 4}
+                hidden={index >= visibleTeams}
               >
-                <td class="position-col">{String(index + 1).padStart(2, "0")}</td>
+                <td class="position-col">
+                  {team.position != null
+                    ? String(team.position).padStart(2, "0")
+                    : "—"}
+                </td>
 
                 <td class="club-col">
                   <div class="club-name">
-                    {team === "HOMECITY FC" && (
+                    {team.team === "HOMECITY FC" && (
                       <span class="homecity-indicator">H</span>
                     )}
-                    <span>{team}</span>
-                    {team === "HOMECITY FC" && (
+
+                    <span>{team.team}</span>
+
+                    {team.team === "HOMECITY FC" && (
                       <span class="you-label">HOME</span>
                     )}
                   </div>
                 </td>
 
-                <td>—</td>
-                <td>—</td>
-                <td>—</td>
-                <td>—</td>
-                <td>—</td>
-                <td>—</td>
-                <td>—</td>
-                <td class="points-col">—</td>
+                <td>{team.played ?? "—"}</td>
+                <td>{team.won ?? "—"}</td>
+                <td>{team.drawn ?? "—"}</td>
+                <td>{team.lost ?? "—"}</td>
+                <td>{team.goalsFor ?? "—"}</td>
+                <td>{team.goalsAgainst ?? "—"}</td>
+                <td>{team.goalDifference ?? "—"}</td>
+                <td class="points-col">{team.points ?? "—"}</td>
               </tr>
             ))}
           </tbody>
@@ -398,13 +256,14 @@ const teams = [
 
       <div class="table-disclaimer">
         <span>!</span>
-        Standings statistics and team positions will be updated
-        using verified match results. The initial team order is
-        for display only, not an official ranking.
+        {matchCenter.standingsSection.tableNote}
       </div>
 
       <div class="table-footer">
-        <span id="table-count">SHOWING 4 OF 10 TEAMS</span>
+        <span id="table-count">
+          SHOWING {Math.min(visibleTeams, rankedTeams.length)}
+          OF {rankedTeams.length} TEAMS
+        </span>
 
         <button
           type="button"
@@ -412,7 +271,8 @@ const teams = [
           id="expand-table"
           aria-expanded="false"
         >
-          VIEW FULL TABLE <span id="expand-icon">↓</span>
+          {matchCenter.standingsSection.expandButtonText}
+          <span id="expand-icon">↓</span>
         </button>
       </div>
     </div>
@@ -427,21 +287,238 @@ const teams = [
   <!-- FINAL CTA -->
   <section class="match-cta">
     <div>
-      <span class="eyebrow">THE HOME OF HOMECITY FOOTBALL</span>
-      <h2>BACK THE BADGE. <span>SUPPORT THE TEAM.</span></h2>
-      <p>
-        Be part of the journey. Stand with Homecity FC
-        throughout the season.
-      </p>
+      <span class="eyebrow">{matchCenter.finalCta.eyebrow}</span>
+
+      <h2>
+        {matchCenter.finalCta.headingLine1}
+        <span>{matchCenter.finalCta.headingHighlight}</span>
+      </h2>
+
+      <p>{matchCenter.finalCta.description}</p>
     </div>
 
-    <a href="/support" class="cta-button">
-      SUPPORT HOMECITY <span>↗</span>
-    </a>
+    <div class="match-cta-buttons">
+      <a href={matchCenter.finalCta.primaryButtonLink} class="cta-button">
+        {matchCenter.finalCta.primaryButtonText} <span>↗</span>
+      </a>
+
+      <a
+        href={matchCenter.finalCta.secondaryButtonLink}
+        class="cta-button"
+      >
+        {matchCenter.finalCta.secondaryButtonText}
+      </a>
+    </div>
   </section>
+
+  <!-- MATCH DATA FOR BROWSER-SIDE FIXTURE UPDATES -->
+  <script
+    type="application/json"
+    id="match-data"
+    set:html={JSON.stringify(allMatches).replace(/</g, "\\u003c")}
+  ></script>
 </BaseLayout>
 
 <script>
+  // -----------------------------------------
+  // MATCH RECORDS FROM THE CMS
+  // -----------------------------------------
+
+  type MatchRecord = {
+    date: string;
+    kickOff: string;
+    homeTeam: string;
+    awayTeam: string;
+    venue: string;
+    status: "scheduled" | "completed" | "postponed" | "cancelled";
+    homeScore?: number | null;
+    awayScore?: number | null;
+  };
+
+  const matchDataElement = document.querySelector<HTMLScriptElement>(
+    "#match-data"
+  );
+
+  const matches: MatchRecord[] = matchDataElement?.textContent
+    ? JSON.parse(matchDataElement.textContent)
+    : [];
+
+  const fixtureList = document.querySelector<HTMLElement>("#fixtures");
+  const resultsList = document.querySelector<HTMLElement>("#results-list");
+
+  // Escape CMS text before inserting it into HTML.
+  const escapeHTML = (value: unknown) =>
+    String(value ?? "").replace(/[&<>"']/g, (character) => {
+      const entities: Record<string, string> = {
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;",
+      };
+
+      return entities[character];
+    });
+
+  // All match times are interpreted as East African Time (UTC+3).
+  const getMatchDateTime = (match: MatchRecord) =>
+    new Date(`${match.date}T${match.kickOff || "23:59"}:00+03:00`);
+
+  const formatMatchDate = (date: string) => {
+    const parsedDate = new Date(`${date}T12:00:00+03:00`);
+
+    return new Intl.DateTimeFormat("en-KE", {
+      day: "2-digit",
+      month: "short",
+      year: "numeric",
+      timeZone: "Africa/Nairobi",
+    }).format(parsedDate);
+  };
+
+  const isHomecity = (team: string) =>
+    team.trim().toUpperCase() === "HOMECITY FC";
+
+  const teamMarkup = (team: string, side: string) => {
+    const homecity = isHomecity(team);
+
+    return `
+      <div class="match-club">
+        ${
+          homecity
+            ? '<img src="/images/home-city-fc-logo-44.svg" alt="Homecity FC logo" />'
+            : `<div class="match-club-mark">${escapeHTML(team.trim().charAt(0).toUpperCase())}</div>`
+        }
+        <strong>${escapeHTML(team)}</strong>
+        <small>${side}</small>
+      </div>
+    `;
+  };
+
+  const matchCardMarkup = (
+    match: MatchRecord,
+    index: number,
+    completed: boolean
+  ) => {
+    const date = formatMatchDate(match.date);
+
+    return `
+      <article class="match-card">
+        <div class="match-card-top">
+          <span class="match-competition">FKF THIKA LEAGUE</span>
+          <span class="match-badge ${completed ? "completed" : ""}">
+            ${completed ? "COMPLETED" : "UPCOMING"}
+          </span>
+        </div>
+
+        <div class="match-card-teams">
+          ${teamMarkup(match.homeTeam, "HOME")}
+
+          ${
+            completed
+              ? `<span class="match-score">${match.homeScore} : ${match.awayScore}</span>`
+              : '<span class="match-versus">VS</span>'
+          }
+
+          ${teamMarkup(match.awayTeam, "AWAY")}
+        </div>
+
+        <div class="match-card-details">
+          <div class="match-detail">
+            <span>◷</span> DATE: ${escapeHTML(date)}
+          </div>
+
+          ${
+            !completed
+              ? `<div class="match-detail"><span>◴</span> KICK-OFF: ${escapeHTML(match.kickOff || "To be confirmed")}</div>`
+              : ""
+          }
+
+          <div class="match-detail">
+            <span>⌖</span> VENUE: ${escapeHTML(match.venue || "To be confirmed")}
+          </div>
+        </div>
+
+        <div class="match-card-footer">
+          <span>ZONE D · SEASON 2026/2027</span>
+          <strong>${completed ? "RESULT" : "FIXTURE"} ${String(index + 1).padStart(2, "0")}</strong>
+        </div>
+      </article>
+    `;
+  };
+
+  // -----------------------------------------
+  // UPCOMING FIXTURES AND LATEST RESULTS
+  // -----------------------------------------
+
+  const renderMatches = () => {
+    if (!fixtureList || !resultsList) return;
+
+    const now = new Date();
+
+    const upcoming = matches
+      .filter(
+        (match) =>
+          match.status === "scheduled" &&
+          !Number.isNaN(getMatchDateTime(match).getTime()) &&
+          getMatchDateTime(match).getTime() >= now.getTime()
+      )
+      .sort(
+        (a, b) =>
+          getMatchDateTime(a).getTime() -
+          getMatchDateTime(b).getTime()
+      )
+      .slice(0, 3);
+
+    const results = matches
+      .filter(
+        (match) =>
+          match.status === "completed" &&
+          match.homeScore != null &&
+          match.awayScore != null
+      )
+      .sort(
+        (a, b) =>
+          getMatchDateTime(b).getTime() -
+          getMatchDateTime(a).getTime()
+      )
+      .slice(0, 3);
+
+    if (upcoming.length) {
+      fixtureList.innerHTML = upcoming
+        .map((match, index) => matchCardMarkup(match, index, false))
+        .join("");
+    } else {
+      fixtureList.innerHTML = `
+        <div class="match-empty">
+          <h3>NO UPCOMING FIXTURES</h3>
+          <p>Upcoming fixtures will appear here once they have been confirmed.</p>
+        </div>
+      `;
+    }
+
+    if (results.length) {
+      resultsList.innerHTML = results
+        .map((match, index) => matchCardMarkup(match, index, true))
+        .join("");
+    } else {
+      resultsList.innerHTML = `
+        <div class="match-empty">
+          <h3>NO CONFIRMED RESULTS</h3>
+          <p>Official match results will appear here once they have been verified by the club.</p>
+        </div>
+      `;
+    }
+  };
+
+  renderMatches();
+
+  // Recheck dates periodically while the page remains open.
+  window.setInterval(renderMatches, 60000);
+
+  // -----------------------------------------
+  // EXPANDABLE LEAGUE TABLE
+  // -----------------------------------------
+
   const expandButton = document.querySelector<HTMLButtonElement>(
     "#expand-table"
   );
@@ -458,6 +535,12 @@ const teams = [
     "#expand-icon"
   );
 
+  const totalTeams = document.querySelectorAll<HTMLTableRowElement>(
+    ".team-row"
+  ).length;
+
+  const initialVisible = Math.min(4, totalTeams);
+
   let expanded = false;
 
   expandButton?.addEventListener("click", () => {
@@ -470,13 +553,13 @@ const teams = [
     expandButton.setAttribute("aria-expanded", String(expanded));
 
     expandButton.innerHTML = expanded
-      ? 'COLLAPSE TABLE <span id="expand-icon">↑</span>'
+      ? 'SHOW LESS <span id="expand-icon">↑</span>'
       : 'VIEW FULL TABLE <span id="expand-icon">↓</span>';
 
     if (tableCount) {
       tableCount.textContent = expanded
-        ? "SHOWING 10 OF 10 TEAMS"
-        : "SHOWING 4 OF 10 TEAMS";
+        ? `SHOWING ${totalTeams} OF ${totalTeams} TEAMS`
+        : `SHOWING ${initialVisible} OF ${totalTeams} TEAMS`;
     }
   });
 </script>
