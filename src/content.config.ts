@@ -806,6 +806,109 @@ const womenTeam = defineCollection({
 });
 
 
+const matchCenter = defineCollection({
+  loader: glob({
+    base: "./src/content/match-center",
+    pattern: "match-center.yaml",
+  }),
+
+  schema: z.object({
+    seo: z.object({
+      title: z.string(),
+      description: z.string(),
+    }),
+
+    hero: z.object({
+      eyebrow: z.string(),
+      headingLine1: z.string(),
+      headingHighlight: z.string(),
+      description: z.string(),
+      buttonText: z.string(),
+      buttonLink: z.string(),
+      backgroundImage: z.string(),
+      backgroundImageAlt: z.string(),
+      bottomLeft: z.string(),
+      bottomRight: z.string(),
+    }),
+
+    competition: z.object({
+      name: z.string(),
+      federation: z.string(),
+      season: z.string(),
+      zone: z.string(),
+      teamCount: z.number(),
+    }),
+
+    fixtureSection: z.object({
+      eyebrow: z.string(),
+      headingLine1: z.string(),
+      headingHighlight: z.string(),
+      description: z.string(),
+      upcomingLabel: z.string(),
+      resultsLabel: z.string(),
+      emptyUpcomingHeading: z.string(),
+      emptyUpcomingDescription: z.string(),
+      emptyResultsHeading: z.string(),
+      emptyResultsDescription: z.string(),
+    }),
+
+    matches: z.array(
+      z.object({
+        date: z.string(),
+        kickOff: z.string(),
+        homeTeam: z.string(),
+        awayTeam: z.string(),
+        venue: z.string(),
+        status: z.enum([
+          "scheduled",
+          "completed",
+          "postponed",
+          "cancelled",
+        ]),
+        homeScore: z.number().nullable().optional(),
+        awayScore: z.number().nullable().optional(),
+      })
+    ),
+
+    standingsSection: z.object({
+      eyebrow: z.string(),
+      headingLine1: z.string(),
+      headingHighlight: z.string(),
+      description: z.string(),
+      tableNote: z.string(),
+      expandButtonText: z.string(),
+      collapseButtonText: z.string(),
+    }),
+
+    standings: z.array(
+      z.object({
+        team: z.string(),
+        position: z.number().nullable().optional(),
+        played: z.number().nullable().optional(),
+        won: z.number().nullable().optional(),
+        drawn: z.number().nullable().optional(),
+        lost: z.number().nullable().optional(),
+        goalsFor: z.number().nullable().optional(),
+        goalsAgainst: z.number().nullable().optional(),
+        goalDifference: z.number().nullable().optional(),
+        points: z.number().nullable().optional(),
+      })
+    ),
+
+    finalCta: z.object({
+      eyebrow: z.string(),
+      headingLine1: z.string(),
+      headingHighlight: z.string(),
+      description: z.string(),
+      primaryButtonText: z.string(),
+      primaryButtonLink: z.string(),
+      secondaryButtonText: z.string(),
+      secondaryButtonLink: z.string(),
+    }),
+  }),
+});
+
+
 export const collections = {
   support,
   contact,
@@ -817,5 +920,6 @@ export const collections = {
   seniorTeam,
   academies,
   womenTeam,
+  matchCenter,
 };
 

@@ -1050,3 +1050,138 @@ collections:
               - { label: First Button Link, name: firstButtonLink, widget: string }
               - { label: Second Button Text, name: secondButtonText, widget: string }
               - { label: Second Button Link, name: secondButtonLink, widget: string }
+
+
+  - name: matchCenter
+    label: Match Center
+    description: Manage Homecity FC fixtures, verified results and league standings.
+    files:
+      - name: matchCenterPage
+        label: Match Center Page
+        file: src/content/match-center/match-center.yaml
+        format: yaml
+        fields:
+
+          - name: seo
+            label: SEO Settings
+            widget: object
+            fields:
+              - { name: title, label: Page Title, widget: string }
+              - { name: description, label: Search Description, widget: text }
+
+          - name: hero
+            label: Hero Section
+            widget: object
+            fields:
+              - { name: eyebrow, label: Eyebrow, widget: string }
+              - { name: headingLine1, label: Heading Line 1, widget: string }
+              - { name: headingHighlight, label: Highlighted Heading, widget: string }
+              - { name: description, label: Description, widget: text }
+              - { name: buttonText, label: Button Text, widget: string }
+              - { name: buttonLink, label: Button Link, widget: string }
+              - { name: backgroundImage, label: Background Image, widget: image }
+              - { name: backgroundImageAlt, label: Image Description, widget: string }
+              - { name: bottomLeft, label: Bottom Left Text, widget: string }
+              - { name: bottomRight, label: Bottom Right Text, widget: string }
+
+          - name: competition
+            label: Competition Details
+            widget: object
+            fields:
+              - { name: name, label: Competition Name, widget: string }
+              - { name: federation, label: Football Federation, widget: string }
+              - { name: season, label: Season, widget: string }
+              - { name: zone, label: League Zone, widget: string }
+              - { name: teamCount, label: Number of Teams, widget: number }
+
+          - name: fixtureSection
+            label: Fixtures and Results Section
+            widget: object
+            fields:
+              - { name: eyebrow, label: Eyebrow, widget: string }
+              - { name: headingLine1, label: Heading Line 1, widget: string }
+              - { name: headingHighlight, label: Highlighted Heading, widget: string }
+              - { name: description, label: Description, widget: text }
+              - { name: upcomingLabel, label: Upcoming Fixtures Label, widget: string }
+              - { name: resultsLabel, label: Latest Results Label, widget: string }
+              - { name: emptyUpcomingHeading, label: Empty Fixtures Heading, widget: string }
+              - { name: emptyUpcomingDescription, label: Empty Fixtures Message, widget: text }
+              - { name: emptyResultsHeading, label: Empty Results Heading, widget: string }
+              - { name: emptyResultsDescription, label: Empty Results Message, widget: text }
+
+          - name: matches
+            label: Match Records
+            widget: list
+            label_singular: Match
+            summary: "{{fields.date}} — {{fields.homeTeam}} vs {{fields.awayTeam}}"
+            fields:
+              - name: date
+                label: Match Date
+                widget: datetime
+                type: date
+                format: "YYYY-MM-DD"
+                date_format: "YYYY-MM-DD"
+                time_format: false
+
+              - { name: kickOff, label: Kick-off Time (EAT), widget: string }
+
+              - { name: homeTeam, label: Home Team, widget: string }
+
+              - { name: awayTeam, label: Away Team, widget: string }
+
+              - { name: venue, label: Match Venue, widget: string }
+
+              - name: status
+                label: Match Status
+                widget: select
+                options:
+                  - { label: Scheduled, value: scheduled }
+                  - { label: Completed, value: completed }
+                  - { label: Postponed, value: postponed }
+                  - { label: Cancelled, value: cancelled }
+                default: scheduled
+
+              - { name: homeScore, label: Home Team Score, widget: number, required: false }
+              - { name: awayScore, label: Away Team Score, widget: number, required: false }
+
+          - name: standingsSection
+            label: League Table Heading
+            widget: object
+            fields:
+              - { name: eyebrow, label: Eyebrow, widget: string }
+              - { name: headingLine1, label: Heading Line 1, widget: string }
+              - { name: headingHighlight, label: Highlighted Heading, widget: string }
+              - { name: description, label: Description, widget: text }
+              - { name: tableNote, label: Table Note, widget: text }
+              - { name: expandButtonText, label: Expand Table Button, widget: string }
+              - { name: collapseButtonText, label: Collapse Table Button, widget: string }
+
+          - name: standings
+            label: League Standings
+            widget: list
+            label_singular: Team
+            summary: "{{fields.team}}"
+            fields:
+              - { name: team, label: Team Name, widget: string }
+              - { name: position, label: Position, widget: number, required: false }
+              - { name: played, label: Played, widget: number, required: false }
+              - { name: won, label: Won, widget: number, required: false }
+              - { name: drawn, label: Drawn, widget: number, required: false }
+              - { name: lost, label: Lost, widget: number, required: false }
+              - { name: goalsFor, label: Goals For, widget: number, required: false }
+              - { name: goalsAgainst, label: Goals Against, widget: number, required: false }
+              - { name: goalDifference, label: Goal Difference, widget: number, required: false }
+              - { name: points, label: Points, widget: number, required: false }
+
+          - name: finalCta
+            label: Final Call to Action
+            widget: object
+            fields:
+              - { name: eyebrow, label: Eyebrow, widget: string }
+              - { name: headingLine1, label: Heading Line 1, widget: string }
+              - { name: headingHighlight, label: Highlighted Heading, widget: string }
+              - { name: description, label: Description, widget: text }
+              - { name: primaryButtonText, label: Primary Button Text, widget: string }
+              - { name: primaryButtonLink, label: Primary Button Link, widget: string }
+              - { name: secondaryButtonText, label: Secondary Button Text, widget: string }
+              - { name: secondaryButtonLink, label: Secondary Button Link, widget: string }

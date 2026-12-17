@@ -96,12 +96,13 @@ const quickLinks = [
     </div>
   </section>
 
+
   <!-- MATCH CENTER -->
   <section class="match-section">
     <div class="match-heading">
       <div>
         <span class="eyebrow">FOLLOW THE JOURNEY</span>
-        <h2>THE MATCH <span>CENTER.</span></h2>
+        <h2>UPCOMING <span>FIXTURES.</span></h2>
       </div>
       <a href="/match-center" class="text-link">
         VIEW ALL FIXTURES <span>↗</span>
@@ -114,23 +115,78 @@ const quickLinks = [
         <span>2026 / 2027 · ZONE D</span>
       </div>
 
-      <div class="match-placeholder">
-        <div class="match-team">
-          <img src="/images/home-city-fc-logo-44.svg" alt="Homecity FC logo" />
-          <strong>HOMECITY FC</strong>
-          <span>HOME TEAM</span>
-        </div>
+      <div class="home-fixture-grid">
 
-        <div class="match-status">
-          <span class="vs">VS</span>
-          <span class="match-coming">FIXTURES COMING SOON</span>
-        </div>
+        <!-- FIXTURE ONE -->
+        <article class="home-fixture-card">
+          <div class="home-fixture-top">
+            <span>FKF THIKA LEAGUE</span>
+            <span class="home-fixture-status">UPCOMING</span>
+          </div>
 
-        <div class="match-team opponent">
-          <div class="opponent-mark">?</div>
-          <strong>NEXT OPPONENT</strong>
-          <span>TO BE CONFIRMED</span>
-        </div>
+          <div class="home-fixture-teams">
+            <div class="home-fixture-team">
+              <img src="/images/home-city-fc-logo-44.svg" alt="Homecity FC logo" />
+              <strong>HOMECITY FC</strong>
+              <small>HOME</small>
+            </div>
+
+            <span class="home-fixture-vs">VS</span>
+
+            <div class="home-fixture-team">
+              <div class="home-fixture-mark">L</div>
+              <strong>LOC 20 WARRIORS FC</strong>
+              <small>AWAY</small>
+            </div>
+          </div>
+
+          <div class="home-fixture-details">
+            <div class="home-fixture-detail">
+              <span>◷</span>
+              <span>Date and kick-off: TO BE CONFIRMED</span>
+            </div>
+            <div class="home-fixture-detail">
+              <span>⌖</span>
+              <span>Venue: TO BE CONFIRMED</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- FIXTURE TWO -->
+        <article class="home-fixture-card">
+          <div class="home-fixture-top">
+            <span>FKF THIKA LEAGUE</span>
+            <span class="home-fixture-status">UPCOMING</span>
+          </div>
+
+          <div class="home-fixture-teams">
+            <div class="home-fixture-team">
+              <img src="/images/home-city-fc-logo-44.svg" alt="Homecity FC logo" />
+              <strong>HOMECITY FC</strong>
+              <small>HOME</small>
+            </div>
+
+            <span class="home-fixture-vs">VS</span>
+
+            <div class="home-fixture-team">
+              <div class="home-fixture-mark">U</div>
+              <strong>UMOJA YOUTH FC</strong>
+              <small>AWAY</small>
+            </div>
+          </div>
+
+          <div class="home-fixture-details">
+            <div class="home-fixture-detail">
+              <span>◷</span>
+              <span>Date and kick-off: TO BE CONFIRMED</span>
+            </div>
+            <div class="home-fixture-detail">
+              <span>⌖</span>
+              <span>Venue: TO BE CONFIRMED</span>
+            </div>
+          </div>
+        </article>
+
       </div>
 
       <div class="match-footer">
@@ -140,6 +196,7 @@ const quickLinks = [
     </div>
   </section>
 
+  
   <!-- ABOUT THE CLUB -->
   <section class="about-section">
     <div class="about-image">
@@ -248,6 +305,70 @@ const quickLinks = [
       ))}
     </div>
   </section>
+
+
+  <!-- NEWSLETTER SUBSCRIPTION -->
+  <section class="newsletter-section">
+    <div class="newsletter-content">
+      <span class="eyebrow">STAY CONNECTED TO THE CLUB</span>
+
+      <h2>NEVER MISS A <span>HOMECITY MOMENT.</span></h2>
+
+      <p>
+        Get the latest fixture announcements, match results and stories
+        from Homecity FC delivered straight to your inbox.
+      </p>
+
+      <form class="newsletter-form" id="newsletter-form">
+        <label for="newsletter-email">EMAIL ADDRESS</label>
+
+        <div class="newsletter-input-group">
+          <input
+            type="email"
+            id="newsletter-email"
+            name="email"
+            placeholder="Enter your email address"
+            autocomplete="email"
+            required
+          />
+
+          <button type="submit">
+            SUBSCRIBE <span>↗</span>
+          </button>
+        </div>
+
+        <fieldset class="newsletter-interests">
+          <legend>WHAT WOULD YOU LIKE TO RECEIVE?</legend>
+
+          <label>
+            <input type="checkbox" name="interests" value="fixtures" />
+            <span>Upcoming Fixtures</span>
+          </label>
+
+          <label>
+            <input type="checkbox" name="interests" value="results" />
+            <span>Match Results</span>
+          </label>
+
+          <label>
+            <input type="checkbox" name="interests" value="news" />
+            <span>Club News</span>
+          </label>
+        </fieldset>
+
+        <p class="newsletter-note">
+          By subscribing, you agree to receive Homecity FC updates.
+          You can unsubscribe at any time.
+        </p>
+      </form>
+    </div>
+
+    <div class="newsletter-visual" aria-hidden="true">
+      <span>H</span>
+      <div>ONE CLUB. ONE DREAM.</div>
+    </div>
+  </section>
+
 
   <!-- PARTNERS -->
   <section class="partners-section">
