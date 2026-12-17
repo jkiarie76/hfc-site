@@ -913,6 +913,146 @@ const matchCenter = defineCollection({
 });
 
 
+const homePage = defineCollection({
+  loader: glob({
+    base: "./src/content/home-page",
+    pattern: "home-page.yaml",
+  }),
+
+  schema: z.object({
+    seo: z.object({
+      title: z.string(),
+      description: z.string(),
+    }),
+
+    hero: z.object({
+      eyebrow: z.string(),
+      headingLine1: z.string(),
+      headingHighlight: z.string(),
+      description: z.string(),
+      backgroundImage: z.string(),
+      backgroundImageAlt: z.string(),
+      primaryButtonText: z.string(),
+      primaryButtonLink: z.string(),
+      secondaryButtonText: z.string(),
+      secondaryButtonLink: z.string(),
+      bottomLeft: z.string(),
+      bottomRight: z.string(),
+      sideText: z.string(),
+    }),
+
+    fixtureSection: z.object({
+      eyebrow: z.string(),
+      headingLine1: z.string(),
+      headingHighlight: z.string(),
+      viewAllText: z.string(),
+      competitionName: z.string(),
+      competitionSeason: z.string(),
+      competitionZone: z.string(),
+      emptyHeading: z.string(),
+      emptyDescription: z.string(),
+      footerText: z.string(),
+      footerLinkText: z.string(),
+    }),
+
+    about: z.object({
+      image: z.string(),
+      imageAlt: z.string(),
+      imageCaptionLine1: z.string(),
+      imageCaptionLine2: z.string(),
+      eyebrow: z.string(),
+      headingLine1: z.string(),
+      headingLine2: z.string(),
+      headingHighlight: z.string(),
+      paragraphs: z.array(z.string()),
+      buttonText: z.string(),
+      buttonLink: z.string(),
+    }),
+
+    teamsSection: z.object({
+      eyebrow: z.string(),
+      headingLine1: z.string(),
+      headingHighlight: z.string(),
+      description: z.string(),
+      visualImage: z.string().optional(),
+      visualImageAlt: z.string().optional(),
+      teams: z.array(z.object({
+        number: z.string(),
+        name: z.string(),
+        description: z.string(),
+        link: z.string(),
+        buttonText: z.string(),
+        status: z.string(),
+        className: z.string(),
+      })),
+    }),
+
+    newsSection: z.object({
+      eyebrow: z.string(),
+      headingLine1: z.string(),
+      headingHighlight: z.string(),
+      viewAllText: z.string(),
+      featureEyebrow: z.string(),
+      featureHeading: z.string(),
+      featureDescription: z.string(),
+      featureButtonText: z.string(),
+      featureButtonLink: z.string(),
+      featureVisualText: z.string(),
+      featureVisualImage: z.string().optional(),
+      featureVisualImageAlt: z.string().optional(),
+      featureVisualCaption: z.string(),
+      quickLinks: z.array(z.object({
+        number: z.string(),
+        title: z.string(),
+        description: z.string(),
+        link: z.string(),
+      })),
+    }),
+
+    newsletter: z.object({
+      eyebrow: z.string(),
+      heading: z.string(),
+      description: z.string(),
+      emailLabel: z.string(),
+      emailPlaceholder: z.string(),
+      buttonText: z.string(),
+      interestsLegend: z.string(),
+      interests: z.array(z.object({
+        label: z.string(),
+        value: z.string(),
+      })),
+      note: z.string(),
+      visualText: z.string(),
+      visualCaption: z.string(),
+    }),
+
+    partners: z.object({
+      eyebrow: z.string(),
+      headingLine1: z.string(),
+      headingHighlight: z.string(),
+      description: z.string(),
+      buttonText: z.string(),
+      buttonLink: z.string(),
+      visualPlus: z.string(),
+      visualWord: z.string(),
+      visualCaption: z.string(),
+    }),
+
+    support: z.object({
+      eyebrow: z.string(),
+      headingLine1: z.string(),
+      headingHighlight: z.string(),
+      description: z.string(),
+      primaryButtonText: z.string(),
+      primaryButtonLink: z.string(),
+      secondaryButtonText: z.string(),
+      secondaryButtonLink: z.string(),
+      visualMark: z.string(),
+    }),
+  }),
+});
+
+
 export const collections = {
   support,
   contact,
@@ -925,5 +1065,6 @@ export const collections = {
   academies,
   womenTeam,
   matchCenter,
+  homePage,
 };
 

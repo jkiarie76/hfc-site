@@ -1187,3 +1187,175 @@ collections:
               - { name: primaryButtonLink, label: Primary Button Link, widget: string }
               - { name: secondaryButtonText, label: Secondary Button Text, widget: string }
               - { name: secondaryButtonLink, label: Secondary Button Link, widget: string }
+
+
+  - name: homePage
+    label: Homepage
+    description: Manage the Homecity FC homepage content.
+    files:
+      - name: homePage
+        label: Homepage Content
+        file: src/content/home-page/home-page.yaml
+        format: yaml
+        fields:
+          - name: seo
+            label: SEO Settings
+            widget: object
+            fields:
+              - { name: title, label: Page Title, widget: string }
+              - { name: description, label: Search Description, widget: text }
+
+          - name: hero
+            label: Hero Section
+            widget: object
+            fields:
+              - { name: eyebrow, label: Eyebrow, widget: string }
+              - { name: headingLine1, label: Heading Line 1, widget: string }
+              - { name: headingHighlight, label: Highlighted Heading, widget: string }
+              - { name: description, label: Description, widget: text }
+              - { name: backgroundImage, label: Background Image, widget: image }
+              - { name: backgroundImageAlt, label: Image Description, widget: string }
+              - { name: primaryButtonText, label: Primary Button Text, widget: string }
+              - { name: primaryButtonLink, label: Primary Button Link, widget: string }
+              - { name: secondaryButtonText, label: Secondary Button Text, widget: string }
+              - { name: secondaryButtonLink, label: Secondary Button Link, widget: string }
+              - { name: bottomLeft, label: Bottom Left Text, widget: string }
+              - { name: bottomRight, label: Bottom Right Text, widget: string }
+              - { name: sideText, label: Side Text, widget: string }
+
+          - name: fixtureSection
+            label: Upcoming Fixtures Section
+            widget: object
+            fields:
+              - { name: eyebrow, label: Eyebrow, widget: string }
+              - { name: headingLine1, label: Heading Line 1, widget: string }
+              - { name: headingHighlight, label: Highlighted Heading, widget: string }
+              - { name: viewAllText, label: View All Text, widget: string }
+              - { name: competitionName, label: Competition Name, widget: string }
+              - { name: competitionSeason, label: Competition Season, widget: string }
+              - { name: competitionZone, label: Competition Zone, widget: string }
+              - { name: emptyHeading, label: Empty State Heading, widget: string }
+              - { name: emptyDescription, label: Empty State Description, widget: text }
+              - { name: footerText, label: Footer Text, widget: string }
+              - { name: footerLinkText, label: Footer Link Text, widget: string }
+
+          - name: about
+            label: About Homecity Section
+            widget: object
+            fields:
+              - { name: image, label: Community Image, widget: image }
+              - { name: imageAlt, label: Image Description, widget: string }
+              - { name: imageCaptionLine1, label: Image Caption Line 1, widget: string }
+              - { name: imageCaptionLine2, label: Image Caption Line 2, widget: string }
+              - { name: eyebrow, label: Eyebrow, widget: string }
+              - { name: headingLine1, label: Heading Line 1, widget: string }
+              - { name: headingLine2, label: Heading Line 2, widget: string }
+              - { name: headingHighlight, label: Highlighted Heading, widget: string }
+              - name: paragraphs
+                label: Paragraphs
+                widget: list
+                field: { name: paragraph, label: Paragraph, widget: text }
+              - { name: buttonText, label: Button Text, widget: string }
+              - { name: buttonLink, label: Button Link, widget: string }
+
+          - name: teamsSection
+            label: Our Teams Section
+            widget: object
+            fields:
+              - { name: eyebrow, label: Eyebrow, widget: string }
+              - { name: headingLine1, label: Heading Line 1, widget: string }
+              - { name: headingHighlight, label: Highlighted Heading, widget: string }
+              - { name: description, label: Description, widget: text }
+              - { name: visualImage, label: Teams Visual Image, widget: image, required: false }
+              - { name: visualImageAlt, label: Teams Image Description, widget: string, required: false }
+              - name: teams
+                label: Teams
+                widget: list
+                label_singular: Team
+                summary: "{{fields.name}}"
+                fields:
+                  - { name: number, label: Number, widget: string }
+                  - { name: name, label: Team Name, widget: string }
+                  - { name: description, label: Description, widget: text }
+                  - { name: link, label: Team Page Link, widget: string }
+                  - { name: buttonText, label: Button Text, widget: string }
+                  - { name: status, label: Status, widget: string }
+                  - { name: className, label: CSS Class, widget: string }
+
+          - name: newsSection
+            label: News and Club Links Section
+            widget: object
+            fields:
+              - { name: eyebrow, label: Eyebrow, widget: string }
+              - { name: headingLine1, label: Heading Line 1, widget: string }
+              - { name: headingHighlight, label: Heading Highlight, widget: string }
+              - { name: viewAllText, label: View All Text, widget: string }
+              - { name: featureEyebrow, label: Feature Eyebrow, widget: string }
+              - { name: featureHeading, label: Feature Heading, widget: string }
+              - { name: featureDescription, label: Feature Description, widget: text }
+              - { name: featureButtonText, label: Feature Button Text, widget: string }
+              - { name: featureButtonLink, label: Feature Button Link, widget: string }
+              - { name: featureVisualText, label: Feature Visual Text, widget: string }
+              - { name: featureVisualImage, label: News Visual Image, widget: image, required: false }
+              - { name: featureVisualImageAlt, label: News Image Description, widget: string, required: false }
+              - { name: featureVisualCaption, label: Feature Visual Caption, widget: string }
+              - name: quickLinks
+                label: Quick Links
+                widget: list
+                label_singular: Quick Link
+                summary: "{{fields.title}}"
+                fields:
+                  - { name: number, label: Number, widget: string }
+                  - { name: title, label: Link Title, widget: string }
+                  - { name: description, label: Description, widget: text }
+                  - { name: link, label: Destination Link, widget: string }
+
+          - name: newsletter
+            label: Newsletter Section
+            widget: object
+            fields:
+              - { name: eyebrow, label: Eyebrow, widget: string }
+              - { name: heading, label: Heading, widget: string }
+              - { name: description, label: Description, widget: text }
+              - { name: emailLabel, label: Email Label, widget: string }
+              - { name: emailPlaceholder, label: Email Placeholder, widget: string }
+              - { name: buttonText, label: Button Text, widget: string }
+              - { name: interestsLegend, label: Interests Heading, widget: string }
+              - name: interests
+                label: Newsletter Interests
+                widget: list
+                label_singular: Interest
+                fields:
+                  - { name: label, label: Interest Label, widget: string }
+                  - { name: value, label: Interest Value, widget: string }
+              - { name: note, label: Disclaimer, widget: text }
+              - { name: visualText, label: Visual Text, widget: string }
+              - { name: visualCaption, label: Visual Caption, widget: string }
+
+          - name: partners
+            label: Partners Section
+            widget: object
+            fields:
+              - { name: eyebrow, label: Eyebrow, widget: string }
+              - { name: headingLine1, label: Heading Line 1, widget: string }
+              - { name: headingHighlight, label: Heading Highlight, widget: string }
+              - { name: description, label: Description, widget: text }
+              - { name: buttonText, label: Button Text, widget: string }
+              - { name: buttonLink, label: Button Link, widget: string }
+              - { name: visualPlus, label: Visual Plus Symbol, widget: string }
+              - { name: visualWord, label: Visual Word, widget: string }
+              - { name: visualCaption, label: Visual Caption, widget: string }
+
+          - name: support
+            label: Support Section
+            widget: object
+            fields:
+              - { name: eyebrow, label: Eyebrow, widget: string }
+              - { name: headingLine1, label: Heading Line 1, widget: string }
+              - { name: headingHighlight, label: Heading Highlight, widget: string }
+              - { name: description, label: Description, widget: text }
+              - { name: primaryButtonText, label: Primary Button Text, widget: string }
+              - { name: primaryButtonLink, label: Primary Button Link, widget: string }
+              - { name: secondaryButtonText, label: Secondary Button Text, widget: string }
+              - { name: secondaryButtonLink, label: Secondary Button Link, widget: string }
+              - { name: visualMark, label: Visual Mark, widget: string }
