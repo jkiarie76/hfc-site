@@ -333,17 +333,18 @@ const visibleTeams = 4;
   // MATCH RECORDS FROM THE CMS
   // -----------------------------------------
 
-  type MatchRecord = {
-    date: string;
-    kickOff: string;
-    homeTeam: string;
-    awayTeam: string;
-    venue: string;
-    status: "scheduled" | "completed" | "postponed" | "cancelled";
-    homeScore?: number | null;
-    awayScore?: number | null;
-  };
-
+ type MatchRecord = {
+  date: string;
+  kickOff: string;
+  homeTeam: string;
+  awayTeam: string;
+  homeTeamLogo?: string | null;
+  awayTeamLogo?: string | null;
+  venue: string;
+  status: "scheduled" | "completed" | "postponed" | "cancelled";
+  homeScore?: number | null;
+  awayScore?: number | null;
+};
   const matchDataElement = document.querySelector<HTMLScriptElement>(
     "#match-data"
   );
@@ -405,14 +406,19 @@ const visibleTeams = 4;
   const isHomecity = (team: string) =>
     team.trim().toUpperCase() === "HOMECITY FC";
 
-  const teamMarkup = (team: string, side: string) => {
-    const homecity = isHomecity(team);
+  
+  const teamMarkup = (
+    team: string,
+    side: string,
+    logo?: string | null
+  ) => {
+    const teamLogo = logo?.trim();
 
     return `
       <div class="match-club">
         ${
-          homecity
-            ? '<img src="/images/home-city-fc-logo-44.svg" alt="Homecity FC logo" />'
+          teamLogo
+            ? `<img src="${escapeHTML(teamLogo)}" alt="${escapeHTML(team)} logo" />`
             : `<div class="match-club-mark">${escapeHTML(team.trim().charAt(0).toUpperCase())}</div>`
         }
         <strong>${escapeHTML(team)}</strong>
@@ -438,7 +444,7 @@ const visibleTeams = 4;
         </div>
 
         <div class="match-card-teams">
-          ${teamMarkup(match.homeTeam, "HOME")}
+          ${teamMarkup(match.homeTeam, "HOME", match.homeTeamLogo)}
 
           ${
             completed
@@ -446,7 +452,7 @@ const visibleTeams = 4;
               : '<span class="match-versus">VS</span>'
           }
 
-          ${teamMarkup(match.awayTeam, "AWAY")}
+          ${teamMarkup(match.awayTeam, "AWAY", match.awayTeamLogo)}
         </div>
 
         <div class="match-card-details">
@@ -472,6 +478,7 @@ const visibleTeams = 4;
       </article>
     `;
   };
+
 
   // -----------------------------------------
   // UPCOMING FIXTURES AND LATEST RESULTS
