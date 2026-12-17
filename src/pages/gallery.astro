@@ -1,7 +1,11 @@
 
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { getCollection } from "astro:content";
 import "../styles/gallery.css";
+
+const [galleryEntry] = await getCollection("gallery");
+const page = galleryEntry.data;
 
 const categories = [
   "All",
@@ -12,54 +16,46 @@ const categories = [
   "Training",
   "Community",
 ];
-
-const galleryItems = [
-  { category: "Senior Team", number: "01", title: "Senior Team", description: "First team moments" },
-  { category: "Senior Team", number: "02", title: "On the Pitch", description: "The senior squad in action" },
-  { category: "Academies", number: "03", title: "Academy Football", description: "Developing young talent" },
-  { category: "Academies", number: "04", title: "Future Stars", description: "The next generation" },
-  { category: "Women Team", number: "05", title: "Women of Homecity", description: "Our women's football journey" },
-  { category: "Matchday", number: "06", title: "Matchday", description: "The atmosphere of football" },
-  { category: "Matchday", number: "07", title: "Game Time", description: "Moments from competition" },
-  { category: "Training", number: "08", title: "Training Ground", description: "The work behind the game" },
-  { category: "Training", number: "09", title: "Preparation", description: "Building better players" },
-  { category: "Community", number: "10", title: "Our Community", description: "Football bringing people together" },
-  { category: "Community", number: "11", title: "Together We Grow", description: "Beyond the pitch" },
-];
 ---
 
 <BaseLayout
-  title="Gallery | Homecity FC"
-  description="Explore the Homecity FC gallery — senior team, academies, women team, matchdays, training and community."
+  title={page.seo.title}
+  description={page.seo.description}
 >
   <section class="gallery-hero">
     <div class="hero-content">
-      <span class="eyebrow">THE HOMECITY EXPERIENCE</span>
-      <h1>OUR GAME.<br /><span>OUR MOMENTS.</span></h1>
-      <p>
-        From the training ground to matchday, from our senior team to the
-        next generation. Explore the moments that make Homecity FC.
-      </p>
-      <a href="#club-gallery" class="hero-link">
-        EXPLORE THE GALLERY <span>↘</span>
+      <span class="eyebrow">{page.hero.eyebrow}</span>
+
+      <h1>
+        {page.hero.headingLine1}<br />
+        <span>{page.hero.headingHighlight}</span>
+      </h1>
+
+      <p>{page.hero.description}</p>
+
+      <a href={page.hero.buttonLink} class="hero-link">
+        {page.hero.buttonText} <span>↘</span>
       </a>
     </div>
+
     <div class="hero-side">
-      <span class="hero-side-number">01</span>
-      <span class="hero-side-label">THE HOMECITY STORY</span>
+      <span class="hero-side-number">{page.hero.sideNumber}</span>
+      <span class="hero-side-label">{page.hero.sideLabel}</span>
     </div>
   </section>
 
   <section class="gallery-section" id="club-gallery">
     <div class="section-heading">
       <div>
-        <span class="eyebrow">INSIDE HOMECITY</span>
-        <h2>THE <span>GALLERY.</span></h2>
+        <span class="eyebrow">{page.gallerySection.eyebrow}</span>
+
+        <h2>
+          {page.gallerySection.headingLine1}
+          <span>{page.gallerySection.headingHighlight}</span>
+        </h2>
       </div>
-      <p>
-        Every team. Every session. Every moment.
-        This is Homecity FC.
-      </p>
+
+      <p>{page.gallerySection.description}</p>
     </div>
 
     <nav class="gallery-filters" aria-label="Filter gallery by category">
@@ -76,36 +72,58 @@ const galleryItems = [
     </nav>
 
     <div class="gallery-grid">
-      {galleryItems.map((item) => (
+      {page.items.map((item, index) => (
         <article class="gallery-card" data-category={item.category}>
-          <div class="gallery-placeholder">
-            <span class="placeholder-number">{item.number}</span>
-            <span class="placeholder-mark">H</span>
-            <span class="placeholder-label">PHOTO COMING SOON</span>
+          <div class:list={["gallery-placeholder", { "has-image": Boolean(item.image) }]}>
+            {item.image ? (
+              <img
+                class="gallery-photo"
+                src={item.image}
+                alt={item.imageAlt || item.title}
+                loading="lazy"
+              />
+            ) : (
+              <>
+                <span class="placeholder-mark">H</span>
+                <span class="placeholder-label">PHOTO COMING SOON</span>
+              </>
+            )}
+
+            <span class="placeholder-number">
+              {String(index + 1).padStart(2, "0")}
+            </span>
           </div>
+
           <div class="gallery-card-info">
             <div>
               <span class="card-category">{item.category}</span>
               <h3>{item.title}</h3>
               <p>{item.description}</p>
             </div>
+
             <span class="card-arrow">↗</span>
           </div>
         </article>
       ))}
     </div>
 
-    <p class="gallery-note">
-      More Homecity moments will be added as our official photo collection grows.
-    </p>
+    <p class="gallery-note">{page.gallerySection.note}</p>
   </section>
 
   <section class="gallery-cta">
-    <span class="eyebrow">ONE CLUB. ONE DREAM.</span>
-    <h2>BE PART OF<br /><span>THE STORY.</span></h2>
-    <p>Follow the journey and experience everything happening at Homecity FC.</p>
-    <a href="/contact" class="cta-button">CONNECT WITH US <span>↗</span></a>
+    <span class="eyebrow">{page.finalCta.eyebrow}</span>
+
+    <h2>
+      {page.finalCta.headingLine1}<br />
+      <span>{page.finalCta.headingHighlight}</span>
+    </h2>
+
+    <p>{page.finalCta.description}</p>
+
+    <a href={page.finalCta.buttonLink} class="cta-button">
+      {page.finalCta.buttonText} <span>↗</span>
+    </a>
   </section>
+
   <script src="/js/gallery.js" is:inline></script>
 </BaseLayout>
-

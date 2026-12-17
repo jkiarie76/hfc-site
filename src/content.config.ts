@@ -567,6 +567,94 @@ const gallery = defineCollection({
 });
 
 
+const seniorTeam = defineCollection({
+  loader: glob({
+    base: "./src/content/senior-team",
+    pattern: "senior-team.yaml",
+  }),
+
+  schema: z.object({
+    seo: z.object({
+      title: z.string(),
+      description: z.string(),
+    }),
+
+    hero: z.object({
+      eyebrow: z.string(),
+      headingLine1: z.string(),
+      headingHighlight: z.string(),
+      description: z.string(),
+      buttonText: z.string(),
+      buttonLink: z.string(),
+      sideNumber: z.string(),
+    }),
+
+    intro: z.object({
+      eyebrow: z.string(),
+      headingLine1: z.string(),
+      headingHighlight: z.string(),
+      description: z.string(),
+    }),
+
+    squadSection: z.object({
+      eyebrow: z.string(),
+      headingLine1: z.string(),
+      headingHighlight: z.string(),
+      sideText: z.string(),
+      note: z.string(),
+    }),
+
+    squad: z.array(
+      z.object({
+        number: z.string(),
+        name: z.string(),
+        position: z.enum([
+          "GOALKEEPER",
+          "DEFENDER",
+          "MIDFIELDER",
+          "FORWARD",
+        ]),
+        photo: z.string(),
+        photoAlt: z.string(),
+      })
+    ),
+
+    staffSection: z.object({
+      eyebrow: z.string(),
+      headingLine1: z.string(),
+      headingHighlight: z.string(),
+      description: z.string(),
+    }),
+
+    staff: z.array(
+      z.object({
+        role: z.string(),
+        name: z.string(),
+      })
+    ),
+
+    values: z.object({
+      eyebrow: z.string(),
+      headingLine1: z.string(),
+      headingHighlight: z.string(),
+      description: z.string(),
+      buttonText: z.string(),
+      buttonLink: z.string(),
+      visualMark: z.string(),
+    }),
+
+    finalCta: z.object({
+      eyebrow: z.string(),
+      headingLine1: z.string(),
+      headingHighlight: z.string(),
+      description: z.string(),
+      buttonText: z.string(),
+      buttonLink: z.string(),
+    }),
+  }),
+});
+
+
 export const collections = {
   support,
   contact,
@@ -575,5 +663,6 @@ export const collections = {
   news,
   aboutOverview,
   gallery,
+  seniorTeam,
 };
 

@@ -768,3 +768,106 @@ collections:
               - { name: description, label: Description, widget: text }
               - { name: buttonText, label: Button Text, widget: string }
               - { name: buttonLink, label: Button Link, widget: string }
+
+  - name: seniorTeam
+    label: Senior Team
+    files:
+      - name: seniorTeam
+        label: Senior Team Page
+        file: src/content/senior-team/senior-team.yaml
+        fields:
+          - label: SEO Settings
+            name: seo
+            widget: object
+            fields:
+              - { label: Page Title, name: title, widget: string }
+              - { label: Meta Description, name: description, widget: text }
+
+          - label: Hero Section
+            name: hero
+            widget: object
+            fields:
+              - { label: Eyebrow, name: eyebrow, widget: string }
+              - { label: Heading Line 1, name: headingLine1, widget: string }
+              - { label: Heading Highlight, name: headingHighlight, widget: string }
+              - { label: Description, name: description, widget: text }
+              - { label: Button Text, name: buttonText, widget: string }
+              - { label: Button Link, name: buttonLink, widget: string }
+              - { label: Side Number, name: sideNumber, widget: string }
+
+          - label: Introduction Section
+            name: intro
+            widget: object
+            fields:
+              - { label: Eyebrow, name: eyebrow, widget: string }
+              - { label: Heading Line 1, name: headingLine1, widget: string }
+              - { label: Heading Highlight, name: headingHighlight, widget: string }
+              - { label: Description, name: description, widget: text }
+
+          - label: Squad Section Heading
+            name: squadSection
+            widget: object
+            fields:
+              - { label: Eyebrow, name: eyebrow, widget: string }
+              - { label: Heading Line 1, name: headingLine1, widget: string }
+              - { label: Heading Highlight, name: headingHighlight, widget: string }
+              - { label: Side Text, name: sideText, widget: string }
+              - { label: Squad Note, name: note, widget: text }
+
+          - label: Players
+            name: squad
+            widget: list
+            summary: "{{fields.number}} - {{fields.name}}"
+            fields:
+              - { label: Shirt Number, name: number, widget: string }
+              - { label: Player Name, name: name, widget: string }
+              - label: Position
+                name: position
+                widget: select
+                options:
+                  - { label: Goalkeeper, value: GOALKEEPER }
+                  - { label: Defender, value: DEFENDER }
+                  - { label: Midfielder, value: MIDFIELDER }
+                  - { label: Forward, value: FORWARD }
+              - { label: Player Photograph, name: photo, widget: image, required: false }
+              - { label: Photograph Description, name: photoAlt, widget: string, required: false }
+
+          - label: Technical Team Heading
+            name: staffSection
+            widget: object
+            fields:
+              - { label: Eyebrow, name: eyebrow, widget: string }
+              - { label: Heading Line 1, name: headingLine1, widget: string }
+              - { label: Heading Highlight, name: headingHighlight, widget: string }
+              - { label: Description, name: description, widget: text }
+
+          - label: Technical Staff
+            name: staff
+            widget: list
+            summary: "{{fields.role}} - {{fields.name}}"
+            fields:
+              - { label: Role, name: role, widget: string }
+              - { label: Staff Name, name: name, widget: string }
+
+          - label: Team Values Section
+            name: values
+            widget: object
+            fields:
+              - { label: Eyebrow, name: eyebrow, widget: string }
+              - { label: Heading Line 1, name: headingLine1, widget: string }
+              - { label: Heading Highlight, name: headingHighlight, widget: string }
+              - { label: Description, name: description, widget: text }
+              - { label: Button Text, name: buttonText, widget: string }
+              - { label: Button Link, name: buttonLink, widget: string }
+              - { label: Visual Mark, name: visualMark, widget: string }
+
+          - label: Final Call to Action
+            name: finalCta
+            widget: object
+            fields:
+              - { label: Eyebrow, name: eyebrow, widget: string }
+              - { label: Heading Line 1, name: headingLine1, widget: string }
+              - { label: Heading Highlight, name: headingHighlight, widget: string }
+              - { label: Description, name: description, widget: text }
+              - { label: Button Text, name: buttonText, widget: string }
+              - { label: Button Link, name: buttonLink, widget: string }

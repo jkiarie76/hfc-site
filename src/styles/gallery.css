@@ -351,3 +351,31 @@
     }
   }
 
+
+/* CMS GALLERY PHOTOGRAPHS */
+
+.gallery-placeholder.has-image {
+  padding: 0;
+}
+
+.gallery-placeholder.has-image::before,
+.gallery-placeholder.has-image::after {
+  display: none;
+}
+
+.gallery-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.gallery-placeholder.has-image .placeholder-number {
+  z-index: 1;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.55);
+  padding: 7px 10px;
+}
+
