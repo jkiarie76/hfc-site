@@ -1163,14 +1163,12 @@ collections:
             summary: "{{fields.team}}"
             fields:
               - { name: team, label: Team Name, widget: string }
-              - { name: position, label: Position, widget: number, required: false }
               - { name: played, label: Played, widget: number, required: false }
               - { name: won, label: Won, widget: number, required: false }
               - { name: drawn, label: Drawn, widget: number, required: false }
               - { name: lost, label: Lost, widget: number, required: false }
               - { name: goalsFor, label: Goals For, widget: number, required: false }
               - { name: goalsAgainst, label: Goals Against, widget: number, required: false }
-              - { name: goalDifference, label: Goal Difference, widget: number, required: false }
               - { name: points, label: Points, widget: number, required: false }
 
           - name: finalCta

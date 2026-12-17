@@ -880,20 +880,20 @@ const matchCenter = defineCollection({
       collapseButtonText: z.string(),
     }),
 
+    
     standings: z.array(
       z.object({
         team: z.string(),
-        position: z.number().nullable().optional(),
         played: z.number().nullable().optional(),
         won: z.number().nullable().optional(),
         drawn: z.number().nullable().optional(),
         lost: z.number().nullable().optional(),
         goalsFor: z.number().nullable().optional(),
         goalsAgainst: z.number().nullable().optional(),
-        goalDifference: z.number().nullable().optional(),
         points: z.number().nullable().optional(),
       })
     ),
+
 
     finalCta: z.object({
       eyebrow: z.string(),
