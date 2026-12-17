@@ -871,3 +871,130 @@ collections:
               - { label: Description, name: description, widget: text }
               - { label: Button Text, name: buttonText, widget: string }
               - { label: Button Link, name: buttonLink, widget: string }
+
+
+  - name: academies
+    label: Academies
+    files:
+      - name: academiesPage
+        label: Academies Page
+        file: src/content/academies/academies.yaml
+        fields:
+          - label: SEO Settings
+            name: seo
+            widget: object
+            fields:
+              - { label: Page Title, name: title, widget: string }
+              - { label: Meta Description, name: description, widget: text }
+
+          - label: Hero Section
+            name: hero
+            widget: object
+            fields:
+              - { label: Eyebrow, name: eyebrow, widget: string }
+              - { label: Heading Line 1, name: headingLine1, widget: string }
+              - { label: Heading Highlight, name: headingHighlight, widget: string }
+              - { label: Description, name: description, widget: text }
+              - { label: Button Text, name: buttonText, widget: string }
+              - { label: Button Link, name: buttonLink, widget: string }
+              - { label: Visual Mark, name: visualMark, widget: string }
+
+          - label: Introduction Section
+            name: intro
+            widget: object
+            fields:
+              - { label: Eyebrow, name: eyebrow, widget: string }
+              - { label: Heading Line 1, name: headingLine1, widget: string }
+              - { label: Heading Highlight, name: headingHighlight, widget: string }
+              - { label: First Paragraph, name: description1, widget: text }
+              - { label: Second Paragraph, name: description2, widget: text }
+
+          - label: Player Development Pathway
+            name: pathwaySection
+            widget: object
+            fields:
+              - { label: Eyebrow, name: eyebrow, widget: string }
+              - { label: Heading Line 1, name: headingLine1, widget: string }
+              - { label: Heading Highlight, name: headingHighlight, widget: string }
+              - { label: Description, name: description, widget: text }
+              - { label: Pathway Note, name: note, widget: text }
+
+          - label: Development Stages
+            name: academyLevels
+            widget: list
+            summary: "{{fields.number}} - {{fields.name}}"
+            fields:
+              - { label: Number, name: number, widget: string }
+              - { label: Stage Name, name: name, widget: string }
+              - { label: Stage Age Label, name: age, widget: string }
+              - { label: Description, name: description, widget: text }
+              - label: Development Focus
+                name: focus
+                widget: list
+                field: { label: Focus Area, name: focusItem, widget: string }
+
+          - label: Academy Age Groups Heading
+            name: academyGroupsSection
+            widget: object
+            fields:
+              - { label: Eyebrow, name: eyebrow, widget: string }
+              - { label: Heading, name: heading, widget: string }
+              - { label: Heading Highlight, name: headingHighlight, widget: string }
+              - { label: Description, name: description, widget: text }
+              - { label: Footer Text, name: footerText, widget: string }
+              - { label: Button Text, name: buttonText, widget: string }
+              - { label: Button Link, name: buttonLink, widget: string }
+
+          - label: Academy Age Groups
+            name: academyGroups
+            widget: list
+            summary: "{{fields.ageGroup}} - {{fields.name}}"
+            fields:
+              - { label: Number, name: number, widget: string }
+              - { label: Age Group, name: ageGroup, widget: string }
+              - { label: Programme Name, name: name, widget: string }
+              - { label: Description, name: description, widget: text }
+              - { label: Age Range, name: ageRange, widget: string }
+
+          - label: Development Principles Heading
+            name: valuesSection
+            widget: object
+            fields:
+              - { label: Eyebrow, name: eyebrow, widget: string }
+              - { label: Heading Line 1, name: headingLine1, widget: string }
+              - { label: Heading Highlight, name: headingHighlight, widget: string }
+
+          - label: Development Principles
+            name: values
+            widget: list
+            summary: "{{fields.number}} - {{fields.title}}"
+            fields:
+              - { label: Number, name: number, widget: string }
+              - { label: Principle Title, name: title, widget: string }
+              - { label: Description, name: description, widget: text }
+
+          - label: Senior Team Pathway
+            name: seniorPathway
+            widget: object
+            fields:
+              - { label: Eyebrow, name: eyebrow, widget: string }
+              - { label: Heading Line 1, name: headingLine1, widget: string }
+              - { label: Heading Highlight, name: headingHighlight, widget: string }
+              - { label: Description, name: description, widget: text }
+              - { label: Button Text, name: buttonText, widget: string }
+              - { label: Button Link, name: buttonLink, widget: string }
+              - label: Pathway Nodes
+                name: nodes
+                widget: list
+                field: { label: Node Name, name: node, widget: string }
+
+          - label: Final Call to Action
+            name: finalCta
+            widget: object
+            fields:
+              - { label: Eyebrow, name: eyebrow, widget: string }
+              - { label: Heading Line 1, name: headingLine1, widget: string }
+              - { label: Heading Highlight, name: headingHighlight, widget: string }
+              - { label: Description, name: description, widget: text }
+              - { label: Button Text, name: buttonText, widget: string }
+              - { label: Button Link, name: buttonLink, widget: string }

@@ -1,0 +1,156 @@
+
+seo:
+  title: "Homecity FC Academies | Developing Future Champions"
+  description: "Discover the Homecity FC academy pathway and our commitment to developing the next generation of football talent."
+
+hero:
+  eyebrow: "HOMECITY FC / PLAYER DEVELOPMENT"
+  headingLine1: "WHERE FUTURE"
+  headingHighlight: "CHAMPIONS BEGIN."
+  description: "Every great football journey starts somewhere. At Homecity FC, we believe in developing talent, building character and giving young players the opportunity to grow through football."
+  buttonText: "EXPLORE OUR PATHWAY"
+  buttonLink: "#pathway"
+  visualMark: "H"
+
+intro:
+  eyebrow: "THE NEXT GENERATION"
+  headingLine1: "MORE THAN"
+  headingHighlight: "JUST FOOTBALL."
+  description1: "Our academy philosophy is built around the belief that developing a footballer goes beyond what happens on the pitch."
+  description2: "We want young players to grow in confidence, discipline, teamwork and responsibility while developing the skills needed to enjoy and compete in the beautiful game."
+
+pathwaySection:
+  eyebrow: "THE HOMECITY DEVELOPMENT SYSTEM"
+  headingLine1: "THE PLAYER"
+  headingHighlight: "PATHWAY."
+  description: "A progressive approach to football development, supporting players as their skills, understanding and ambitions grow."
+  note: "Development levels shown are a proposed pathway. Official age groups and programme structure will be confirmed by the club."
+
+academyLevels:
+  - number: "01"
+    name: "FOUNDATION"
+    age: "ENTRY LEVEL"
+    description: "Introducing young players to football through movement, coordination, basic techniques and the joy of playing."
+    focus:
+      - "Ball mastery"
+      - "Coordination"
+      - "Basic techniques"
+      - "Love for the game"
+
+  - number: "02"
+    name: "DEVELOPMENT"
+    age: "SKILL DEVELOPMENT"
+    description: "Building technical ability, confidence and a better understanding of the game through structured training."
+    focus:
+      - "Passing and receiving"
+      - "Dribbling"
+      - "Ball control"
+      - "Teamwork"
+
+  - number: "03"
+    name: "ADVANCED"
+    age: "PERFORMANCE LEVEL"
+    description: "Preparing players for more demanding football through tactical awareness, decision-making and competitive experience."
+    focus:
+      - "Tactical awareness"
+      - "Game intelligence"
+      - "Position-specific skills"
+      - "Match preparation"
+
+  - number: "04"
+    name: "ELITE PATHWAY"
+    age: "NEXT LEVEL"
+    description: "Supporting talented players as they prepare for higher levels of competition and potential progression into senior football."
+    focus:
+      - "Performance development"
+      - "Competitive exposure"
+      - "Player discipline"
+      - "Senior team pathway"
+
+academyGroupsSection:
+  eyebrow: "WHAT WE OFFER"
+  heading: "Developing"
+  headingHighlight: "Future Stars."
+  description: "From the first touch to competitive football, we nurture talent at every stage of the journey."
+  footerText: "ONE CLUB. ONE DREAM."
+  buttonText: "JOIN THE ACADEMY"
+  buttonLink: "/contact"
+
+academyGroups:
+  - number: "01"
+    ageGroup: "U7"
+    name: "Foundation"
+    description: "Building confidence, coordination and a love for football."
+    ageRange: "AGES 5–7"
+
+  - number: "02"
+    ageGroup: "U9"
+    name: "Discovery"
+    description: "Developing ball control, dribbling and basic football skills."
+    ageRange: "AGES 8–9"
+
+  - number: "03"
+    ageGroup: "U11"
+    name: "Development"
+    description: "Improving technical ability, teamwork and game awareness."
+    ageRange: "AGES 10–11"
+
+  - number: "04"
+    ageGroup: "U13"
+    name: "Progression"
+    description: "Building tactical understanding and competitive confidence."
+    ageRange: "AGES 12–13"
+
+  - number: "05"
+    ageGroup: "U15"
+    name: "Performance"
+    description: "Refining skills, discipline and match performance."
+    ageRange: "AGES 14–15"
+
+  - number: "06"
+    ageGroup: "U17"
+    name: "Elite Pathway"
+    description: "Preparing emerging players for higher-level football."
+    ageRange: "AGES 16–17"
+
+valuesSection:
+  eyebrow: "OUR DEVELOPMENT PRINCIPLES"
+  headingLine1: "BUILDING"
+  headingHighlight: "THE COMPLETE PLAYER."
+
+values:
+  - number: "01"
+    title: "TECHNICAL ABILITY"
+    description: "Building strong football fundamentals and confidence on the ball."
+
+  - number: "02"
+    title: "TACTICAL UNDERSTANDING"
+    description: "Helping players understand space, decisions and the different demands of the game."
+
+  - number: "03"
+    title: "CHARACTER"
+    description: "Encouraging discipline, respect, commitment and responsibility."
+
+  - number: "04"
+    title: "OPPORTUNITY"
+    description: "Creating a pathway for talented and committed players to progress."
+
+seniorPathway:
+  eyebrow: "THE BIGGER PICTURE"
+  headingLine1: "FROM THE ACADEMY TO"
+  headingHighlight: "THE FIRST TEAM."
+  description: "We believe in creating opportunities for young talent to develop and progress. The senior team represents an important destination in the wider Homecity football journey."
+  buttonText: "MEET THE SENIOR TEAM"
+  buttonLink: "/about/senior-team"
+  nodes:
+    - "ACADEMY"
+    - "DEVELOPMENT"
+    - "SENIOR TEAM"
+
+finalCta:
+  eyebrow: "THE FUTURE STARTS HERE"
+  headingLine1: "EVERY CHAMPION"
+  headingHighlight: "STARTS SOMEWHERE."
+  description: "Interested in learning more about Homecity FC and our football programmes?"
+  buttonText: "CONTACT HOMECITY"
+  buttonLink: "/contact"

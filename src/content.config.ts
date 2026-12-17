@@ -655,6 +655,110 @@ const seniorTeam = defineCollection({
 });
 
 
+const academies = defineCollection({
+  loader: glob({
+    base: "./src/content/academies",
+    pattern: "academies.yaml",
+  }),
+
+  schema: z.object({
+    seo: z.object({
+      title: z.string(),
+      description: z.string(),
+    }),
+
+    hero: z.object({
+      eyebrow: z.string(),
+      headingLine1: z.string(),
+      headingHighlight: z.string(),
+      description: z.string(),
+      buttonText: z.string(),
+      buttonLink: z.string(),
+      visualMark: z.string(),
+    }),
+
+    intro: z.object({
+      eyebrow: z.string(),
+      headingLine1: z.string(),
+      headingHighlight: z.string(),
+      description1: z.string(),
+      description2: z.string(),
+    }),
+
+    pathwaySection: z.object({
+      eyebrow: z.string(),
+      headingLine1: z.string(),
+      headingHighlight: z.string(),
+      description: z.string(),
+      note: z.string(),
+    }),
+
+    academyLevels: z.array(
+      z.object({
+        number: z.string(),
+        name: z.string(),
+        age: z.string(),
+        description: z.string(),
+        focus: z.array(z.string()),
+      })
+    ),
+
+    academyGroupsSection: z.object({
+      eyebrow: z.string(),
+      heading: z.string(),
+      headingHighlight: z.string(),
+      description: z.string(),
+      footerText: z.string(),
+      buttonText: z.string(),
+      buttonLink: z.string(),
+    }),
+
+    academyGroups: z.array(
+      z.object({
+        number: z.string(),
+        ageGroup: z.string(),
+        name: z.string(),
+        description: z.string(),
+        ageRange: z.string(),
+      })
+    ),
+
+    valuesSection: z.object({
+      eyebrow: z.string(),
+      headingLine1: z.string(),
+      headingHighlight: z.string(),
+    }),
+
+    values: z.array(
+      z.object({
+        number: z.string(),
+        title: z.string(),
+        description: z.string(),
+      })
+    ),
+
+    seniorPathway: z.object({
+      eyebrow: z.string(),
+      headingLine1: z.string(),
+      headingHighlight: z.string(),
+      description: z.string(),
+      buttonText: z.string(),
+      buttonLink: z.string(),
+      nodes: z.array(z.string()),
+    }),
+
+    finalCta: z.object({
+      eyebrow: z.string(),
+      headingLine1: z.string(),
+      headingHighlight: z.string(),
+      description: z.string(),
+      buttonText: z.string(),
+      buttonLink: z.string(),
+    }),
+  }),
+});
+
+
 export const collections = {
   support,
   contact,
@@ -664,5 +768,6 @@ export const collections = {
   aboutOverview,
   gallery,
   seniorTeam,
+  academies,
 };
 
