@@ -2,55 +2,139 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import "../styles/home.css";
+import { getCollection } from "astro:content";
 
-const teams = [
-  {
-    number: "01",
-    name: "SENIOR TEAM",
-    description: "The first team. The badge. The ambition.",
-    link: "/about/senior-team",
-    label: "MEET THE SQUAD",
-    status: "EXPLORE TEAM",
-    className: "senior",
-  },
-  {
-    number: "02",
-    name: "ACADEMIES",
-    description: "Developing talent and inspiring the next generation.",
-    link: "/about/academies",
-    label: "DISCOVER ACADEMIES",
-    status: "PLAYER DEVELOPMENT",
-    className: "academy",
-  },
-  {
-    number: "03",
-    name: "WOMEN TEAM",
-    description: "A new chapter in the Homecity football journey.",
-    link: "/about/women-team",
-    label: "COMING SOON",
-    status: "COMING SOON",
-    className: "women",
-  },
-];
+const homePageEntries = await getCollection("homePage");
+const home = homePageEntries[0]?.data;
 
-const quickLinks = [
-  { number: "01", title: "MATCH CENTER", description: "Fixtures, results and standings.", link: "/match-center" },
-  { number: "02", title: "LATEST NEWS", description: "What's happening at Homecity.", link: "/news" },
-  { number: "03", title: "OUR GALLERY", description: "Explore the moments behind the badge.", link: "/about/gallery" },
-];
+if (!home) {
+  throw new Error("Home Page content is missing from the CMS.");
+}
+
+// MATCH CENTER: use the existing Match Center collection.
+const matchCenterEntries = await getCollection("matchCenter");
+const matchCenter = matchCenterEntries[0]?.data;
+const allMatches = matchCenter?.matches ?? [];
+
+// Get current date and time in Kenya.
+const nairobiParts = new Intl.DateTimeFormat("en-GB", {
+  timeZone: "Africa/Nairobi",
+  year: "numeric",
+  month: "2-digit",
+  day: "2-digit",
+  hour: "2-digit",
+  minute: "2-digit",
+  hourCycle: "h23",
+}).formatToParts(new Date());
+
+const getPart = (type: string) =>
+  nairobiParts.find((part) => part.type === type)?.value ?? "00";
+
+const todayKey = `${getPart("year")}-${getPart("month")}-${getPart("day")}`;
+const currentMinutes =
+  Number(getPart("hour")) * 60 + Number(getPart("minute"));
+
+// Supports both 24-hour and 12-hour kick-off times.
+const getKickOffMinutes = (time: string): number | null => {
+  const twelveHour = time.match(/^(\d{1,2}):(\d{2})\s*(AM|PM)$/i);
+
+  if (twelveHour) {
+    let hours = Number(twelveHour[1]);
+    const minutes = Number(twelveHour[2]);
+    const period = twelveHour[3].toUpperCase();
+
+    if (hours < 1 || hours > 12 || minutes > 59) return null;
+
+    if (period === "AM" && hours === 12) hours = 0;
+    if (period === "PM" && hours !== 12) hours += 12;
+
+    return hours * 60 + minutes;
+  }
+
+  const twentyFourHour = time.match(/^(\d{1,2}):(\d{2})$/);
+
+  if (twentyFourHour) {
+    const hours = Number(twentyFourHour[1]);
+    const minutes = Number(twentyFourHour[2]);
+
+    if (hours > 23 || minutes > 59) return null;
+
+    return hours * 60 + minutes;
+  }
+
+  return null;
+};
+
+const getMatchDateKey = (date: Date) =>
+  date.toISOString().slice(0, 10);
+
+const getMatchInitials = (name: string) =>
+  name
+    .trim()
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((word) => word[0])
+    .join("")
+    .toUpperCase();
+
+const formatMatchDate = (date: Date) =>
+  new Intl.DateTimeFormat("en-KE", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+    timeZone: "Africa/Nairobi",
+  }).format(date);
+
+// Only scheduled matches that have not yet kicked off.
+const upcomingMatches = allMatches
+  .filter((match) => {
+    if (match.status !== "scheduled") return false;
+
+    const matchDateKey = getMatchDateKey(match.date);
+    const kickOffMinutes = getKickOffMinutes(match.kickOff);
+
+    if (matchDateKey > todayKey) return true;
+
+    if (matchDateKey === todayKey) {
+      return kickOffMinutes === null || kickOffMinutes > currentMinutes;
+    }
+
+    return false;
+  })
+  .sort((a, b) => {
+    const dateDifference = getMatchDateKey(a.date).localeCompare(
+      getMatchDateKey(b.date)
+    );
+
+    if (dateDifference !== 0) return dateDifference;
+
+    return (
+      (getKickOffMinutes(a.kickOff) ?? 0) -
+      (getKickOffMinutes(b.kickOff) ?? 0)
+    );
+  })
+  .slice(0, 2);
+
+// Homepage teams and quick links come from CMS.
+const teams = home.teamsSection.teams.map((team) => ({
+  ...team,
+  label: team.buttonText,
+}));
+
+const quickLinks = home.newsSection.quickLinks;
 ---
 
 <BaseLayout
-  title="Homecity FC | One Club. One Dream."
-  description="The official Homecity FC website. Follow our teams, fixtures, news, community and journey."
+  title={home.seo.title}
+  description={home.seo.description}
 >
-  
+
   <!-- HERO -->
   <section class="home-hero">
     <div class="hero-image">
       <img
-        src="/images/hfc1.png"
-        alt="Homecity FC senior team"
+        src={home.hero.backgroundImage}
+        alt={home.hero.backgroundImageAlt}
         fetchpriority="high"
       />
     </div>
@@ -60,39 +144,35 @@ const quickLinks = [
     <div class="hero-content">
       <div class="hero-kicker">
         <span class="kicker-line"></span>
-        ONE CLUB. ONE DREAM.
+        {home.hero.eyebrow}
       </div>
 
       <h1>
-        THIS IS<br />
-        <span>HOMECITY.</span>
+        {home.hero.headingLine1}<br />
+        <span>{home.hero.headingHighlight}</span>
       </h1>
 
-      <p>
-        More than a football club. We are building a community,
-        developing talent and creating opportunities through the
-        beautiful game.
-      </p>
+      <p>{home.hero.description}</p>
 
       <div class="hero-actions">
-        <a href="/about" class="primary-button">
-          DISCOVER HOMECITY <span>↗</span>
+        <a href={home.hero.primaryButtonLink} class="primary-button">
+          {home.hero.primaryButtonText} <span>↗</span>
         </a>
 
-        <a href="/match-center" class="secondary-button">
-          MATCH CENTER
+        <a href={home.hero.secondaryButtonLink} class="secondary-button">
+          {home.hero.secondaryButtonText}
         </a>
       </div>
     </div>
 
     <div class="hero-bottom">
-      <span>HOMECITY FOOTBALL CLUB</span>
+      <span>{home.hero.bottomLeft}</span>
       <span class="hero-scroll">SCROLL TO EXPLORE <span>↓</span></span>
-      <span>THIKA · KENYA</span>
+      <span>{home.hero.bottomRight}</span>
     </div>
 
     <div class="hero-side-text">
-      FOOTBALL · COMMUNITY · OPPORTUNITY
+      {home.hero.sideText}
     </div>
   </section>
 
@@ -101,158 +181,198 @@ const quickLinks = [
   <section class="match-section">
     <div class="match-heading">
       <div>
-        <span class="eyebrow">FOLLOW THE JOURNEY</span>
-        <h2>UPCOMING <span>FIXTURES.</span></h2>
+        <span class="eyebrow">{home.fixtureSection.eyebrow}</span>
+
+        <h2>
+          {home.fixtureSection.headingLine1}
+          <span>{home.fixtureSection.headingHighlight}</span>
+        </h2>
       </div>
+
       <a href="/match-center" class="text-link">
-        VIEW ALL FIXTURES <span>↗</span>
+        {home.fixtureSection.viewAllText} <span>↗</span>
       </a>
     </div>
 
     <div class="match-panel">
       <div class="competition-info">
-        <span>FKF THIKA LEAGUE</span>
-        <span>2026 / 2027 · ZONE D</span>
+        <span>{home.fixtureSection.competitionName}</span>
+
+        <span>
+          {home.fixtureSection.competitionSeason}
+          · {home.fixtureSection.competitionZone}
+        </span>
       </div>
 
       <div class="home-fixture-grid">
+        {
+          upcomingMatches.length > 0 ? (
+            upcomingMatches.map((match) => (
+              <article class="home-fixture-card">
+                <div class="home-fixture-top">
+                  <span>{home.fixtureSection.competitionName}</span>
+                  <span class="home-fixture-status">UPCOMING</span>
+                </div>
 
-        <!-- FIXTURE ONE -->
-        <article class="home-fixture-card">
-          <div class="home-fixture-top">
-            <span>FKF THIKA LEAGUE</span>
-            <span class="home-fixture-status">UPCOMING</span>
-          </div>
+                <div class="home-fixture-teams">
 
-          <div class="home-fixture-teams">
-            <div class="home-fixture-team">
-              <img src="/images/home-city-fc-logo-44.svg" alt="Homecity FC logo" />
-              <strong>HOMECITY FC</strong>
-              <small>HOME</small>
+                  <div class="home-fixture-team">
+                    {match.homeTeamLogo ? (
+                      <img
+                        src={match.homeTeamLogo}
+                        alt={`${match.homeTeam} logo`}
+                        loading="lazy"
+                      />
+                    ) : match.homeTeam.toUpperCase().includes("HOMECITY") ? (
+                      <img
+                        src="/images/home-city-fc-logo-44.svg"
+                        alt="Homecity FC logo"
+                        loading="lazy"
+                      />
+                    ) : (
+                      <div class="home-fixture-mark">
+                        {getMatchInitials(match.homeTeam)}
+                      </div>
+                    )}
+
+                    <strong>{match.homeTeam}</strong>
+                    <small>HOME</small>
+                  </div>
+
+                  <span class="home-fixture-vs">VS</span>
+
+                  <div class="home-fixture-team">
+                    {match.awayTeamLogo ? (
+                      <img
+                        src={match.awayTeamLogo}
+                        alt={`${match.awayTeam} logo`}
+                        loading="lazy"
+                      />
+                    ) : (
+                      <div class="home-fixture-mark">
+                        {getMatchInitials(match.awayTeam)}
+                      </div>
+                    )}
+
+                    <strong>{match.awayTeam}</strong>
+                    <small>AWAY</small>
+                  </div>
+
+                </div>
+
+                <div class="home-fixture-details">
+                  <div class="home-fixture-detail">
+                    <span>◷</span>
+                    <span>
+                      {formatMatchDate(match.date)}
+                      · {match.kickOff}
+                    </span>
+                  </div>
+
+                  <div class="home-fixture-detail">
+                    <span>⌖</span>
+                    <span>Venue: {match.venue}</span>
+                  </div>
+                </div>
+              </article>
+            ))
+          ) : (
+            <div class="home-fixture-empty">
+              <h3>{home.fixtureSection.emptyHeading}</h3>
+              <p>{home.fixtureSection.emptyDescription}</p>
             </div>
-
-            <span class="home-fixture-vs">VS</span>
-
-            <div class="home-fixture-team">
-              <div class="home-fixture-mark">L</div>
-              <strong>LOC 20 WARRIORS FC</strong>
-              <small>AWAY</small>
-            </div>
-          </div>
-
-          <div class="home-fixture-details">
-            <div class="home-fixture-detail">
-              <span>◷</span>
-              <span>Date and kick-off: TO BE CONFIRMED</span>
-            </div>
-            <div class="home-fixture-detail">
-              <span>⌖</span>
-              <span>Venue: TO BE CONFIRMED</span>
-            </div>
-          </div>
-        </article>
-
-        <!-- FIXTURE TWO -->
-        <article class="home-fixture-card">
-          <div class="home-fixture-top">
-            <span>FKF THIKA LEAGUE</span>
-            <span class="home-fixture-status">UPCOMING</span>
-          </div>
-
-          <div class="home-fixture-teams">
-            <div class="home-fixture-team">
-              <img src="/images/home-city-fc-logo-44.svg" alt="Homecity FC logo" />
-              <strong>HOMECITY FC</strong>
-              <small>HOME</small>
-            </div>
-
-            <span class="home-fixture-vs">VS</span>
-
-            <div class="home-fixture-team">
-              <div class="home-fixture-mark">U</div>
-              <strong>UMOJA YOUTH FC</strong>
-              <small>AWAY</small>
-            </div>
-          </div>
-
-          <div class="home-fixture-details">
-            <div class="home-fixture-detail">
-              <span>◷</span>
-              <span>Date and kick-off: TO BE CONFIRMED</span>
-            </div>
-            <div class="home-fixture-detail">
-              <span>⌖</span>
-              <span>Venue: TO BE CONFIRMED</span>
-            </div>
-          </div>
-        </article>
-
+          )
+        }
       </div>
 
       <div class="match-footer">
-        <span>OFFICIAL FIXTURE DETAILS AWAITING CONFIRMATION</span>
-        <a href="/match-center">EXPLORE MATCH CENTER ↗</a>
+        <span>{home.fixtureSection.footerText}</span>
+
+        <a href="/match-center">
+          {home.fixtureSection.footerLinkText} ↗
+        </a>
       </div>
     </div>
   </section>
 
-  
+
   <!-- ABOUT THE CLUB -->
   <section class="about-section">
     <div class="about-image">
-      <img src="/images/fans.png" alt="Homecity FC supporters and community" />
+      <img
+        src={home.about.image}
+        alt={home.about.imageAlt}
+        loading="lazy"
+      />
+
       <div class="image-caption">
-        <span>ONE COMMUNITY.</span>
-        <span>ONE HOME.</span>
+        <span>{home.about.imageCaptionLine1}</span>
+        <span>{home.about.imageCaptionLine2}</span>
       </div>
     </div>
 
     <div class="about-content">
-      <span class="eyebrow">MORE THAN A FOOTBALL CLUB</span>
-      <h2>BUILT ON<br />FOOTBALL.<br /><span>UNITED BY<br />COMMUNITY.</span></h2>
+      <span class="eyebrow">{home.about.eyebrow}</span>
 
-      <p>
-        Homecity FC is about more than what happens on the pitch.
-        We are building a club that connects sport, community and
-        opportunity, while creating a platform for talent to grow.
-      </p>
+      <h2>
+        {home.about.headingLine1}<br />
+        {home.about.headingLine2}<br />
+        <span>{home.about.headingHighlight}</span>
+      </h2>
 
-      <p>
-        From our senior team to the next generation, every part of
-        the journey contributes to one shared ambition.
-      </p>
+      {home.about.paragraphs.map((paragraph) => (
+        <p>{paragraph}</p>
+      ))}
 
-      <a href="/about" class="primary-button">
-        OUR STORY <span>↗</span>
+      <a href={home.about.buttonLink} class="primary-button">
+        {home.about.buttonText} <span>↗</span>
       </a>
     </div>
   </section>
+
 
   <!-- OUR TEAMS -->
   <section class="teams-section">
     <div class="section-heading">
       <div>
-        <span class="eyebrow">ONE CLUB. MANY PATHWAYS.</span>
-        <h2>MEET OUR <span>TEAMS.</span></h2>
+        <span class="eyebrow">{home.teamsSection.eyebrow}</span>
+
+        <h2>
+          {home.teamsSection.headingLine1}
+          <span>{home.teamsSection.headingHighlight}</span>
+        </h2>
       </div>
-      <p>
-        Different journeys. One badge. One Homecity family.
-      </p>
+
+      <p>{home.teamsSection.description}</p>
     </div>
 
     <div class="teams-grid">
       {teams.map((team) => (
         <article class={`team-card ${team.className}`}>
-          <div class="team-card-visual">
+          <div
+            class="team-card-visual"
+            aria-label={home.teamsSection.visualImageAlt}
+            style={
+              home.teamsSection.visualImage
+                ? `background-image: linear-gradient(rgba(13,13,13,.15), rgba(13,13,13,.55)), url("${home.teamsSection.visualImage}"); background-size: cover; background-position: center;`
+                : undefined
+            }
+          >
             <span class="team-number">{team.number}</span>
-            <span class="team-watermark">H</span>
+
+            {!home.teamsSection.visualImage && (
+              <span class="team-watermark">H</span>
+            )}
+
             <span class="team-status">{team.status}</span>
           </div>
 
           <div class="team-card-content">
             <span class="team-small-label">HOMECITY FC</span>
+
             <h3>{team.name}</h3>
             <p>{team.description}</p>
+
             <a href={team.link}>
               {team.label} <span>↗</span>
             </a>
@@ -262,33 +382,54 @@ const quickLinks = [
     </div>
   </section>
 
+
   <!-- NEWS AND CLUB LINKS -->
   <section class="news-section">
     <div class="section-heading">
       <div>
-        <span class="eyebrow">STAY IN THE KNOW</span>
-        <h2>INSIDE <span>HOMECITY.</span></h2>
+        <span class="eyebrow">{home.newsSection.eyebrow}</span>
+
+        <h2>
+          {home.newsSection.headingLine1}
+          <span>{home.newsSection.headingHighlight}</span>
+        </h2>
       </div>
+
       <a href="/news" class="text-link">
-        ALL CLUB NEWS <span>↗</span>
+        {home.newsSection.viewAllText} <span>↗</span>
       </a>
     </div>
 
     <div class="news-feature">
       <div class="news-feature-copy">
-        <span class="eyebrow">THE HOMECITY UPDATE</span>
-        <h3>EVERY STORY<br />STARTS SOMEWHERE.</h3>
-        <p>
-          Follow club announcements, match reports, academy developments
-          and the latest news from across Homecity FC.
-        </p>
-        <a href="/news" class="primary-button">
-          EXPLORE CLUB NEWS <span>↗</span>
+        <span class="eyebrow">{home.newsSection.featureEyebrow}</span>
+
+        <h3>{home.newsSection.featureHeading}</h3>
+
+        <p>{home.newsSection.featureDescription}</p>
+
+        <a
+          href={home.newsSection.featureButtonLink}
+          class="primary-button"
+        >
+          {home.newsSection.featureButtonText} <span>↗</span>
         </a>
       </div>
-      <div class="news-feature-art">
-        <span>H</span>
-        <div>THE HOMECITY JOURNEY</div>
+
+      <div
+        class="news-feature-art"
+        aria-label={home.newsSection.featureVisualImageAlt}
+        style={
+          home.newsSection.featureVisualImage
+            ? `background-image: linear-gradient(rgba(13,13,13,.15), rgba(13,13,13,.55)), url("${home.newsSection.featureVisualImage}"); background-size: cover; background-position: center;`
+            : undefined
+        }
+      >
+        {!home.newsSection.featureVisualImage && (
+          <span>{home.newsSection.featureVisualText}</span>
+        )}
+
+        <div>{home.newsSection.featureVisualCaption}</div>
       </div>
     </div>
 
@@ -296,10 +437,12 @@ const quickLinks = [
       {quickLinks.map((item) => (
         <a href={item.link} class="quick-link">
           <span class="quick-number">{item.number}</span>
+
           <div>
             <h3>{item.title}</h3>
             <p>{item.description}</p>
           </div>
+
           <span class="quick-arrow">↗</span>
         </a>
       ))}
@@ -310,62 +453,56 @@ const quickLinks = [
   <!-- NEWSLETTER SUBSCRIPTION -->
   <section class="newsletter-section">
     <div class="newsletter-content">
-      <span class="eyebrow">STAY CONNECTED TO THE CLUB</span>
+      <span class="eyebrow">{home.newsletter.eyebrow}</span>
 
-      <h2>NEVER MISS A <span>HOMECITY MOMENT.</span></h2>
+      <h2>{home.newsletter.heading}</h2>
 
-      <p>
-        Get the latest fixture announcements, match results and stories
-        from Homecity FC delivered straight to your inbox.
-      </p>
+      <p>{home.newsletter.description}</p>
 
       <form class="newsletter-form" id="newsletter-form">
-        <label for="newsletter-email">EMAIL ADDRESS</label>
+        <label for="newsletter-email">
+          {home.newsletter.emailLabel}
+        </label>
 
         <div class="newsletter-input-group">
           <input
             type="email"
             id="newsletter-email"
             name="email"
-            placeholder="Enter your email address"
+            placeholder={home.newsletter.emailPlaceholder}
             autocomplete="email"
             required
           />
 
           <button type="submit">
-            SUBSCRIBE <span>↗</span>
+            {home.newsletter.buttonText} <span>↗</span>
           </button>
         </div>
 
         <fieldset class="newsletter-interests">
-          <legend>WHAT WOULD YOU LIKE TO RECEIVE?</legend>
+          <legend>{home.newsletter.interestsLegend}</legend>
 
-          <label>
-            <input type="checkbox" name="interests" value="fixtures" />
-            <span>Upcoming Fixtures</span>
-          </label>
-
-          <label>
-            <input type="checkbox" name="interests" value="results" />
-            <span>Match Results</span>
-          </label>
-
-          <label>
-            <input type="checkbox" name="interests" value="news" />
-            <span>Club News</span>
-          </label>
+          {home.newsletter.interests.map((interest) => (
+            <label>
+              <input
+                type="checkbox"
+                name="interests"
+                value={interest.value}
+              />
+              <span>{interest.label}</span>
+            </label>
+          ))}
         </fieldset>
 
         <p class="newsletter-note">
-          By subscribing, you agree to receive Homecity FC updates.
-          You can unsubscribe at any time.
+          {home.newsletter.note}
         </p>
       </form>
     </div>
 
     <div class="newsletter-visual" aria-hidden="true">
-      <span>H</span>
-      <div>ONE CLUB. ONE DREAM.</div>
+      <span>{home.newsletter.visualText}</span>
+      <div>{home.newsletter.visualCaption}</div>
     </div>
   </section>
 
@@ -373,44 +510,52 @@ const quickLinks = [
   <!-- PARTNERS -->
   <section class="partners-section">
     <div class="partners-copy">
-      <span class="eyebrow">GROW WITH HOMECITY</span>
-      <h2>BIG AMBITIONS.<br /><span>STRONG PARTNERSHIPS.</span></h2>
-      <p>
-        We believe in partnerships that go beyond visibility.
-        Together, we can create opportunities, develop talent and
-        make a lasting impact through football.
-      </p>
-      <a href="/partners" class="primary-button">
-        PARTNER WITH US <span>↗</span>
+      <span class="eyebrow">{home.partners.eyebrow}</span>
+
+      <h2>
+        {home.partners.headingLine1}<br />
+        <span>{home.partners.headingHighlight}</span>
+      </h2>
+
+      <p>{home.partners.description}</p>
+
+      <a href={home.partners.buttonLink} class="primary-button">
+        {home.partners.buttonText} <span>↗</span>
       </a>
     </div>
 
     <div class="partner-graphic">
-      <span class="partner-plus">+</span>
-      <span class="partner-word">HOMECITY</span>
-      <span class="partner-sub">BUILT TOGETHER</span>
+      <span class="partner-plus">{home.partners.visualPlus}</span>
+      <span class="partner-word">{home.partners.visualWord}</span>
+      <span class="partner-sub">{home.partners.visualCaption}</span>
     </div>
   </section>
+
 
   <!-- SUPPORT -->
   <section class="support-section">
     <div class="support-content">
-      <span class="eyebrow">BE PART OF THE JOURNEY</span>
-      <h2>THE FUTURE<br />IS <span>HOMECITY.</span></h2>
-      <p>
-        Every supporter, partner and community member plays a role
-        in our journey. Stand with the club and help us grow the game.
-      </p>
+      <span class="eyebrow">{home.support.eyebrow}</span>
+
+      <h2>
+        {home.support.headingLine1}<br />
+        <span>{home.support.headingHighlight}</span>
+      </h2>
+
+      <p>{home.support.description}</p>
+
       <div class="support-actions">
-        <a href="/support" class="primary-button">
-          SUPPORT HOMECITY <span>↗</span>
+        <a href={home.support.primaryButtonLink} class="primary-button">
+          {home.support.primaryButtonText} <span>↗</span>
         </a>
-        <a href="/contact" class="secondary-button">
-          GET IN TOUCH
+
+        <a href={home.support.secondaryButtonLink} class="secondary-button">
+          {home.support.secondaryButtonText}
         </a>
       </div>
     </div>
-    <div class="support-watermark">H</div>
-  </section>
-</BaseLayout>
 
+    <div class="support-watermark">{home.support.visualMark}</div>
+  </section>
+
+</BaseLayout>

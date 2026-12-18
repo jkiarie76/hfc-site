@@ -1109,45 +1109,6 @@ collections:
               - { name: emptyResultsHeading, label: Empty Results Heading, widget: string }
               - { name: emptyResultsDescription, label: Empty Results Message, widget: text }
 
-          - name: matches
-            label: Match Records
-            widget: list
-            label_singular: Match
-            summary: "{{fields.date}} — {{fields.homeTeam}} vs {{fields.awayTeam}}"
-            fields:
-              - name: date
-                label: Match Date
-                widget: datetime
-                type: date
-                format: "YYYY-MM-DD"
-                date_format: "YYYY-MM-DD"
-                time_format: false
-
-              - { name: kickOff, label: Kick-off Time (EAT), widget: string }
-
-              - { name: homeTeam, label: Home Team, widget: string }
-
-              - { name: awayTeam, label: Away Team, widget: string }
-
-              - { name: homeTeamLogo, label: Home Team Logo (Optional), widget: image, required: false }
-
-              - { name: awayTeamLogo, label: Away Team Logo (Optional), widget: image, required: false }
-
-              - { name: venue, label: Match Venue, widget: string }
-
-              - name: status
-                label: Match Status
-                widget: select
-                options:
-                  - { label: Scheduled, value: scheduled }
-                  - { label: Completed, value: completed }
-                  - { label: Postponed, value: postponed }
-                  - { label: Cancelled, value: cancelled }
-                default: scheduled
-
-              - { name: homeScore, label: Home Team Score, widget: number, required: false }
-              - { name: awayScore, label: Away Team Score, widget: number, required: false }
-
           - name: standingsSection
             label: League Table Heading
             widget: object
@@ -1188,6 +1149,46 @@ collections:
               - { name: secondaryButtonText, label: Secondary Button Text, widget: string }
               - { name: secondaryButtonLink, label: Secondary Button Link, widget: string }
 
+
+  - name: matches
+    label: Match Records
+    description: Create and manage individual Homecity FC fixtures and match results.
+    folder: src/content/matches
+    create: true
+    extension: yaml
+    format: yaml
+    slug: "{{slug}}"
+    summary: "{{fields.date}} — {{fields.homeTeam}} vs {{fields.awayTeam}}"
+    fields:
+      - name: date
+        label: Match Date
+        widget: datetime
+        type: date
+        format: "YYYY-MM-DD"
+        date_format: "YYYY-MM-DD"
+        time_format: false
+
+      - { name: kickOff, label: Kick-off Time (EAT), widget: string }
+      - { name: homeTeam, label: Home Team, widget: string }
+      - { name: awayTeam, label: Away Team, widget: string }
+
+      - { name: homeTeamLogo, label: Home Team Logo (Optional), widget: image, required: false }
+      - { name: awayTeamLogo, label: Away Team Logo (Optional), widget: image, required: false }
+
+      - { name: venue, label: Match Venue, widget: string }
+
+      - name: status
+        label: Match Status
+        widget: select
+        options:
+          - { label: Scheduled, value: scheduled }
+          - { label: Completed, value: completed }
+          - { label: Postponed, value: postponed }
+          - { label: Cancelled, value: cancelled }
+        default: scheduled
+
+      - { name: homeScore, label: Home Team Score, widget: number, required: false }
+      - { name: awayScore, label: Away Team Score, widget: number, required: false }
 
   - name: homePage
     label: Homepage

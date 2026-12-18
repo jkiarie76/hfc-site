@@ -912,6 +912,30 @@ const matchCenter = defineCollection({
   }),
 });
 
+const matches = defineCollection({
+  loader: glob({
+    base: "./src/content/matches",
+    pattern: "**/*.yaml",
+  }),
+
+  schema: z.object({
+    date: z.coerce.date(),
+    kickOff: z.string(),
+    homeTeam: z.string(),
+    awayTeam: z.string(),
+    homeTeamLogo: z.string().nullable().optional(),
+    awayTeamLogo: z.string().nullable().optional(),
+    venue: z.string(),
+    status: z.enum([
+      "scheduled",
+      "completed",
+      "postponed",
+      "cancelled",
+    ]),
+    homeScore: z.number().nullable().optional(),
+    awayScore: z.number().nullable().optional(),
+  }),
+});
 
 const homePage = defineCollection({
   loader: glob({
@@ -1065,6 +1089,7 @@ export const collections = {
   academies,
   womenTeam,
   matchCenter,
+  matches,
   homePage,
 };
 
