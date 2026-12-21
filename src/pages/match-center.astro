@@ -11,7 +11,9 @@ if (!matchCenterEntries.length) {
 }
 
 const matchCenter = matchCenterEntries[0].data;
-const allMatches = matchCenter.matches;
+
+const matchEntries = await getCollection("matches");
+const allMatches = matchEntries.map((entry) => entry.data);
 
 const matchesForBrowser = allMatches.map((match) => ({
   ...match,

@@ -20,39 +20,30 @@ const support = defineCollection({
       buttonLink: z.string(),
       statusText: z.string(),
     }),
-
     whySupport: z.object({
       eyebrow: z.string(),
       headingLine1: z.string(),
       headingHighlight: z.string(),
       description: z.string(),
     }),
-
-    benefits: z.array(
-      z.object({
-        icon: z.string(),
-        title: z.string(),
-        description: z.string(),
-      })
-    ),
-
+    benefits: z.array(z.object({
+      icon: z.string(),
+      title: z.string(),
+      description: z.string(),
+    })),
     optionsHeading: z.object({
       eyebrow: z.string(),
       headingLine1: z.string(),
       headingHighlight: z.string(),
       description: z.string(),
     }),
-
-    supportOptions: z.array(
-      z.object({
-        label: z.string(),
-        title: z.string(),
-        description: z.string(),
-        buttonText: z.string(),
-        buttonLink: z.string(),
-      })
-    ),
-
+    supportOptions: z.array(z.object({
+      label: z.string(),
+      title: z.string(),
+      description: z.string(),
+      buttonText: z.string(),
+      buttonLink: z.string(),
+    })),
     payments: z.object({
       eyebrow: z.string(),
       headingLine1: z.string(),
@@ -64,29 +55,21 @@ const support = defineCollection({
       cardDescription: z.string(),
       cardFooter: z.string(),
     }),
-
-    paymentMethods: z.array(
-      z.object({
-        name: z.string(),
-        icon: z.string(),
-        available: z.boolean(),
-      })
-    ),
-
+    paymentMethods: z.array(z.object({
+      name: z.string(),
+      icon: z.string(),
+      available: z.boolean(),
+    })),
     otherSupport: z.object({
       eyebrow: z.string(),
       headingLine1: z.string(),
       headingHighlight: z.string(),
       description: z.string(),
     }),
-
-    otherLinks: z.array(
-      z.object({
-        label: z.string(),
-        url: z.string(),
-      })
-    ),
-
+    otherLinks: z.array(z.object({
+      label: z.string(),
+      url: z.string(),
+    })),
     finalCta: z.object({
       eyebrow: z.string(),
       headingLine1: z.string(),
@@ -100,7 +83,6 @@ const support = defineCollection({
   }),
 });
 
-
 const contact = defineCollection({
   loader: glob({
     base: "./src/content/contact",
@@ -111,7 +93,6 @@ const contact = defineCollection({
       title: z.string(),
       description: z.string(),
     }),
-
     hero: z.object({
       eyebrow: z.string(),
       headingLine1: z.string(),
@@ -121,14 +102,12 @@ const contact = defineCollection({
       buttonLink: z.string(),
       sideLabel: z.string(),
     }),
-
     contactHeading: z.object({
       eyebrow: z.string(),
       heading: z.string(),
       headingHighlight: z.string(),
       description: z.string(),
     }),
-
     contactCards: z.array(z.object({
       icon: z.string(),
       label: z.string(),
@@ -139,7 +118,6 @@ const contact = defineCollection({
       openInNewTab: z.boolean(),
       secondaryText: z.string().optional(),
     })),
-
     message: z.object({
       eyebrow: z.string(),
       headingLine1: z.string(),
@@ -148,7 +126,6 @@ const contact = defineCollection({
       brandTitle: z.string(),
       brandDescription: z.string(),
     }),
-
     form: z.object({
       heading: z.string(),
       instructions: z.string(),
@@ -171,7 +148,6 @@ const contact = defineCollection({
       buttonText: z.string(),
       disclaimer: z.string(),
     }),
-
     location: z.object({
       eyebrow: z.string(),
       headingLine1: z.string(),
@@ -185,7 +161,6 @@ const contact = defineCollection({
       visualTitle: z.string(),
       visualCaption: z.string(),
     }),
-
     finalCta: z.object({
       eyebrow: z.string(),
       headingLine1: z.string(),
@@ -199,7 +174,6 @@ const contact = defineCollection({
   }),
 });
 
-
 const partners = defineCollection({
   loader: glob({
     base: "./src/content/partners",
@@ -210,7 +184,6 @@ const partners = defineCollection({
       title: z.string(),
       description: z.string(),
     }),
-
     hero: z.object({
       eyebrow: z.string(),
       headingLine1: z.string(),
@@ -221,20 +194,17 @@ const partners = defineCollection({
       buttonLink: z.string(),
       sideLabel: z.string(),
     }),
-
     whyHomecity: z.object({
       eyebrow: z.string(),
       headingLine1: z.string(),
       headingHighlight: z.string(),
       description: z.string(),
     }),
-
     benefits: z.array(z.object({
       icon: z.string(),
       title: z.string(),
       description: z.string(),
     })),
-
     ourPartners: z.object({
       eyebrow: z.string(),
       headingLine1: z.string(),
@@ -249,7 +219,6 @@ const partners = defineCollection({
         alt: z.string(),
       })),
     }),
-
     impact: z.object({
       eyebrow: z.string(),
       headingLine1: z.string(),
@@ -263,7 +232,6 @@ const partners = defineCollection({
         link: z.string(),
       })),
     }),
-
     partnershipTypes: z.object({
       eyebrow: z.string(),
       headingLine1: z.string(),
@@ -279,7 +247,6 @@ const partners = defineCollection({
         featured: z.boolean(),
       })),
     }),
-
     finalCta: z.object({
       eyebrow: z.string(),
       headingLine1: z.string(),
@@ -303,7 +270,6 @@ const newsPage = defineCollection({
       title: z.string(),
       description: z.string(),
     }),
-
     hero: z.object({
       eyebrow: z.string(),
       headingLine1: z.string(),
@@ -316,7 +282,6 @@ const newsPage = defineCollection({
       bottomLeft: z.string(),
       bottomRight: z.string(),
     }),
-
     newsroom: z.object({
       eyebrow: z.string(),
       headingLine1: z.string(),
@@ -328,7 +293,6 @@ const newsPage = defineCollection({
       emptyDescription: z.string(),
       readMoreText: z.string(),
     }),
-
     finalCta: z.object({
       eyebrow: z.string(),
       headingLine1: z.string(),
@@ -339,6 +303,7 @@ const newsPage = defineCollection({
     }),
   }),
 });
+
 const news = defineCollection({
   loader: glob({
     base: "./src/content/news",
@@ -365,7 +330,6 @@ const news = defineCollection({
   }),
 });
 
-
 const aboutOverview = defineCollection({
   loader: glob({
     base: "./src/content/about-overview",
@@ -376,7 +340,6 @@ const aboutOverview = defineCollection({
       title: z.string(),
       description: z.string(),
     }),
-
     hero: z.object({
       eyebrow: z.string(),
       headingLine1: z.string(),
@@ -389,7 +352,6 @@ const aboutOverview = defineCollection({
       bottomLeft: z.string(),
       bottomRight: z.string(),
     }),
-
     intro: z.object({
       image: z.string(),
       imageAlt: z.string(),
@@ -399,7 +361,6 @@ const aboutOverview = defineCollection({
       paragraphs: z.array(z.string()),
       signature: z.string(),
     }),
-
     direction: z.object({
       eyebrow: z.string(),
       headingLine1: z.string(),
@@ -416,21 +377,17 @@ const aboutOverview = defineCollection({
         description: z.string(),
       }),
     }),
-
     values: z.object({
       eyebrow: z.string(),
       headingLine1: z.string(),
       headingHighlight: z.string(),
       description: z.string(),
-      items: z.array(
-        z.object({
-          title: z.string(),
-          description: z.string(),
-          symbol: z.string(),
-        })
-      ),
+      items: z.array(z.object({
+        title: z.string(),
+        description: z.string(),
+        symbol: z.string(),
+      })),
     }),
-
     leadership: z.object({
       eyebrow: z.string(),
       headingLine1: z.string(),
@@ -442,39 +399,31 @@ const aboutOverview = defineCollection({
       visualName: z.string(),
       visualLine1: z.string(),
       visualLine2: z.string(),
-      groups: z.array(
-        z.object({
-          title: z.string(),
-          members: z.array(
-            z.object({
-              role: z.string(),
-              name: z.string(),
-              photo: z.string(),
-              photoAlt: z.string(),
-            })
-          ),
-        })
-      ),
+      groups: z.array(z.object({
+        title: z.string(),
+        members: z.array(z.object({
+          role: z.string(),
+          name: z.string(),
+          photo: z.string(),
+          photoAlt: z.string(),
+        })),
+      })),
     }),
-
     pathway: z.object({
       eyebrow: z.string(),
       headingLine1: z.string(),
       headingHighlight: z.string(),
       description: z.string(),
-      cards: z.array(
-        z.object({
-          number: z.string(),
-          category: z.string(),
-          tag: z.string(),
-          title: z.string(),
-          description: z.string(),
-          buttonText: z.string(),
-          link: z.string(),
-        })
-      ),
+      cards: z.array(z.object({
+        number: z.string(),
+        category: z.string(),
+        tag: z.string(),
+        title: z.string(),
+        description: z.string(),
+        buttonText: z.string(),
+        link: z.string(),
+      })),
     }),
-
     community: z.object({
       image: z.string(),
       imageAlt: z.string(),
@@ -482,15 +431,12 @@ const aboutOverview = defineCollection({
       headingLine1: z.string(),
       headingHighlight: z.string(),
       paragraphs: z.array(z.string()),
-      points: z.array(
-        z.object({
-          label: z.string(),
-        })
-      ),
+      points: z.array(z.object({
+        label: z.string(),
+      })),
       buttonText: z.string(),
       buttonLink: z.string(),
     }),
-
     finalCta: z.object({
       backgroundImage: z.string(),
       backgroundImageAlt: z.string(),
@@ -506,19 +452,16 @@ const aboutOverview = defineCollection({
   }),
 });
 
-
 const gallery = defineCollection({
   loader: glob({
     base: "./src/content/gallery",
     pattern: "gallery.yaml",
   }),
-
   schema: z.object({
     seo: z.object({
       title: z.string(),
       description: z.string(),
     }),
-
     hero: z.object({
       eyebrow: z.string(),
       headingLine1: z.string(),
@@ -529,7 +472,6 @@ const gallery = defineCollection({
       sideNumber: z.string(),
       sideLabel: z.string(),
     }),
-
     gallerySection: z.object({
       eyebrow: z.string(),
       headingLine1: z.string(),
@@ -537,24 +479,20 @@ const gallery = defineCollection({
       description: z.string(),
       note: z.string(),
     }),
-
-    items: z.array(
-      z.object({
-        category: z.enum([
-          "Senior Team",
-          "Academies",
-          "Women Team",
-          "Matchday",
-          "Training",
-          "Community",
-        ]),
-        image: z.string(),
-        imageAlt: z.string(),
-        title: z.string(),
-        description: z.string(),
-      })
-    ),
-
+    items: z.array(z.object({
+      category: z.enum([
+        "Senior Team",
+        "Academies",
+        "Women Team",
+        "Matchday",
+        "Training",
+        "Community",
+      ]),
+      image: z.string(),
+      imageAlt: z.string(),
+      title: z.string(),
+      description: z.string(),
+    })),
     finalCta: z.object({
       eyebrow: z.string(),
       headingLine1: z.string(),
@@ -566,19 +504,16 @@ const gallery = defineCollection({
   }),
 });
 
-
 const seniorTeam = defineCollection({
   loader: glob({
     base: "./src/content/senior-team",
     pattern: "senior-team.yaml",
   }),
-
   schema: z.object({
     seo: z.object({
       title: z.string(),
       description: z.string(),
     }),
-
     hero: z.object({
       eyebrow: z.string(),
       headingLine1: z.string(),
@@ -588,14 +523,12 @@ const seniorTeam = defineCollection({
       buttonLink: z.string(),
       sideNumber: z.string(),
     }),
-
     intro: z.object({
       eyebrow: z.string(),
       headingLine1: z.string(),
       headingHighlight: z.string(),
       description: z.string(),
     }),
-
     squadSection: z.object({
       eyebrow: z.string(),
       headingLine1: z.string(),
@@ -603,36 +536,28 @@ const seniorTeam = defineCollection({
       sideText: z.string(),
       note: z.string(),
     }),
-
-    squad: z.array(
-      z.object({
-        number: z.string(),
-        name: z.string(),
-        position: z.enum([
-          "GOALKEEPER",
-          "DEFENDER",
-          "MIDFIELDER",
-          "FORWARD",
-        ]),
-        photo: z.string(),
-        photoAlt: z.string(),
-      })
-    ),
-
+    squad: z.array(z.object({
+      number: z.string(),
+      name: z.string(),
+      position: z.enum([
+        "GOALKEEPER",
+        "DEFENDER",
+        "MIDFIELDER",
+        "FORWARD",
+      ]),
+      photo: z.string(),
+      photoAlt: z.string(),
+    })),
     staffSection: z.object({
       eyebrow: z.string(),
       headingLine1: z.string(),
       headingHighlight: z.string(),
       description: z.string(),
     }),
-
-    staff: z.array(
-      z.object({
-        role: z.string(),
-        name: z.string(),
-      })
-    ),
-
+    staff: z.array(z.object({
+      role: z.string(),
+      name: z.string(),
+    })),
     values: z.object({
       eyebrow: z.string(),
       headingLine1: z.string(),
@@ -642,7 +567,6 @@ const seniorTeam = defineCollection({
       buttonLink: z.string(),
       visualMark: z.string(),
     }),
-
     finalCta: z.object({
       eyebrow: z.string(),
       headingLine1: z.string(),
@@ -654,19 +578,16 @@ const seniorTeam = defineCollection({
   }),
 });
 
-
 const academies = defineCollection({
   loader: glob({
     base: "./src/content/academies",
     pattern: "academies.yaml",
   }),
-
   schema: z.object({
     seo: z.object({
       title: z.string(),
       description: z.string(),
     }),
-
     hero: z.object({
       eyebrow: z.string(),
       headingLine1: z.string(),
@@ -676,7 +597,6 @@ const academies = defineCollection({
       buttonLink: z.string(),
       visualMark: z.string(),
     }),
-
     intro: z.object({
       eyebrow: z.string(),
       headingLine1: z.string(),
@@ -684,7 +604,6 @@ const academies = defineCollection({
       description1: z.string(),
       description2: z.string(),
     }),
-
     pathwaySection: z.object({
       eyebrow: z.string(),
       headingLine1: z.string(),
@@ -692,17 +611,13 @@ const academies = defineCollection({
       description: z.string(),
       note: z.string(),
     }),
-
-    academyLevels: z.array(
-      z.object({
-        number: z.string(),
-        name: z.string(),
-        age: z.string(),
-        description: z.string(),
-        focus: z.array(z.string()),
-      })
-    ),
-
+    academyLevels: z.array(z.object({
+      number: z.string(),
+      name: z.string(),
+      age: z.string(),
+      description: z.string(),
+      focus: z.array(z.string()),
+    })),
     academyGroupsSection: z.object({
       eyebrow: z.string(),
       heading: z.string(),
@@ -712,31 +627,23 @@ const academies = defineCollection({
       buttonText: z.string(),
       buttonLink: z.string(),
     }),
-
-    academyGroups: z.array(
-      z.object({
-        number: z.string(),
-        ageGroup: z.string(),
-        name: z.string(),
-        description: z.string(),
-        ageRange: z.string(),
-      })
-    ),
-
+    academyGroups: z.array(z.object({
+      number: z.string(),
+      ageGroup: z.string(),
+      name: z.string(),
+      description: z.string(),
+      ageRange: z.string(),
+    })),
     valuesSection: z.object({
       eyebrow: z.string(),
       headingLine1: z.string(),
       headingHighlight: z.string(),
     }),
-
-    values: z.array(
-      z.object({
-        number: z.string(),
-        title: z.string(),
-        description: z.string(),
-      })
-    ),
-
+    values: z.array(z.object({
+      number: z.string(),
+      title: z.string(),
+      description: z.string(),
+    })),
     seniorPathway: z.object({
       eyebrow: z.string(),
       headingLine1: z.string(),
@@ -746,7 +653,6 @@ const academies = defineCollection({
       buttonLink: z.string(),
       nodes: z.array(z.string()),
     }),
-
     finalCta: z.object({
       eyebrow: z.string(),
       headingLine1: z.string(),
@@ -758,19 +664,16 @@ const academies = defineCollection({
   }),
 });
 
-
 const womenTeam = defineCollection({
   loader: glob({
     base: "./src/content/women-team",
     pattern: "women-team.yaml",
   }),
-
   schema: z.object({
     seo: z.object({
       title: z.string(),
       description: z.string(),
     }),
-
     hero: z.object({
       eyebrow: z.string(),
       status: z.string(),
@@ -782,7 +685,6 @@ const womenTeam = defineCollection({
       buttonLink: z.string(),
       visualMark: z.string(),
     }),
-
     message: z.object({
       eyebrow: z.string(),
       headingLine1: z.string(),
@@ -791,7 +693,6 @@ const womenTeam = defineCollection({
       teamName: z.string(),
       closingMessage: z.string(),
     }),
-
     finalCta: z.object({
       eyebrow: z.string(),
       headingLine1: z.string(),
@@ -805,19 +706,16 @@ const womenTeam = defineCollection({
   }),
 });
 
-
 const matchCenter = defineCollection({
   loader: glob({
     base: "./src/content/match-center",
     pattern: "match-center.yaml",
   }),
-
   schema: z.object({
     seo: z.object({
       title: z.string(),
       description: z.string(),
     }),
-
     hero: z.object({
       eyebrow: z.string(),
       headingLine1: z.string(),
@@ -830,7 +728,6 @@ const matchCenter = defineCollection({
       bottomLeft: z.string(),
       bottomRight: z.string(),
     }),
-
     competition: z.object({
       name: z.string(),
       federation: z.string(),
@@ -838,7 +735,6 @@ const matchCenter = defineCollection({
       zone: z.string(),
       teamCount: z.number(),
     }),
-
     fixtureSection: z.object({
       eyebrow: z.string(),
       headingLine1: z.string(),
@@ -851,29 +747,6 @@ const matchCenter = defineCollection({
       emptyResultsHeading: z.string(),
       emptyResultsDescription: z.string(),
     }),
-
-    
-    matches: z.array(
-      z.object({
-        date: z.coerce.date(),
-        kickOff: z.string(),
-        homeTeam: z.string(),
-        awayTeam: z.string(),
-        homeTeamLogo: z.string().nullable().optional(),
-        awayTeamLogo: z.string().nullable().optional(),
-        venue: z.string(),
-        status: z.enum([
-          "scheduled",
-          "completed",
-          "postponed",
-          "cancelled",
-        ]),
-        homeScore: z.number().nullable().optional(),
-        awayScore: z.number().nullable().optional(),
-      })
-    ),
-
-
     standingsSection: z.object({
       eyebrow: z.string(),
       headingLine1: z.string(),
@@ -883,22 +756,16 @@ const matchCenter = defineCollection({
       expandButtonText: z.string(),
       collapseButtonText: z.string(),
     }),
-
-    
-    standings: z.array(
-      z.object({
-        team: z.string(),
-        played: z.number().nullable().optional(),
-        won: z.number().nullable().optional(),
-        drawn: z.number().nullable().optional(),
-        lost: z.number().nullable().optional(),
-        goalsFor: z.number().nullable().optional(),
-        goalsAgainst: z.number().nullable().optional(),
-        points: z.number().nullable().optional(),
-      })
-    ),
-
-
+    standings: z.array(z.object({
+      team: z.string(),
+      played: z.number().nullable().optional(),
+      won: z.number().nullable().optional(),
+      drawn: z.number().nullable().optional(),
+      lost: z.number().nullable().optional(),
+      goalsFor: z.number().nullable().optional(),
+      goalsAgainst: z.number().nullable().optional(),
+      points: z.number().nullable().optional(),
+    })),
     finalCta: z.object({
       eyebrow: z.string(),
       headingLine1: z.string(),
@@ -917,7 +784,6 @@ const matches = defineCollection({
     base: "./src/content/matches",
     pattern: "**/*.yaml",
   }),
-
   schema: z.object({
     date: z.coerce.date(),
     kickOff: z.string(),
@@ -942,13 +808,11 @@ const homePage = defineCollection({
     base: "./src/content/home-page",
     pattern: "home-page.yaml",
   }),
-
   schema: z.object({
     seo: z.object({
       title: z.string(),
       description: z.string(),
     }),
-
     hero: z.object({
       eyebrow: z.string(),
       headingLine1: z.string(),
@@ -964,7 +828,6 @@ const homePage = defineCollection({
       bottomRight: z.string(),
       sideText: z.string(),
     }),
-
     fixtureSection: z.object({
       eyebrow: z.string(),
       headingLine1: z.string(),
@@ -978,7 +841,6 @@ const homePage = defineCollection({
       footerText: z.string(),
       footerLinkText: z.string(),
     }),
-
     about: z.object({
       image: z.string(),
       imageAlt: z.string(),
@@ -992,7 +854,6 @@ const homePage = defineCollection({
       buttonText: z.string(),
       buttonLink: z.string(),
     }),
-
     teamsSection: z.object({
       eyebrow: z.string(),
       headingLine1: z.string(),
@@ -1010,7 +871,6 @@ const homePage = defineCollection({
         className: z.string(),
       })),
     }),
-
     newsSection: z.object({
       eyebrow: z.string(),
       headingLine1: z.string(),
@@ -1032,7 +892,6 @@ const homePage = defineCollection({
         link: z.string(),
       })),
     }),
-
     newsletter: z.object({
       eyebrow: z.string(),
       heading: z.string(),
@@ -1049,7 +908,6 @@ const homePage = defineCollection({
       visualText: z.string(),
       visualCaption: z.string(),
     }),
-
     partners: z.object({
       eyebrow: z.string(),
       headingLine1: z.string(),
@@ -1061,7 +919,6 @@ const homePage = defineCollection({
       visualWord: z.string(),
       visualCaption: z.string(),
     }),
-
     support: z.object({
       eyebrow: z.string(),
       headingLine1: z.string(),
@@ -1073,6 +930,68 @@ const homePage = defineCollection({
       secondaryButtonLink: z.string(),
       visualMark: z.string(),
     }),
+  }),
+});
+
+
+const fanShop = defineCollection({
+  loader: glob({
+    base: "./src/content/fan-shop",
+    pattern: "fan-shop.yaml",
+  }),
+
+  schema: z.object({
+    seo: z.object({
+      title: z.string(),
+      description: z.string(),
+    }),
+
+    hero: z.object({
+      eyebrow: z.string(),
+      headingLine1: z.string(),
+      headingHighlight: z.string(),
+      description: z.string(),
+      backgroundImage: z.string(),
+      backgroundImageAlt: z.string(),
+      buttonText: z.string(),
+      buttonLink: z.string(),
+      statusText: z.string(),
+    }),
+  }),
+});
+
+
+const products = defineCollection({
+  loader: glob({
+    base: "./src/content/products",
+    pattern: "*.yaml",
+  }),
+
+  schema: z.object({
+    name: z.string(),
+    description: z.string(),
+
+    sku: z.string().optional(),
+
+    price: z.number().positive(),
+
+    // Flexible product categories
+    category: z.string().min(1),
+
+    image: z.string(),
+    gallery: z.array(z.string()).default([]),
+
+    sizes: z.array(z.string()).default([]),
+    colours: z.array(z.string()).default([]),
+
+    stockQuantity: z.number().int().min(0).default(0),
+
+    featured: z.boolean().default(false),
+
+    status: z.enum([
+      "draft",
+      "published",
+    ]).default("draft"),
   }),
 });
 
@@ -1090,6 +1009,7 @@ export const collections = {
   womenTeam,
   matchCenter,
   matches,
+  fanShop,
+  products,
   homePage,
 };
-

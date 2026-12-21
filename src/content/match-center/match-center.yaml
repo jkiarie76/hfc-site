@@ -1,3 +1,4 @@
+
 seo:
   title: Match Center | Homecity FC
   description: Follow Homecity FC fixtures, verified results and league standings.
@@ -29,17 +30,6 @@ fixtureSection:
   emptyUpcomingDescription: Upcoming fixtures will appear here once they have been confirmed.
   emptyResultsHeading: NO CONFIRMED RESULTS
   emptyResultsDescription: Official match results will appear here once they have been verified by the club.
-matches:
-  - date: 2026-12-17
-    kickOff: 5:00 PM
-    homeTeam: Home City
-    awayTeam: Kisii Stars
-    homeTeamLogo: /images/uploads/home-city-fc-logo-44.svg
-    awayTeamLogo: ''
-    venue: Kipara Grounds
-    status: completed
-    homeScore: 5
-    awayScore: 0
 standingsSection:
   eyebrow: THE LEAGUE
   headingLine1: ZONE D

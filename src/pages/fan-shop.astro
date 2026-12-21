@@ -2,38 +2,50 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import "../styles/fanshop.css";
+import { getCollection } from "astro:content";
+
+const fanShopEntries = await getCollection("fanShop");
+
+if (!fanShopEntries.length) {
+  throw new Error("Fan Shop content has not been created.");
+}
+
+const fanShop = fanShopEntries[0].data;
+const hero = fanShop.hero;
 ---
 
 <BaseLayout
-  title="Fan Shop | Homecity FC"
-  description="Explore the official Homecity FC Fan Shop. Our merchandise collection is coming soon."
+  title={fanShop.seo.title}
+  description={fanShop.seo.description}
 >
 
   <!-- HERO SECTION -->
-  <section class="shop-hero">
+  <section
+    class="shop-hero"
+    style={`background-image: url("${hero.backgroundImage}");`}
+  >
     <div class="hero-pattern"></div>
 
     <div class="shop-hero-content">
-      <span class="hero-eyebrow">HOME CITY FOOTBALL CLUB</span>
+      <span class="hero-eyebrow">{hero.eyebrow}</span>
 
       <h1>
-        WEAR THE<br />
-        <span>PRIDE.</span>
+        {hero.headingLine1}<br />
+        <span>{hero.headingHighlight}</span>
       </h1>
 
       <p>
-        More than a club. More than a jersey.
-        Wear the colours. Represent the badge.
+        {hero.description}
       </p>
 
-      <a href="#club-collection" class="hero-button">
-        EXPLORE COLLECTION
+      <a href={hero.buttonLink} class="hero-button">
+        {hero.buttonText}
         <span>→</span>
       </a>
 
       <div class="hero-coming-soon">
         <span class="status-dot"></span>
-        OFFICIAL MERCHANDISE — COMING SOON
+        {hero.statusText}
       </div>
     </div>
 
@@ -179,5 +191,3 @@ import "../styles/fanshop.css";
   </section>
 
 </BaseLayout>
-
-

@@ -1190,6 +1190,154 @@ collections:
       - { name: homeScore, label: Home Team Score, widget: number, required: false }
       - { name: awayScore, label: Away Team Score, widget: number, required: false }
 
+
+  - name: fanShop
+    label: Fan Shop Page
+    description: Manage the Fan Shop page content and hero section.
+    files:
+      - name: fanShop
+        label: Fan Shop Content
+        file: src/content/fan-shop/fan-shop.yaml
+        format: yaml
+        fields:
+          - name: seo
+            label: SEO Settings
+            widget: object
+            fields:
+              - name: title
+                label: SEO Title
+                widget: string
+
+              - name: description
+                label: SEO Description
+                widget: text
+
+          - name: hero
+            label: Hero Section
+            widget: object
+            fields:
+              - name: eyebrow
+                label: Eyebrow Text
+                widget: string
+
+              - name: headingLine1
+                label: First Heading Line
+                widget: string
+
+              - name: headingHighlight
+                label: Highlighted Heading
+                widget: string
+
+              - name: description
+                label: Hero Description
+                widget: text
+
+              - name: backgroundImage
+                label: Hero Background Image
+                widget: image
+
+              - name: backgroundImageAlt
+                label: Background Image Description
+                widget: string
+
+              - name: buttonText
+                label: Button Text
+                widget: string
+
+              - name: buttonLink
+                label: Button Link
+                widget: string
+
+              - name: statusText
+                label: Coming Soon Status
+                widget: string
+
+
+  - name: products
+    label: Shop Products
+    description: Create and manage individual Fan Shop products.
+    folder: src/content/products
+    create: true
+    extension: yaml
+    format: yaml
+    slug: "{{slug}}"
+    summary: "{{name}} — KES {{price}}"
+    fields:
+      - name: name
+        label: Product Name
+        widget: string
+
+      - name: description
+        label: Product Description
+        widget: text
+
+      - name: sku
+        label: Product SKU
+        widget: string
+        required: false
+
+      - name: price
+        label: Price (KES)
+        widget: number
+        value_type: int
+        min: 1
+
+      - name: category
+        label: Product Category
+        widget: string
+
+      - name: image
+        label: Main Product Image
+        widget: image
+
+      - name: gallery
+        label: Additional Product Images
+        widget: list
+        label_singular: Product Image
+        field:
+          name: image
+          label: Image
+          widget: image
+
+      - name: sizes
+        label: Available Sizes
+        widget: list
+        label_singular: Size
+        field:
+          name: size
+          label: Size
+          widget: string
+
+      - name: colours
+        label: Available Colours
+        widget: list
+        label_singular: Colour
+        field:
+          name: colour
+          label: Colour
+          widget: string
+
+      - name: stockQuantity
+        label: Available Stock
+        widget: number
+        value_type: int
+        min: 0
+        default: 0
+
+      - name: featured
+        label: Featured Product
+        widget: boolean
+        default: false
+
+      - name: status
+        label: Product Status
+        widget: select
+        options:
+          - { label: Draft, value: draft }
+          - { label: Published, value: published }
+        default: draft
+
+
   - name: homePage
     label: Homepage
     description: Manage the Homecity FC homepage content.

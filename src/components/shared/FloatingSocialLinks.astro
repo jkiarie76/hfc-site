@@ -1,10 +1,26 @@
 
 ---
 const socialLinks = [
-  { name: "Facebook", symbol: "f", href: "https://www.facebook.com/" },
-  { name: "Instagram", symbol: "◎", href: "https://www.instagram.com/" },
-  { name: "WhatsApp", symbol: "◉", href: "https://wa.me/" },
-  { name: "TikTok", symbol: "♪", href: "https://www.tiktok.com/" },
+  {
+    name: "Facebook",
+    href: "https://www.facebook.com/",
+    icon: `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 21v-8.2h2.8l.4-3.2h-3.2V7.5c0-.9.3-1.6 1.6-1.6h1.7V3.1c-.3 0-1.4-.1-2.6-.1-2.6 0-4.3 1.6-4.3 4.4v2.2H7v3.2h2.9V21z"/></svg>`,
+  },
+  {
+    name: "Instagram",
+    href: "https://www.instagram.com/",
+    icon: `<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></svg>`,
+  },
+  {
+    name: "WhatsApp",
+    href: "https://wa.me/",
+    icon: `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a9.8 9.8 0 0 0-8.4 14.9L2.2 22l5.3-1.4A9.9 9.9 0 1 0 12 2m0 17.8a8 8 0 0 1-4.1-1.1l-.3-.2-3.1.8.8-3-.2-.3A8 8 0 1 1 12 19.8m4.4-6c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.9 1-.3.2-.5.1a6.6 6.6 0 0 1-1.9-1.2 7.2 7.2 0 0 1-1.3-1.6c-.1-.2 0-.4.1-.5l.4-.5.3-.4c.1-.2 0-.3 0-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3s-.9.9-.9 2.1 1 2.4 1.1 2.6a10.7 10.7 0 0 0 4.1 3.6c.5.2.9.4 1.2.4.5.2 1 .1 1.4.1.4-.1 1.5-.6 1.7-1.2s.2-1.1.2-1.2-.2-.2-.4-.3"/></svg>`,
+  },
+  {
+    name: "TikTok",
+    href: "https://www.tiktok.com/",
+    icon: `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19.6 7.2a6.7 6.7 0 0 1-4.1-1.4v8.7a6.1 6.1 0 1 1-6.1-6.1c.4 0 .8 0 1.2.1v3.4a2.8 2.8 0 1 0 1.7 2.6V2h3.3a6.7 6.7 0 0 0 4 4z"/></svg>`,
+  },
 ];
 ---
 
@@ -17,7 +33,7 @@ const socialLinks = [
       target="_blank"
       rel="noopener noreferrer"
     >
-      <span aria-hidden="true">{social.symbol}</span>
+      <span class="social-icon" set:html={social.icon}></span>
     </a>
   ))}
 </div>
@@ -43,11 +59,23 @@ const socialLinks = [
     background: #fec107;
     border: 1px solid rgba(255, 255, 255, 0.2);
     border-radius: 50%;
-    font-size: 21px;
-    font-weight: 800;
     text-decoration: none;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
     transition: 0.2s ease;
+  }
+
+  .social-icon {
+    width: 23px;
+    height: 23px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .social-icon svg {
+    width: 100%;
+    height: 100%;
+    display: block;
   }
 
   .social-link:hover {
@@ -65,7 +93,11 @@ const socialLinks = [
     .social-link {
       width: 36px;
       height: 36px;
-      font-size: 18px;
+    }
+
+    .social-icon {
+      width: 20px;
+      height: 20px;
     }
   }
 </style>

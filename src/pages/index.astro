@@ -11,10 +11,9 @@ if (!home) {
   throw new Error("Home Page content is missing from the CMS.");
 }
 
-// MATCH CENTER: use the existing Match Center collection.
-const matchCenterEntries = await getCollection("matchCenter");
-const matchCenter = matchCenterEntries[0]?.data;
-const allMatches = matchCenter?.matches ?? [];
+// MATCH CENTER: use individual match records from the CMS.
+const matchEntries = await getCollection("matches");
+const allMatches = matchEntries.map((entry) => entry.data);
 
 // Get current date and time in Kenya.
 const nairobiParts = new Intl.DateTimeFormat("en-GB", {
