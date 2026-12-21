@@ -18,29 +18,37 @@
      HERO SECTION
   ======================================== */
 
-  .shop-hero {
-    position: relative;
-    min-height: 540px;
-    display: flex;
-    align-items: center;
-    overflow: hidden;
+  
+.shop-hero {
+  position: relative;
+  min-height: 540px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
 
-    padding: 80px 8%;
+  padding: 80px 8%;
 
-    background:
-      radial-gradient(
-        ellipse at 78% 50%,
-        rgba(254, 193, 7, 0.15),
-        transparent 40%
-      ),
-      linear-gradient(
-        110deg,
-        var(--pitch-black) 20%,
-        var(--carbon-gray) 100%
-      );
+  background:
+    linear-gradient(
+      90deg,
+      rgba(13, 13, 13, 0.96) 15%,
+      rgba(13, 13, 13, 0.78) 50%,
+      rgba(13, 13, 13, 0.25) 100%
+    ),
+    radial-gradient(
+      ellipse at 78% 50%,
+      rgba(254, 193, 7, 0.15),
+      transparent 40%
+    ),
+    var(--pitch-black);
 
-    color: var(--text-light);
-  }
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  color: var(--text-light);
+}
+
 
   .hero-pattern {
     position: absolute;
