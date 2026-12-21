@@ -7,9 +7,14 @@ image: /images/uploads/home-hero.png
 gallery:
   - /images/uploads/hfc1.png
 sizes:
-  - S, M, L, XL, XXL
+  - Small
+  - Medium
+  - Large
+  - XXLarge
 colours:
-  - Yellow, Black, White
+  - Yellow
+  - Black
+  - White
 stockQuantity: 25
 featured: false
 status: published
