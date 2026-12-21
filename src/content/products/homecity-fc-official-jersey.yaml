@@ -1,0 +1,15 @@
+name: Homecity FC Official Jersey
+description: Represent the badge. Wear the colours. Official Homecity FC jersey.
+sku: HFC-JER-001
+price: 1500
+category: Jerseys
+image: /images/uploads/home-hero.png
+gallery:
+  - /images/uploads/hfc1.png
+sizes:
+  - S, M, L, XL, XXL
+colours:
+  - Yellow, Black, White
+stockQuantity: 25
+featured: false
+status: published
