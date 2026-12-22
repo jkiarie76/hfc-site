@@ -1,0 +1,407 @@
+
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import "../../styles/fanshop.css";
+import { getCollection } from "astro:content";
+
+export async function getStaticPaths() {
+  const products = await getCollection("products");
+
+  return products
+    .filter((product) => product.data.status === "published")
+    .map((product) => ({
+      params: { slug: product.id },
+      props: { product },
+    }));
+}
+
+const { product } = Astro.props;
+
+const images = [
+  product.data.image,
+  ...product.data.gallery.filter(
+    (image) => image !== product.data.image
+  ),
+];
+
+const inStock = product.data.stockQuantity > 0;
+---
+
+<BaseLayout
+  title={`${product.data.name} | Homecity FC Fan Shop`}
+  description={product.data.description}
+>
+  <section class="product-detail-page">
+
+    <div class="product-breadcrumb">
+      <a href="/">HOME</a>
+      <span>/</span>
+      <a href="/fan-shop">FAN SHOP</a>
+      <span>/</span>
+      <span>{product.data.name}</span>
+    </div>
+
+    <div class="product-detail-layout">
+
+      <!-- PRODUCT IMAGE GALLERY -->
+      <div class="product-detail-gallery">
+
+        <div class="product-main-image">
+          <img
+            id="main-product-image"
+            src={images[0]}
+            alt={product.data.name}
+          />
+        </div>
+
+        {images.length > 1 && (
+          <div class="product-thumbnail-list">
+            {images.map((image, index) => (
+              <button
+                type="button"
+                class:list={["product-thumbnail", { active: index === 0 }]}
+                data-image={image}
+                aria-label={`View product image ${index + 1}`}
+              >
+                <img src={image} alt={`${product.data.name} view ${index + 1}`} />
+              </button>
+            ))}
+          </div>
+        )}
+
+      </div>
+
+      <!-- PRODUCT INFORMATION -->
+      <div class="product-detail-info">
+
+        <span class="product-detail-category">
+          {product.data.category}
+        </span>
+
+        {product.data.featured && (
+          <span class="product-detail-featured">FEATURED PRODUCT</span>
+        )}
+
+        <h1>{product.data.name}</h1>
+
+        <div class="product-detail-price">
+          KES {product.data.price.toLocaleString("en-KE")}
+        </div>
+
+        <p class="product-detail-description">
+          {product.data.description}
+        </p>
+
+        <div class:list={["product-detail-stock", { unavailable: !inStock }]}>
+          <span class="stock-indicator"></span>
+          {inStock
+            ? `${product.data.stockQuantity} AVAILABLE`
+            : "CURRENTLY UNAVAILABLE"}
+        </div>
+
+        <div class="product-detail-divider"></div>
+
+        {product.data.sizes.length > 0 && (
+          <div class="product-selection">
+            <label for="product-size">SELECT SIZE</label>
+
+            <select id="product-size">
+              <option value="">Choose a size</option>
+              {product.data.sizes.map((size) => (
+                <option value={size}>{size}</option>
+              ))}
+            </select>
+          </div>
+        )}
+
+        {product.data.colours.length > 0 && (
+          <div class="product-selection">
+            <label for="product-colour">SELECT COLOUR</label>
+
+            <select id="product-colour">
+              <option value="">Choose a colour</option>
+              {product.data.colours.map((colour) => (
+                <option value={colour}>{colour}</option>
+              ))}
+            </select>
+          </div>
+        )}
+
+        <div class="product-selection">
+          <label for="product-quantity">QUANTITY</label>
+
+          <input
+            id="product-quantity"
+            type="number"
+            min="1"
+            max={product.data.stockQuantity}
+            value="1"
+            disabled={!inStock}
+          />
+        </div>
+
+        <a href="/fan-shop" class="product-back-button">
+          ← BACK TO FAN SHOP
+        </a>
+
+        {product.data.sku && (
+          <p class="product-sku">PRODUCT CODE: {product.data.sku}</p>
+        )}
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- PRODUCT IMAGE SWITCHER -->
+  <script>
+    const mainImage = document.querySelector<HTMLImageElement>(
+      "#main-product-image"
+    );
+
+    const thumbnails = document.querySelectorAll<HTMLButtonElement>(
+      ".product-thumbnail"
+    );
+
+    if (mainImage) {
+      thumbnails.forEach((thumbnail) => {
+        thumbnail.addEventListener("click", () => {
+          const image = thumbnail.dataset.image;
+
+          if (image) {
+            mainImage.src = image;
+          }
+
+          thumbnails.forEach((item) => {
+            item.classList.remove("active");
+          });
+
+          thumbnail.classList.add("active");
+        });
+      });
+    }
+  </script>
+
+</BaseLayout>
+
+<style>
+  .product-detail-page {
+    min-height: 650px;
+    padding: 55px 8% 90px;
+    background: var(--carbon-gray);
+    color: var(--text-light);
+  }
+
+  .product-breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 45px;
+    color: var(--text-muted);
+    font-size: 10px;
+    letter-spacing: 1px;
+  }
+
+  .product-breadcrumb a {
+    color: var(--text-muted);
+    text-decoration: none;
+  }
+
+  .product-breadcrumb a:hover {
+    color: var(--primary-yellow);
+  }
+
+  .product-detail-layout {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 65px;
+    align-items: start;
+  }
+
+  .product-main-image {
+    overflow: hidden;
+    background: var(--card-bg);
+    aspect-ratio: 1 / 1;
+  }
+
+  .product-main-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .product-thumbnail-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 15px;
+  }
+
+  .product-thumbnail {
+    width: 85px;
+    height: 85px;
+    padding: 0;
+    overflow: hidden;
+    background: var(--card-bg);
+    border: 1px solid var(--border-subtle);
+    cursor: pointer;
+  }
+
+  .product-thumbnail.active {
+    border: 2px solid var(--primary-yellow);
+  }
+
+  .product-thumbnail img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .product-detail-category {
+    display: block;
+    color: var(--primary-yellow);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  .product-detail-featured {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 7px 10px;
+    background: var(--primary-yellow);
+    color: var(--pitch-black);
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: 1px;
+  }
+
+  .product-detail-info h1 {
+    margin: 18px 0;
+    font-size: clamp(32px, 4vw, 48px);
+    font-weight: 900;
+    line-height: 1.1;
+  }
+
+  .product-detail-price {
+    margin: 20px 0;
+    color: var(--primary-yellow);
+    font-size: 30px;
+    font-weight: 900;
+  }
+
+  .product-detail-description {
+    color: var(--text-muted);
+    font-size: 14px;
+    line-height: 1.9;
+  }
+
+  .product-detail-stock {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 25px;
+    color: #8fcf9b;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+  }
+
+  .product-detail-stock.unavailable {
+    color: #e17b7b;
+  }
+
+  .stock-indicator {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+
+  .product-detail-divider {
+    height: 1px;
+    margin: 25px 0;
+    background: var(--border-subtle);
+  }
+
+  .product-selection {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 22px;
+  }
+
+  .product-selection label {
+    color: var(--text-muted);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.3px;
+  }
+
+  .product-selection select,
+  .product-selection input {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px;
+    background: var(--card-bg);
+    border: 1px solid var(--border-subtle);
+    color: var(--text-light);
+    font: inherit;
+    font-size: 13px;
+  }
+
+  .product-selection select:focus,
+  .product-selection input:focus {
+    outline: 1px solid var(--primary-yellow);
+  }
+
+  .product-back-button {
+    display: inline-flex;
+    margin-top: 12px;
+    padding: 15px 20px;
+    background: var(--primary-yellow);
+    color: var(--pitch-black);
+    text-decoration: none;
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    transition: background 0.25s ease;
+  }
+
+  .product-back-button:hover {
+    background: white;
+  }
+
+  .product-sku {
+    margin-top: 25px;
+    color: var(--text-muted);
+    font-size: 10px;
+    letter-spacing: 1px;
+  }
+
+  @media (max-width: 800px) {
+    .product-detail-layout {
+      grid-template-columns: 1fr;
+      gap: 40px;
+    }
+  }
+
+  @media (max-width: 550px) {
+    .product-detail-page {
+      padding: 40px 6% 65px;
+    }
+
+    .product-breadcrumb {
+      margin-bottom: 30px;
+    }
+
+    .product-thumbnail {
+      width: 70px;
+      height: 70px;
+    }
+  }
+</style>

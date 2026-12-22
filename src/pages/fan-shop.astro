@@ -12,6 +12,16 @@ if (!fanShopEntries.length) {
 
 const fanShop = fanShopEntries[0].data;
 const hero = fanShop.hero;
+
+// Retrieve only published products
+const products = (await getCollection("products"))
+  .filter((product) => product.data.status === "published")
+  .sort((a, b) => Number(b.data.featured) - Number(a.data.featured));
+
+// Generate categories from available products
+const categories = [
+  ...new Set(products.map((product) => product.data.category)),
+];
 ---
 
 <BaseLayout
@@ -20,10 +30,14 @@ const hero = fanShop.hero;
 >
 
   <!-- HERO SECTION -->
-  <section
-    class="shop-hero"
-    style={`background-image: url("${hero.backgroundImage}");`}
-  >
+  <section class="shop-hero">
+
+    <img
+      src={hero.backgroundImage}
+      alt={hero.backgroundImageAlt}
+      class="shop-hero-image"
+    />
+
     <div class="hero-pattern"></div>
 
     <div class="shop-hero-content">
@@ -34,9 +48,7 @@ const hero = fanShop.hero;
         <span>{hero.headingHighlight}</span>
       </h1>
 
-      <p>
-        {hero.description}
-      </p>
+      <p>{hero.description}</p>
 
       <a href={hero.buttonLink} class="hero-button">
         {hero.buttonText}
@@ -49,9 +61,6 @@ const hero = fanShop.hero;
       </div>
     </div>
 
-    <div class="hero-side-text">
-      HOME CITY FC · THE CLUB COLLECTION
-    </div>
   </section>
 
 
@@ -69,8 +78,7 @@ const hero = fanShop.hero;
         </p>
 
         <p class="collection-note">
-          Online purchasing is coming soon. Browse our collection
-          and stay tuned for updates.
+          Browse the official Homecity FC collection and represent your club.
         </p>
       </div>
 
@@ -86,7 +94,9 @@ const hero = fanShop.hero;
 
       <div class="search-box">
         <span class="search-icon">⌕</span>
+
         <input
+          id="product-search"
           type="search"
           placeholder="Search products..."
           aria-label="Search products"
@@ -96,68 +106,107 @@ const hero = fanShop.hero;
       <div class="shop-filter">
         <label for="category-filter">FILTER BY CATEGORY</label>
 
-        <select id="category-filter" disabled>
-          <option>All categories</option>
-          <option>Jerseys</option>
-          <option>Training Wear</option>
-          <option>Accessories</option>
+        <select id="category-filter">
+          <option value="all">All categories</option>
+
+          {categories.map((category) => (
+            <option value={category}>{category}</option>
+          ))}
         </select>
       </div>
 
       <div class="shop-filter">
         <label for="sort-products">SORT PRODUCTS</label>
 
-        <select id="sort-products" disabled>
-          <option>Featured</option>
-          <option>Price: low to high</option>
-          <option>Price: high to low</option>
-          <option>Name: A–Z</option>
+        <select id="sort-products">
+          <option value="featured">Featured</option>
+          <option value="price-low">Price: low to high</option>
+          <option value="price-high">Price: high to low</option>
+          <option value="name">Name: A–Z</option>
         </select>
       </div>
 
     </div>
 
 
-    <!-- COMING SOON CARD -->
-    <section class="coming-soon-card">
+    <!-- PRODUCT CATALOGUE -->
+    <div class="product-grid" id="product-grid">
 
-      <div class="coming-card-pattern"></div>
+      
+{products.map((product) => (
+  <a
+    href={`/shop/${product.id}`}
+    class="product-card-link"
+    data-product-card
+    data-name={product.data.name.toLowerCase()}
+    data-category={product.data.category}
+    data-price={product.data.price}
+    data-featured={String(product.data.featured)}
+  >
+    <article class="product-card">
 
-      <div class="coming-card-content">
+      <div class="product-image-wrapper">
+        <img
+          src={product.data.image}
+          alt={product.data.name}
+          class="product-image"
+          loading="lazy"
+        />
 
-        <span class="coming-label">
-          THE OFFICIAL HOMECITY FC COLLECTION
-        </span>
+        {product.data.featured && (
+          <span class="product-featured">FEATURED</span>
+        )}
 
-        <div class="coming-icon">
-          <span>HFC</span>
-        </div>
-
-        <h3>
-          COMING <span>SOON.</span>
-        </h3>
-
-        <p>
-          Something special is on the way. We're preparing
-          the official Homecity FC merchandise collection.
-          From match-day jerseys to training wear and supporter
-          accessories, get ready to represent your club.
-        </p>
-
-        <div class="coming-divider"></div>
-
-        <span class="coming-tagline">
-          YOUR CLUB. YOUR COLOURS. YOUR PRIDE.
-        </span>
-
+        {product.data.stockQuantity === 0 && (
+          <span class="product-stock-badge">OUT OF STOCK</span>
+        )}
       </div>
 
-    </section>
+      <div class="product-info">
+
+        <span class="product-category">
+          {product.data.category}
+        </span>
+
+        <h3>{product.data.name}</h3>
+
+        <p class="product-description">
+          {product.data.description}
+        </p>
+
+        <div class="product-price">
+          KES {product.data.price.toLocaleString("en-KE")}
+        </div>
+
+        <div class="product-availability">
+          {product.data.stockQuantity > 0
+            ? "IN STOCK"
+            : "CURRENTLY UNAVAILABLE"}
+        </div>
+
+        <div class="product-view-button">
+          VIEW PRODUCT
+          <span>→</span>
+        </div>
+
+      </div>
+    </article>
+  </a>
+))}
+
+
+    </div>
+
+    <div id="no-products-message" class="collection-note">
+      {products.length === 0
+        ? "Our product collection is being prepared. Check back soon."
+        : "No products match your search. Try another search or category."}
+    </div>
 
   </section>
 
 
-  <!-- TEMPORARY SUPPORT US SECTION -->
+  <!-- SUPPORT US SECTION -->
   <section class="support-section">
 
     <div class="support-content">
@@ -189,5 +238,76 @@ const hero = fanShop.hero;
     </div>
 
   </section>
+
+  <!-- PRODUCT SEARCH, FILTER AND SORT -->
+  <script>
+  const searchInput = document.querySelector("#product-search") as HTMLInputElement;
+  const categoryFilter = document.querySelector("#category-filter") as HTMLSelectElement;
+  const sortSelect = document.querySelector("#sort-products") as HTMLSelectElement;
+  const productGrid = document.querySelector("#product-grid") as HTMLDivElement;
+  const noProductsMessage = document.querySelector("#no-products-message") as HTMLDivElement;
+
+  const productCards = Array.from(
+    document.querySelectorAll<HTMLElement>("[data-product-card]")
+  );
+
+  function updateProducts() {
+    const searchTerm = searchInput.value.trim().toLowerCase();
+    const selectedCategory = categoryFilter.value;
+
+    let visibleProducts = productCards.filter((card) => {
+      const name = card.dataset.name ?? "";
+      const category = card.dataset.category ?? "";
+
+      const matchesSearch = name.includes(searchTerm);
+
+      const matchesCategory =
+        selectedCategory === "all" ||
+        category === selectedCategory;
+
+      const isVisible = matchesSearch && matchesCategory;
+
+      card.hidden = !isVisible;
+
+      return isVisible;
+    });
+
+    const sortValue = sortSelect.value;
+
+    visibleProducts.sort((a, b) => {
+      if (sortValue === "price-low") {
+        return Number(a.dataset.price) - Number(b.dataset.price);
+      }
+
+      if (sortValue === "price-high") {
+        return Number(b.dataset.price) - Number(a.dataset.price);
+      }
+
+      if (sortValue === "name") {
+        return (a.dataset.name ?? "").localeCompare(
+          b.dataset.name ?? ""
+        );
+      }
+
+      return (
+        Number(b.dataset.featured === "true") -
+        Number(a.dataset.featured === "true")
+      );
+    });
+
+    visibleProducts.forEach((card) => {
+      productGrid.appendChild(card);
+    });
+
+    noProductsMessage.hidden = visibleProducts.length > 0;
+  }
+
+  searchInput.addEventListener("input", updateProducts);
+  categoryFilter.addEventListener("change", updateProducts);
+  sortSelect.addEventListener("change", updateProducts);
+
+  updateProducts();
+</script>
+
 
 </BaseLayout>
