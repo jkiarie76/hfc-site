@@ -140,9 +140,25 @@ const inStock = product.data.stockQuantity > 0;
           />
         </div>
 
-        <a href="/fan-shop" class="product-back-button">
-          ← BACK TO FAN SHOP
-        </a>
+        <button
+            type="button"
+            id="add-to-cart-button"
+            class="product-add-cart-button"
+            disabled={!inStock}
+            data-product-id={product.id}
+            data-product-name={product.data.name}
+            data-product-price={product.data.price}
+            data-product-image={product.data.image}
+            data-product-stock={product.data.stockQuantity}
+            >
+            ADD TO CART <span>→</span>
+            </button>
+
+            <p id="cart-feedback" class="cart-feedback" aria-live="polite"></p>
+
+            <a href="/fan-shop" class="product-back-button">
+            ← CONTINUE SHOPPING
+            </a>
 
         {product.data.sku && (
           <p class="product-sku">PRODUCT CODE: {product.data.sku}</p>
@@ -181,6 +197,108 @@ const inStock = product.data.stockQuantity > 0;
         });
       });
     }
+    const addToCartButton =
+    document.querySelector<HTMLButtonElement>("#add-to-cart-button");
+
+    const cartFeedback =
+    document.querySelector<HTMLParagraphElement>("#cart-feedback");
+
+    const sizeSelect =
+    document.querySelector<HTMLSelectElement>("#product-size");
+
+    const colourSelect =
+    document.querySelector<HTMLSelectElement>("#product-colour");
+
+    const quantityInput =
+    document.querySelector<HTMLInputElement>("#product-quantity");
+
+    addToCartButton?.addEventListener("click", () => {
+    if (!addToCartButton || !cartFeedback || !quantityInput) return;
+
+    const size = sizeSelect?.value ?? "";
+    const colour = colourSelect?.value ?? "";
+    const quantity = Number(quantityInput.value);
+
+    const productId = addToCartButton.dataset.productId ?? "";
+    const productName = addToCartButton.dataset.productName ?? "";
+    const productPrice = Number(addToCartButton.dataset.productPrice);
+    const productImage = addToCartButton.dataset.productImage ?? "";
+    const stock = Number(addToCartButton.dataset.productStock);
+
+    if (sizeSelect && !size) {
+        cartFeedback.textContent = "Please select a size.";
+        return;
+    }
+
+    if (colourSelect && !colour) {
+        cartFeedback.textContent = "Please select a colour.";
+        return;
+    }
+
+    if (!Number.isInteger(quantity) || quantity < 1) {
+        cartFeedback.textContent = "Please enter a valid quantity.";
+        return;
+    }
+
+    if (quantity > stock) {
+        cartFeedback.textContent = `Only ${stock} items are available.`;
+        return;
+    }
+
+    const cartKey = "homecityCart";
+
+    type CartItem = {
+        productId: string;
+        name: string;
+        price: number;
+        image: string;
+        size: string;
+        colour: string;
+        quantity: number;
+        stock: number;
+    };
+
+    let cart: CartItem[] = [];
+
+    try {
+        cart = JSON.parse(localStorage.getItem(cartKey) || "[]");
+        if (!Array.isArray(cart)) cart = [];
+    } catch {
+        cart = [];
+    }
+
+    const existingItem = cart.find(
+        (item) =>
+        item.productId === productId &&
+        item.size === size &&
+        item.colour === colour
+    );
+
+    if (existingItem) {
+        if (existingItem.quantity + quantity > stock) {
+        cartFeedback.textContent =
+            `You already have this item in your cart. Only ${stock} are available.`;
+        return;
+        }
+
+        existingItem.quantity += quantity;
+    } else {
+        cart.push({
+        productId,
+        name: productName,
+        price: productPrice,
+        image: productImage,
+        size,
+        colour,
+        quantity,
+        stock,
+        });
+    }
+
+    localStorage.setItem(cartKey, JSON.stringify(cart));
+
+    cartFeedback.textContent = "Product successfully added to your cart!";
+    });
   </script>
 
 </BaseLayout>
@@ -404,4 +522,43 @@ const inStock = product.data.stockQuantity > 0;
       height: 70px;
     }
   }
+
+    .product-add-cart-button {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 17px 20px;
+    margin-top: 25px;
+    border: none;
+    background: var(--primary-yellow);
+    color: var(--pitch-black);
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: 1.2px;
+    cursor: pointer;
+    transition: background 0.25s ease;
+    }
+
+    .product-add-cart-button:hover {
+    background: #ffffff;
+    }
+
+    .product-add-cart-button:disabled {
+    background: #555555;
+    color: #cccccc;
+    cursor: not-allowed;
+    }
+
+    .product-add-cart-button span {
+    font-size: 20px;
+    }
+
+    .cart-feedback {
+    min-height: 20px;
+    margin-top: 12px;
+    color: #8fcf9b;
+    font-size: 13px;
+    font-weight: 600;
+    }
 </style>

@@ -1,0 +1,493 @@
+
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  title="Shopping Cart | Homecity FC"
+  description="Review your Homecity FC Fan Shop shopping cart."
+>
+  <main class="cart-page">
+    <div class="cart-container">
+      <div class="cart-heading">
+        <span>HOMECITY FC / FAN SHOP</span>
+        <h1>YOUR SHOPPING CART<span>.</span></h1>
+        <p>Review your selected items before proceeding to checkout.</p>
+      </div>
+
+      <div class="cart-layout">
+        <section class="cart-items-section">
+          <div class="cart-section-heading">
+            <h2>SHOPPING ITEMS</h2>
+            <a href="/fan-shop">CONTINUE SHOPPING →</a>
+          </div>
+
+          <div id="cart-items"></div>
+
+          <div id="empty-cart" hidden>
+            <div class="empty-cart-icon">🛒</div>
+            <h2>Your cart is empty</h2>
+            <p>You haven't added any products yet.</p>
+            <a href="/fan-shop" class="shop-button">EXPLORE FAN SHOP →</a>
+          </div>
+        </section>
+
+        <aside class="cart-summary">
+          <h2>ORDER SUMMARY</h2>
+
+          <div class="summary-row">
+            <span>Subtotal</span>
+            <strong id="cart-subtotal">KES 0</strong>
+          </div>
+
+          <div class="summary-row">
+            <span>Delivery</span>
+            <span>Calculated at checkout</span>
+          </div>
+
+          <div class="summary-divider"></div>
+
+          <div class="summary-row summary-total">
+            <strong>Total</strong>
+            <strong id="cart-total">KES 0</strong>
+          </div>
+
+          <button id="checkout-button" disabled>
+            PROCEED TO CHECKOUT →
+          </button>
+
+          <p class="checkout-note">
+            Delivery charges will be confirmed during checkout.
+          </p>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    type CartItem = {
+      productId: string;
+      name: string;
+      price: number;
+      image: string;
+      size: string;
+      colour: string;
+      quantity: number;
+      stock: number;
+    };
+
+    const cartItemsContainer =
+      document.querySelector<HTMLDivElement>("#cart-items");
+
+    const emptyCart =
+      document.querySelector<HTMLDivElement>("#empty-cart");
+
+    const subtotalElement =
+      document.querySelector<HTMLElement>("#cart-subtotal");
+
+    const totalElement =
+      document.querySelector<HTMLElement>("#cart-total");
+
+    const checkoutButton =
+      document.querySelector<HTMLButtonElement>("#checkout-button");
+
+    const cartKey = "homecityCart";
+
+    function getCart(): CartItem[] {
+      try {
+        const stored = JSON.parse(localStorage.getItem(cartKey) || "[]");
+        return Array.isArray(stored) ? stored : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveCart(cart: CartItem[]) {
+      localStorage.setItem(cartKey, JSON.stringify(cart));
+    }
+
+    function formatPrice(price: number) {
+      return `KES ${price.toLocaleString("en-KE")}`;
+    }
+
+    function renderCart() {
+      if (
+        !cartItemsContainer ||
+        !emptyCart ||
+        !subtotalElement ||
+        !totalElement ||
+        !checkoutButton
+      ) return;
+
+      const cart = getCart();
+
+      cartItemsContainer.innerHTML = "";
+
+      if (cart.length === 0) {
+        emptyCart.hidden = false;
+        cartItemsContainer.hidden = true;
+        checkoutButton.disabled = true;
+        subtotalElement.textContent = formatPrice(0);
+        totalElement.textContent = formatPrice(0);
+        return;
+      }
+
+      emptyCart.hidden = true;
+      cartItemsContainer.hidden = false;
+      checkoutButton.disabled = false;
+
+      let subtotal = 0;
+
+      cart.forEach((item, index) => {
+        subtotal += item.price * item.quantity;
+
+        const article = document.createElement("article");
+        article.className = "cart-item";
+
+        const image = document.createElement("img");
+        image.className = "cart-item-image";
+        image.src = item.image;
+        image.alt = item.name;
+
+        const details = document.createElement("div");
+        details.className = "cart-item-details";
+
+        const name = document.createElement("h3");
+        name.textContent = item.name;
+
+        const options = document.createElement("p");
+        options.textContent =
+          `Size: ${item.size || "N/A"} | Colour: ${item.colour || "N/A"}`;
+
+        const price = document.createElement("strong");
+        price.className = "cart-item-price";
+        price.textContent = formatPrice(item.price);
+
+        const quantityControls = document.createElement("div");
+        quantityControls.className = "quantity-controls";
+
+        const decrease = document.createElement("button");
+        decrease.type = "button";
+        decrease.textContent = "−";
+        decrease.dataset.action = "decrease";
+        decrease.dataset.index = String(index);
+        decrease.setAttribute("aria-label", "Decrease quantity");
+
+        const quantity = document.createElement("span");
+        quantity.textContent = String(item.quantity);
+
+        const increase = document.createElement("button");
+        increase.type = "button";
+        increase.textContent = "+";
+        increase.dataset.action = "increase";
+        increase.dataset.index = String(index);
+        increase.setAttribute("aria-label", "Increase quantity");
+        increase.disabled = item.quantity >= item.stock;
+
+        quantityControls.append(decrease, quantity, increase);
+
+        const remove = document.createElement("button");
+        remove.type = "button";
+        remove.className = "remove-item";
+        remove.textContent = "REMOVE";
+        remove.dataset.action = "remove";
+        remove.dataset.index = String(index);
+
+        details.append(name, options, price, quantityControls, remove);
+        article.append(image, details);
+        cartItemsContainer.appendChild(article);
+      });
+
+      subtotalElement.textContent = formatPrice(subtotal);
+      totalElement.textContent = formatPrice(subtotal);
+    }
+
+    cartItemsContainer?.addEventListener("click", (event) => {
+      const target = event.target;
+
+      if (!(target instanceof HTMLButtonElement)) return;
+
+      const action = target.dataset.action;
+      const index = Number(target.dataset.index);
+
+      if (!action || !Number.isInteger(index)) return;
+
+      const cart = getCart();
+      const item = cart[index];
+
+      if (!item) return;
+
+      if (action === "increase" && item.quantity < item.stock) {
+        item.quantity += 1;
+      }
+
+      if (action === "decrease") {
+        item.quantity -= 1;
+
+        if (item.quantity <= 0) {
+          cart.splice(index, 1);
+        }
+      }
+
+      if (action === "remove") {
+        cart.splice(index, 1);
+      }
+
+      saveCart(cart);
+      renderCart();
+    });
+
+    renderCart();
+  </script>
+</BaseLayout>
+
+<style>
+  .cart-page {
+    min-height: 650px;
+    padding: 70px 8% 100px;
+    background: var(--carbon-gray);
+    color: var(--text-light);
+  }
+
+  .cart-container {
+    max-width: 1250px;
+    margin: auto;
+  }
+
+  .cart-heading {
+    margin-bottom: 55px;
+  }
+
+  .cart-heading > span {
+    color: var(--primary-yellow);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+  }
+
+  .cart-heading h1 {
+    margin: 15px 0;
+    font-size: clamp(30px, 4vw, 48px);
+    font-weight: 900;
+  }
+
+  .cart-heading h1 span {
+    color: var(--primary-yellow);
+  }
+
+  .cart-heading p,
+  .checkout-note {
+    color: var(--text-muted);
+    font-size: 13px;
+    line-height: 1.7;
+  }
+
+  .cart-layout {
+    display: grid;
+    grid-template-columns: 1.6fr 0.8fr;
+    gap: 45px;
+    align-items: start;
+  }
+
+  .cart-section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+  }
+
+  .cart-section-heading h2,
+  .cart-summary h2 {
+    font-size: 14px;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+  }
+
+  .cart-section-heading a {
+    color: var(--primary-yellow);
+    font-size: 10px;
+    font-weight: 800;
+    text-decoration: none;
+  }
+
+  .cart-item {
+    display: flex;
+    gap: 22px;
+    padding: 22px 0;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .cart-item-image {
+    width: 125px;
+    height: 125px;
+    object-fit: cover;
+    background: #111;
+  }
+
+  .cart-item-details {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .cart-item-details h3 {
+    margin: 0 0 10px;
+    font-size: 16px;
+  }
+
+  .cart-item-details p {
+    color: var(--text-muted);
+    font-size: 12px;
+  }
+
+  .cart-item-price {
+    display: block;
+    margin: 12px 0;
+    color: var(--primary-yellow);
+  }
+
+  .quantity-controls {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+  }
+
+  .quantity-controls button {
+    width: 30px;
+    height: 30px;
+    border: 1px solid var(--border-subtle);
+    background: #1e1e1e;
+    color: var(--text-light);
+    cursor: pointer;
+  }
+
+  .quantity-controls button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+
+  .remove-item {
+    margin-top: 12px;
+    padding: 0;
+    border: none;
+    background: none;
+    color: #e17b7b;
+    font-size: 10px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  .cart-summary {
+    padding: 28px;
+    background: var(--card-bg);
+    border: 1px solid var(--border-subtle);
+  }
+
+  .summary-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    margin: 22px 0;
+    color: var(--text-muted);
+    font-size: 12px;
+  }
+
+  .summary-row strong {
+    color: var(--text-light);
+  }
+
+  .summary-divider {
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  .summary-total {
+    font-size: 16px;
+  }
+
+  .summary-total strong:last-child {
+    color: var(--primary-yellow);
+  }
+
+  #checkout-button,
+  .shop-button {
+    display: block;
+    width: 100%;
+    padding: 17px;
+    border: none;
+    background: var(--primary-yellow);
+    color: var(--pitch-black);
+    font-size: 11px;
+    font-weight: 900;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  #checkout-button:disabled {
+    background: #555;
+    color: #ccc;
+    cursor: not-allowed;
+  }
+
+  .checkout-note {
+    margin-top: 15px;
+    font-size: 11px;
+  }
+
+  #empty-cart {
+    padding: 55px 20px;
+    text-align: center;
+    background: var(--card-bg);
+    border: 1px solid var(--border-subtle);
+  }
+
+  #empty-cart h2 {
+    font-size: 22px;
+  }
+
+  #empty-cart p {
+    color: var(--text-muted);
+    font-size: 13px;
+  }
+
+  .empty-cart-icon {
+    font-size: 35px;
+  }
+
+  .shop-button {
+    width: auto;
+    display: inline-block;
+    margin-top: 20px;
+  }
+
+  @media (max-width: 850px) {
+    .cart-layout {
+      grid-template-columns: 1fr;
+      gap: 35px;
+    }
+  }
+
+  @media (max-width: 550px) {
+    .cart-page {
+      padding: 45px 5% 70px;
+    }
+
+    .cart-item {
+      gap: 14px;
+    }
+
+    .cart-item-image {
+      width: 95px;
+      height: 110px;
+    }
+
+    .cart-summary {
+      padding: 22px;
+    }
+
+    .cart-section-heading {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+  }
+</style>
