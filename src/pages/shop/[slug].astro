@@ -156,6 +156,10 @@ const inStock = product.data.stockQuantity > 0;
 
             <p id="cart-feedback" class="cart-feedback" aria-live="polite"></p>
 
+            <a href="/cart" id="view-cart-button" class="view-cart-button" hidden>
+            VIEW CART <span>→</span>
+            </a>
+
             <a href="/fan-shop" class="product-back-button">
             ← CONTINUE SHOPPING
             </a>
@@ -299,6 +303,13 @@ const inStock = product.data.stockQuantity > 0;
     window.dispatchEvent(new Event("cartUpdated"));
 
     cartFeedback.textContent = "Product successfully added to your cart!";
+
+    const viewCartButton =
+    document.querySelector<HTMLAnchorElement>("#view-cart-button");
+
+    if (viewCartButton) {
+    viewCartButton.hidden = false;
+    }
     });
   </script>
 
@@ -562,4 +573,33 @@ const inStock = product.data.stockQuantity > 0;
     font-size: 13px;
     font-weight: 600;
     }
+    .view-cart-button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  margin-top: 12px;
+  padding: 16px 20px;
+  border: 1px solid var(--primary-yellow);
+  color: var(--primary-yellow);
+  background: transparent;
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 1.2px;
+  text-decoration: none;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+.view-cart-button:hover {
+  background: var(--primary-yellow);
+  color: var(--pitch-black);
+}
+
+.view-cart-button span {
+  font-size: 20px;
+}
+
+.view-cart-button[hidden] {
+  display: none;
+}
 </style>
