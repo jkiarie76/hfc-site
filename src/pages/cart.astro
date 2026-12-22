@@ -9,6 +9,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 >
   <main class="cart-page">
     <div class="cart-container">
+
       <div class="cart-heading">
         <span>HOMECITY FC / FAN SHOP</span>
         <h1>YOUR SHOPPING CART<span>.</span></h1>
@@ -16,6 +17,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
       </div>
 
       <div class="cart-layout">
+
         <section class="cart-items-section">
           <div class="cart-section-heading">
             <h2>SHOPPING ITEMS</h2>
@@ -28,7 +30,9 @@ import BaseLayout from "../layouts/BaseLayout.astro";
             <div class="empty-cart-icon">🛒</div>
             <h2>Your cart is empty</h2>
             <p>You haven't added any products yet.</p>
-            <a href="/fan-shop" class="shop-button">EXPLORE FAN SHOP →</a>
+            <a href="/fan-shop" class="shop-button">
+              EXPLORE FAN SHOP →
+            </a>
           </div>
         </section>
 
@@ -60,6 +64,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
             Delivery charges will be confirmed during checkout.
           </p>
         </aside>
+
       </div>
     </div>
   </main>
@@ -95,7 +100,10 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 
     function getCart(): CartItem[] {
       try {
-        const stored = JSON.parse(localStorage.getItem(cartKey) || "[]");
+        const stored = JSON.parse(
+          localStorage.getItem(cartKey) || "[]"
+        );
+
         return Array.isArray(stored) ? stored : [];
       } catch {
         return [];
@@ -122,13 +130,16 @@ import BaseLayout from "../layouts/BaseLayout.astro";
       const cart = getCart();
 
       cartItemsContainer.innerHTML = "";
-    window.dispatchEvent(new Event("cartUpdated"));
+
       if (cart.length === 0) {
         emptyCart.hidden = false;
         cartItemsContainer.hidden = true;
         checkoutButton.disabled = true;
+
         subtotalElement.textContent = formatPrice(0);
         totalElement.textContent = formatPrice(0);
+
+        window.dispatchEvent(new Event("cartUpdated"));
         return;
       }
 
@@ -163,6 +174,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
         price.className = "cart-item-price";
         price.textContent = formatPrice(item.price);
 
+        // QUANTITY CONTROLS
         const quantityControls = document.createElement("div");
         quantityControls.className = "quantity-controls";
 
@@ -175,6 +187,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 
         const quantity = document.createElement("span");
         quantity.textContent = String(item.quantity);
+        quantity.setAttribute("aria-label", `Quantity ${item.quantity}`);
 
         const increase = document.createElement("button");
         increase.type = "button";
@@ -186,22 +199,34 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 
         quantityControls.append(decrease, quantity, increase);
 
+        // REMOVE ITEM BUTTON
         const remove = document.createElement("button");
         remove.type = "button";
         remove.className = "remove-item";
-        remove.textContent = "REMOVE";
+        remove.textContent = "REMOVE ITEM";
         remove.dataset.action = "remove";
         remove.dataset.index = String(index);
+        remove.setAttribute("aria-label", `Remove ${item.name} from cart`);
 
-        details.append(name, options, price, quantityControls, remove);
+        details.append(
+          name,
+          options,
+          price,
+          quantityControls,
+          remove
+        );
+
         article.append(image, details);
         cartItemsContainer.appendChild(article);
       });
 
       subtotalElement.textContent = formatPrice(subtotal);
       totalElement.textContent = formatPrice(subtotal);
+
+      window.dispatchEvent(new Event("cartUpdated"));
     }
 
+    // HANDLE CART ACTIONS
     cartItemsContainer?.addEventListener("click", (event) => {
       const target = event.target;
 
@@ -235,7 +260,6 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 
       saveCart(cart);
       renderCart();
-      window.dispatchEvent(new Event("cartUpdated"));
     });
 
     renderCart();
@@ -254,6 +278,8 @@ import BaseLayout from "../layouts/BaseLayout.astro";
     max-width: 1250px;
     margin: auto;
   }
+
+  /* PAGE HEADING */
 
   .cart-heading {
     margin-bottom: 55px;
@@ -283,6 +309,8 @@ import BaseLayout from "../layouts/BaseLayout.astro";
     line-height: 1.7;
   }
 
+  /* CART LAYOUT */
+
   .cart-layout {
     display: grid;
     grid-template-columns: 1.6fr 0.8fr;
@@ -310,7 +338,14 @@ import BaseLayout from "../layouts/BaseLayout.astro";
     font-size: 10px;
     font-weight: 800;
     text-decoration: none;
+    transition: color 0.25s ease;
   }
+
+  .cart-section-heading a:hover {
+    color: white;
+  }
+
+  /* CART ITEMS */
 
   .cart-item {
     display: flex;
@@ -347,36 +382,87 @@ import BaseLayout from "../layouts/BaseLayout.astro";
     color: var(--primary-yellow);
   }
 
+  /* QUANTITY CONTROLS */
+
   .quantity-controls {
     display: flex;
     align-items: center;
-    gap: 15px;
+    gap: 0;
+    width: fit-content;
+    margin-top: 15px;
+    border: 1px solid var(--border-subtle);
+    background: #111111;
   }
 
   .quantity-controls button {
-    width: 30px;
-    height: 30px;
-    border: 1px solid var(--border-subtle);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 40px;
+    border: none;
     background: #1e1e1e;
-    color: var(--text-light);
+    color: var(--primary-yellow);
+    font-size: 21px;
+    font-weight: 700;
     cursor: pointer;
+    transition: background 0.25s ease, color 0.25s ease;
+  }
+
+  .quantity-controls button:hover:not(:disabled) {
+    background: var(--primary-yellow);
+    color: var(--pitch-black);
+  }
+
+  .quantity-controls button:focus-visible,
+  .remove-item:focus-visible {
+    outline: 2px solid var(--primary-yellow);
+    outline-offset: 3px;
   }
 
   .quantity-controls button:disabled {
-    opacity: 0.4;
+    opacity: 0.35;
     cursor: not-allowed;
   }
 
+  .quantity-controls span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 45px;
+    height: 40px;
+    color: var(--text-light);
+    font-size: 14px;
+    font-weight: 800;
+    border-left: 1px solid var(--border-subtle);
+    border-right: 1px solid var(--border-subtle);
+  }
+
+  /* REMOVE ITEM */
+
   .remove-item {
-    margin-top: 12px;
-    padding: 0;
-    border: none;
-    background: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 14px;
+    padding: 8px 12px;
+    border: 1px solid rgba(225, 123, 123, 0.25);
+    border-radius: 3px;
+    background: rgba(225, 123, 123, 0.07);
     color: #e17b7b;
     font-size: 10px;
     font-weight: 800;
+    letter-spacing: 0.8px;
     cursor: pointer;
+    transition: background 0.25s ease, color 0.25s ease;
   }
+
+  .remove-item:hover {
+    background: #e17b7b;
+    color: #0d0d0d;
+  }
+
+  /* ORDER SUMMARY */
 
   .cart-summary {
     padding: 28px;
@@ -422,6 +508,12 @@ import BaseLayout from "../layouts/BaseLayout.astro";
     text-align: center;
     text-decoration: none;
     cursor: pointer;
+    transition: background 0.25s ease;
+  }
+
+  #checkout-button:hover:not(:disabled),
+  .shop-button:hover {
+    background: white;
   }
 
   #checkout-button:disabled {
@@ -434,6 +526,8 @@ import BaseLayout from "../layouts/BaseLayout.astro";
     margin-top: 15px;
     font-size: 11px;
   }
+
+  /* EMPTY CART */
 
   #empty-cart {
     padding: 55px 20px;
@@ -460,6 +554,8 @@ import BaseLayout from "../layouts/BaseLayout.astro";
     display: inline-block;
     margin-top: 20px;
   }
+
+  /* RESPONSIVE DESIGN */
 
   @media (max-width: 850px) {
     .cart-layout {
@@ -489,6 +585,20 @@ import BaseLayout from "../layouts/BaseLayout.astro";
     .cart-section-heading {
       align-items: flex-start;
       flex-direction: column;
+    }
+
+    .cart-item-details h3 {
+      font-size: 14px;
+    }
+
+    .quantity-controls button {
+      width: 38px;
+      height: 38px;
+    }
+
+    .quantity-controls span {
+      min-width: 38px;
+      height: 38px;
     }
   }
 </style>
