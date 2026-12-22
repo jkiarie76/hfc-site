@@ -1,6 +1,7 @@
 
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { calculateDelivery } from "../lib/delivery/pricing";
 ---
 
 <BaseLayout
@@ -192,29 +193,30 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 
                 <div class="form-group">
                   <label for="pickup-location">
-                    Preferred Pickup Town / Area *
+                    Pickup County *
                   </label>
 
                   <input
                     type="text"
                     id="pickup-location"
                     name="pickupLocation"
-                    placeholder="e.g. Thika, Nairobi CBD"
+                    placeholder="e.g. Kiambu"
                   />
                 </div>
 
                 <p>
-                  Available pickup locations will be retrieved from
-                  the courier when we integrate the delivery service.
+                  Enter the county where you would prefer to collect your
+                  order. Specific pickup locations will be available after
+                  courier integration.
                 </p>
 
               </div>
 
               <div class="delivery-notice">
                 <span class="notice-icon">i</span>
-                <p>
-                  Delivery charges will be determined by your delivery
-                  location and confirmed before payment.
+                <p id="delivery-notice-text">
+                  Enter your delivery county to calculate your delivery zone.
+                  Final delivery charges will be confirmed before payment.
                 </p>
               </div>
 
@@ -269,7 +271,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 
           <div class="summary-row">
             <span>Delivery</span>
-            <span id="checkout-delivery">To be confirmed</span>
+            <span id="checkout-delivery">Awaiting quote</span>
           </div>
 
           <div class="summary-row">
@@ -313,6 +315,8 @@ import BaseLayout from "../layouts/BaseLayout.astro";
   </main>
 
   <script>
+    import { calculateDelivery } from "../lib/delivery/pricing";
+
     type CartItem = {
       productId: string;
       name: string;
@@ -335,8 +339,38 @@ import BaseLayout from "../layouts/BaseLayout.astro";
     const totalElement =
       document.querySelector<HTMLElement>("#checkout-total");
 
+    const deliveryElement =
+      document.querySelector<HTMLElement>("#checkout-delivery");
+
+    const deliveryNotice =
+      document.querySelector<HTMLElement>("#delivery-notice-text");
+
     const checkoutForm =
       document.querySelector<HTMLFormElement>("#checkout-form");
+
+    const countyInput =
+      document.querySelector<HTMLInputElement>("#county");
+
+    const pickupLocationInput =
+      document.querySelector<HTMLInputElement>("#pickup-location");
+
+    const deliveryOptions =
+      document.querySelectorAll<HTMLInputElement>(
+        'input[name="deliveryMethod"]'
+      );
+
+    const pickupFields =
+      document.querySelector<HTMLDivElement>("#pickup-fields");
+
+    const addressFields = [
+      countyInput,
+      document.querySelector<HTMLInputElement>("#town"),
+      document.querySelector<HTMLInputElement>("#estate"),
+      document.querySelector<HTMLInputElement>("#address"),
+    ];
+
+    const paymentButton =
+      document.querySelector<HTMLButtonElement>("#payment-button");
 
     function getCart(): CartItem[] {
       try {
@@ -352,6 +386,79 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 
     function formatPrice(price: number) {
       return `KES ${price.toLocaleString("en-KE")}`;
+    }
+
+    function getSelectedDeliveryMethod(): "doorstep" | "pickup" {
+      const selected =
+        document.querySelector<HTMLInputElement>(
+          'input[name="deliveryMethod"]:checked'
+        );
+
+      return selected?.value === "pickup" ? "pickup" : "doorstep";
+    }
+
+    function updateDeliveryPricing() {
+      if (!deliveryElement || !totalElement || !subtotalElement) return;
+
+      const cart = getCart();
+
+      const subtotal = cart.reduce(
+        (sum, item) => sum + item.price * item.quantity,
+        0
+      );
+
+      const method = getSelectedDeliveryMethod();
+
+      const county =
+        method === "pickup"
+          ? pickupLocationInput?.value.trim() || ""
+          : countyInput?.value.trim() || "";
+
+      if (!county) {
+        deliveryElement.textContent = "Enter county";
+        totalElement.textContent = "Awaiting delivery details";
+
+        if (deliveryNotice) {
+          deliveryNotice.textContent =
+            "Enter your delivery county to identify your delivery zone.";
+        }
+
+        return;
+      }
+
+      const quote = calculateDelivery(county, method);
+
+      if (!quote.available || quote.fee === null) {
+        deliveryElement.textContent = "Location not supported";
+        totalElement.textContent = "Awaiting delivery quote";
+
+        if (deliveryNotice) {
+          deliveryNotice.textContent =
+            "We cannot identify this county. Please check the spelling or contact us for assistance.";
+        }
+
+        return;
+      }
+
+      if (!quote.confirmed) {
+        deliveryElement.textContent = "Awaiting confirmation";
+        totalElement.textContent = "Awaiting delivery quote";
+
+        if (deliveryNotice) {
+          deliveryNotice.textContent =
+            `Your location is within the ${quote.zone} delivery zone. The delivery charge will be confirmed before payment.`;
+        }
+
+        return;
+      }
+
+      deliveryElement.textContent = formatPrice(quote.fee);
+      totalElement.textContent = formatPrice(subtotal + quote.fee);
+
+      if (deliveryNotice) {
+        deliveryNotice.textContent =
+          `Delivery zone: ${quote.zone}. Your provisional delivery fee is ${formatPrice(quote.fee)}. Final charges must be verified before payment.`;
+      }
     }
 
     function renderCheckout() {
@@ -372,19 +479,16 @@ import BaseLayout from "../layouts/BaseLayout.astro";
         subtotalElement.textContent = formatPrice(0);
         totalElement.textContent = formatPrice(0);
 
-        const paymentButton =
-          document.querySelector<HTMLButtonElement>("#payment-button");
+        if (deliveryElement) {
+          deliveryElement.textContent = "Awaiting quote";
+        }
 
         if (paymentButton) paymentButton.disabled = true;
 
         return;
       }
 
-      let subtotal = 0;
-
       cart.forEach((item) => {
-        subtotal += item.price * item.quantity;
-
         const itemElement = document.createElement("div");
         itemElement.className = "checkout-item";
 
@@ -412,48 +516,28 @@ import BaseLayout from "../layouts/BaseLayout.astro";
         price.textContent = formatPrice(item.price * item.quantity);
 
         itemElement.append(image, details, price);
-
         itemsContainer.appendChild(itemElement);
       });
 
-      subtotalElement.textContent = formatPrice(subtotal);
-      totalElement.textContent = formatPrice(subtotal);
-    }
-
-    // DELIVERY METHOD SELECTION
-
-    const deliveryOptions =
-      document.querySelectorAll<HTMLInputElement>(
-        'input[name="deliveryMethod"]'
+      const subtotal = cart.reduce(
+        (sum, item) => sum + item.price * item.quantity,
+        0
       );
 
-    const pickupFields =
-      document.querySelector<HTMLDivElement>("#pickup-fields");
+      subtotalElement.textContent = formatPrice(subtotal);
 
-    const pickupLocation =
-      document.querySelector<HTMLInputElement>("#pickup-location");
-
-    const addressFields = [
-      document.querySelector<HTMLInputElement>("#county"),
-      document.querySelector<HTMLInputElement>("#town"),
-      document.querySelector<HTMLInputElement>("#estate"),
-      document.querySelector<HTMLInputElement>("#address"),
-    ];
+      updateDeliveryPricing();
+    }
 
     function updateDeliveryMethod() {
-      const selected =
-        document.querySelector<HTMLInputElement>(
-          'input[name="deliveryMethod"]:checked'
-        );
-
-      const isPickup = selected?.value === "pickup";
+      const isPickup = getSelectedDeliveryMethod() === "pickup";
 
       if (pickupFields) {
         pickupFields.hidden = !isPickup;
       }
 
-      if (pickupLocation) {
-        pickupLocation.required = isPickup;
+      if (pickupLocationInput) {
+        pickupLocationInput.required = isPickup;
       }
 
       addressFields.forEach((field) => {
@@ -462,18 +546,26 @@ import BaseLayout from "../layouts/BaseLayout.astro";
         field.required = !isPickup;
         field.disabled = isPickup;
       });
+
+      updateDeliveryPricing();
     }
 
     deliveryOptions.forEach((option) => {
       option.addEventListener("change", updateDeliveryMethod);
     });
 
-    updateDeliveryMethod();
+    countyInput?.addEventListener("input", updateDeliveryPricing);
+
+    pickupLocationInput?.addEventListener(
+      "input",
+      updateDeliveryPricing
+    );
 
     checkoutForm?.addEventListener("submit", (event) => {
       event.preventDefault();
     });
 
+    updateDeliveryMethod();
     renderCheckout();
 
     window.addEventListener("storage", (event) => {
