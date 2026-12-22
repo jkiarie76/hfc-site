@@ -122,7 +122,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
       const cart = getCart();
 
       cartItemsContainer.innerHTML = "";
-
+    window.dispatchEvent(new Event("cartUpdated"));
       if (cart.length === 0) {
         emptyCart.hidden = false;
         cartItemsContainer.hidden = true;
@@ -235,6 +235,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 
       saveCart(cart);
       renderCart();
+      window.dispatchEvent(new Event("cartUpdated"));
     });
 
     renderCart();

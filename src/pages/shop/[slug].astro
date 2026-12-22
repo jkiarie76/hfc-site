@@ -296,6 +296,7 @@ const inStock = product.data.stockQuantity > 0;
     }
 
     localStorage.setItem(cartKey, JSON.stringify(cart));
+    window.dispatchEvent(new Event("cartUpdated"));
 
     cartFeedback.textContent = "Product successfully added to your cart!";
     });

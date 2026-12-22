@@ -101,6 +101,24 @@ const aboutIsActive = navigation
   ))}
 </nav>
 
+<!-- Shopping Cart -->
+<a href="/cart" class="header-cart" aria-label="View shopping cart">
+  <svg
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    aria-hidden="true"
+  >
+    <circle cx="9" cy="21" r="1"></circle>
+    <circle cx="20" cy="21" r="1"></circle>
+    <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+  </svg>
+
+  <span class="cart-count" id="header-cart-count">0</span>
+</a>
 
   </div>
 </header>
@@ -128,6 +146,34 @@ const aboutIsActive = navigation
 
     dropdownToggle.setAttribute("aria-expanded", String(Boolean(isOpen)));
   });
+
+  const cartCount = document.querySelector("#header-cart-count");
+
+function updateHeaderCartCount() {
+  if (!cartCount) return;
+
+  try {
+    const cart = JSON.parse(localStorage.getItem("homecityCart") || "[]");
+
+    const totalItems = Array.isArray(cart)
+      ? cart.reduce((total, item) => {
+          return total + (Number(item.quantity) || 0);
+        }, 0)
+      : 0;
+
+    cartCount.textContent = String(totalItems);
+    cartCount.classList.toggle("has-items", totalItems > 0);
+  } catch {
+    cartCount.textContent = "0";
+    cartCount.classList.remove("has-items");
+  }
+}
+
+updateHeaderCartCount();
+
+window.addEventListener("storage", updateHeaderCartCount);
+
+window.addEventListener("cartUpdated", updateHeaderCartCount);
 </script>
 
 <style>
@@ -433,4 +479,48 @@ const aboutIsActive = navigation
       font-size: 20px;
     }
   }
+
+  /* Shopping Cart Icon */
+.header-cart {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 42px;
+  height: 42px;
+  color: #ffffff;
+  text-decoration: none;
+  transition: color 0.25s ease;
+}
+
+.header-cart:hover {
+  color: #fec107;
+}
+
+.header-cart svg {
+  width: 25px;
+  height: 25px;
+}
+
+.cart-count {
+  position: absolute;
+  top: -2px;
+  right: -5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 19px;
+  height: 19px;
+  padding: 0 5px;
+  border-radius: 50px;
+  background: #fec107;
+  color: #0d0d0d;
+  font-size: 10px;
+  font-weight: 900;
+}
+
+.cart-count:not(.has-items) {
+  display: none;
+}
 </style>
